@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cK1eYIblCrqAKfD02+So+nMRkSbThYVA3pMGgXcBkCM='; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-y09yCoJ4FL01RJ5zw9vYjPAI+pbUEZBe2iqD/2a+9rg='; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Graphon · Research journal</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23135449'/%3E%3Cpath d='M5 5h10v10H5zM17 17h10v10H17z' fill='%23eff5e5'/%3E%3Cpath d='M17 5h10v10H17zM5 17h10v10H5z' fill='%2379b8a9'/%3E%3C/svg%3E">
 <style>:root{--bg:#f7f9f7;--paper:#fff;--ink:#142e2b;--accent:#15594d;--line:#dce4e0;--muted:#546963;--lite:#ecf3ef;--serif:Georgia,'Times New Roman',serif;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);font-size:16px;background:var(--bg)}
@@ -40,20 +40,9 @@ td .name{font-weight:550}
 #columns th{width:auto;padding:10px 12px;background:#fff}
 #columns .gripCell,.tablewrap .gripCell:first-child{width:42px;padding:0 0 0 8px}
 #columns th.editCell,.entry .editCell{width:52px;padding-right:14px;padding-left:4px}
-#columns th.col-verified{width:10%}
-#columns th.col-docs{width:17%}
-#columns th.col-credit{width:22%}
-#columns th.col-importance{width:17%}
-.rating{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 24px 24px;gap:3px}
-.rating input{width:100%;min-width:0;border:none;background:none;box-shadow:none;cursor:pointer;touch-action:pan-y;padding:0;margin:0;height:32px;accent-color:var(--accent)}
-.rating input:focus-visible{outline:2px solid #68ab98;outline-offset:3px}
-.rating output{text-align:center;color:var(--accent);font-weight:650;font-size:.92rem;font-variant-numeric:tabular-nums}
-.rating input[data-rating=""]{accent-color:#a1b0a9}
-.rating input[data-rating=""]+output{color:#788e83;font-weight:400}
-.clearRating{width:24px;height:30px;border-radius:5px;color:#637c72}
-.clearRating svg{width:15px;height:15px}
-.clearRating:hover{color:var(--ink);background:var(--lite)}
-#editRating{max-width:365px}
+#columns th.col-verified{width:12%}
+#columns th.col-docs{width:23%}
+#columns th.col-credit{width:25%}
 .mover{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;min-height:32px;gap:6px;color:#52695e;border-radius:5px}
 .mover svg{pointer-events:none;color:#93a79e}
 th .mover{margin-left:-2px;justify-content:flex-start;white-space:nowrap;font-size:.875rem;font-weight:600}
@@ -83,12 +72,9 @@ th .mover{margin-left:-2px;justify-content:flex-start;white-space:nowrap;font-si
 .dragGhost{pointer-events:none;position:fixed;left:0;top:0;z-index:50;background:#174d41;color:white;border-radius:8px;max-width:min(350px,78vw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.92rem;font-weight:500;padding:10px 14px;box-shadow:0 6px 24px #1538322a}
 @media(min-width:761px) and (max-width:1080px){
  #columns th{padding-left:7px;padding-right:7px}
- #columns th.col-credit{width:20%}
- #columns th.col-verified{width:98px}
- #columns th.col-docs{width:16%}
- #columns th.col-importance{width:clamp(136px,17%,180px)}
- .entry td{padding-left:7px;padding-right:7px}
- #columns th.editCell,.entry .editCell{width:40px;padding-right:4px}
+ #columns th.col-credit{width:26%}
+ #columns th.col-verified{width:14%}
+ #columns th.col-docs{width:19%}
  .choice{padding:4px 6px}
  #columns .gripCell,.tablewrap .gripCell:first-child{width:35px;padding-left:3px}
 }
@@ -108,14 +94,12 @@ th .mover{margin-left:-2px;justify-content:flex-start;white-space:nowrap;font-si
  .sectionRow .iconOnly{width:28px}
  .emptyGroup,.emptyGroup td{display:block}
  .emptyGroup td{padding:15px}
- tr.entry{grid-template-columns:25px 1fr 35px;grid-template-areas:'grip name edit' 'people people people' 'docs docs docs' 'status status status' 'importance importance importance';padding:15px 10px;gap:12px 9px}
+ tr.entry{grid-template-columns:25px 1fr 35px;grid-template-areas:'grip name edit' 'people people people' 'docs docs docs' 'status status status';padding:15px 10px;gap:12px 9px}
  tr.entry td.gripCell{grid-area:grip;margin-left:-4px}
  tr.entry td.col-title{grid-area:name}
  tr.entry td.col-credit{grid-area:people;justify-self:stretch}
  tr.entry td.col-docs{grid-area:docs;justify-self:stretch}
  tr.entry td.col-verified{grid-area:status;justify-self:stretch}
- tr.entry td.col-importance{grid-area:importance;justify-self:stretch;display:grid;grid-template-columns:79px minmax(0,1fr);align-items:center;gap:5px}
- tr.entry td.col-importance:before{content:'Importance';font-size:.86rem;color:var(--muted)}
  tr.entry td.editCell{grid-area:edit;padding:0;width:34px}
  .people,.docs{gap:5px}
  .choice{padding:5px 7px}
@@ -168,7 +152,6 @@ th .mover{margin-left:-2px;justify-content:flex-start;white-space:nowrap;font-si
 <label for="title">Content</label><input id="title" required maxlength="190" placeholder="Title of the document, result or idea">
 <label for="group">Group</label><div class="selectwrap"><select id="group" required></select></div>
 <fieldset><legend>Written by <small>Select all that apply</small></legend><div id="people"></div></fieldset>
-<fieldset><legend>Importance <small>1–10 · Higher scores appear first in each group</small></legend><div id="editRating"></div></fieldset>
 <label for="notes">Notes <small>(optional)</small></label><textarea rows="3" id="notes" maxlength="7000" placeholder="Add details or a question for review…"></textarea>
 <label for="pick">Documents</label><label class="drop" id="drop" for="pick"><span data-icon="upload"></span><span><strong>Choose files</strong> or drop them here<br><small>PDF, TeX, Lean, text, images, data and more · 20 MB per file</small></span><input type="file" id="pick" multiple></label>
 <div id="attachments"></div><p hidden id="editError" role="alert"></p>
@@ -363,7 +346,7 @@ function moveJournalGroup(order, groupId, beforeGroupId = null) {
   return next
 }
 
-const fields={title:'Content',credit:'Written by',docs:'Documents',verified:'Verified?',importance:'Importance'}
+const fields={title:'Content',credit:'Written by',docs:'Documents',verified:'Verified?'}
 const folded=new Set()
 let dragging=null,dragFrame=0,ghost=null,clickFence=0
 async function layoutFor(session){
@@ -386,91 +369,15 @@ async function withLayout(data,session){
 }
 const groupInfo=id=>auth.layout.find(g=>g.id===id)
 const displayGroup=id=>String(auth.layout.findIndex(g=>g.id===id)+1).padStart(2,'0')
-// Sort a filtered copy only. The saved manual order breaks ties and survives rating edits.
-function importanceOf(r){
- const n=r?.importance
- return Number.isInteger(n)&&n>=1&&n<=10?n:null
-}
-const byImportance=(a,b)=>(importanceOf(b)??0)-(importanceOf(a)??0)
-const members=(entries,group)=>entries.filter(r=>!r.archived&&r.group===group).sort(byImportance)
-function moveByImportance(entries,id,group,before){
- const row=entries.find(r=>r.id===id)
- const visible=members(entries,group)
- const pos=before===null?visible.length:visible.findIndex(r=>r.id===before)
- if(!row||pos<0)throw Error('The entries have changed. Refresh the journal and try again.')
- const ties=visible.filter(r=>importanceOf(r)===importanceOf(row))
- const next=visible.slice(pos).find(r=>importanceOf(r)===importanceOf(row))
- // The next row on screen can have a lower score and an earlier manual position.
- // Anchor a drop to the next tied row, or append after every tied row.
- const index=next?ties.indexOf(next):ties.length
- if(ties[index]===row||ties[index-1]===row)return entries
- return moveJournalRow(entries,id,group,next?.id??null)
-}
-function ratingControl(r){
- const n=importanceOf(r),suffix=r?' for '+esc(r.title):''
- return '<div class="rating">'+
- '<input type="range" min="1" max="10" step="1" value="'+(n??1)+'" data-rating="'+(n??'')+'" aria-label="Importance'+suffix+'" aria-valuetext="'+(n?n+' out of 10':'Unrated')+'" title="Importance from 1 to 10. Higher scores appear first in each group.">'+
- '<output aria-hidden="true">'+(n??'—')+'</output>'+
- '<button class="clearRating" type="button" data-clear-rating aria-label="Clear importance'+suffix+'" title="Clear importance"'+(n?'':' hidden')+'>'+icon('x')+'</button></div>'
-}
-function showRating(input,n){
- input.value=n??1
- input.dataset.rating=n??''
- input.setAttribute('aria-valuetext',n?n+' out of 10':'Unrated')
- input.nextElementSibling.textContent=n??'—'
- input.parentElement.querySelector('[data-clear-rating]').hidden=!n
-}
-async function saveRating(input){
- const parent=input.closest('tr')
- if(!parent){dirty=true;return}
- const item=book.entries.find(r=>r.id===parent.dataset.id)
- if(!item)return
- const n=Number(input.dataset.rating)||null
- if(busy){showRating(input,importanceOf(item));return}
- if(importanceOf(item)===n)return
- const keyboard=input.parentElement.querySelector(':focus-visible')
- await quick(item,{importance:n})
- if(keyboard&&document.activeElement===document.body){
-  const current=[...$('rows').querySelectorAll('tr[data-id]')].find(tr=>tr.dataset.id===item.id)
-  current?.querySelector('[data-rating]')?.focus()
- }
-}
-function installRatings(root){
- root.addEventListener('input',e=>{
-  if(e.target.matches('[data-rating]'))showRating(e.target,e.target.valueAsNumber)
- })
- root.addEventListener('change',e=>{
-  if(e.target.matches('[data-rating]'))saveRating(e.target)
- })
- root.addEventListener('click',e=>{
-  const clear=e.target.closest('[data-clear-rating]')
-  const input=clear?clear.parentElement.querySelector('[data-rating]'):e.target
-  if(!input.matches('[data-rating]')||busy)return
-  // Clicking the initial thumb at 1 produces no native change event.
-  if(!clear&&input.dataset.rating)return
-  showRating(input,clear?null:input.valueAsNumber)
-  saveRating(input)
- })
- root.addEventListener('keydown',e=>{
-  if(!e.target.matches('[data-rating]'))return
-  const reset=e.key==='Delete'||e.key==='Backspace'
-  const start=!e.target.dataset.rating&&['Home','ArrowLeft','ArrowDown','ArrowRight','ArrowUp'].includes(e.key)
-  if(!reset&&!start)return
-  e.preventDefault()
-  showRating(e.target,reset?null:1)
-  saveRating(e.target)
- })
-}
-installRatings($('rows'))
-installRatings($('editRating'))
+const members=(entries,group)=>entries.filter(r=>!r.archived&&r.group===group)
 const grip='<svg viewBox="0 0 16 20" width="16" height="20" fill="currentColor" aria-hidden="true">'+[4,10,16].map(y=>'<circle cx="5" cy="'+y+'" r="1.45"/><circle cx="11" cy="'+y+'" r="1.45"/>').join('')+'</svg>'
 function mover(kind,id,title,label=''){
  const direction=kind==='column'?'left or right':'up or down'
- const hint=kind==='row'?'Drag between groups or reorder equal scores with the up or down arrow keys.':'Drag to reorder or use the '+direction+' arrow keys'
+ const hint='Drag to reorder or use the '+direction+' arrow keys'
  return '<button type="button" class="mover" data-move="'+kind+'" data-key="'+esc(id)+'" aria-label="Move '+esc(title)+'" title="'+hint+'">'+grip+esc(label)+'</button>'
 }
 function renderHeader(){
- $('columns').innerHTML='<th class="gripCell" aria-label="Move entry"></th>'+book.columnOrder.map(k=>'<th scope="col" class="col-'+k+'" data-col="'+k+'"'+(k==='importance'?' aria-sort="descending"':'')+'>'+mover('column',k,fields[k],fields[k])+'</th>').join('')+'<th class="editCell" aria-label="Edit"></th>'
+ $('columns').innerHTML='<th class="gripCell" aria-label="Move entry"></th>'+book.columnOrder.map(k=>'<th scope="col" class="col-'+k+'" data-col="'+k+'">'+mover('column',k,fields[k],fields[k])+'</th>').join('')+'<th class="editCell" aria-label="Edit"></th>'
 }
 function groupHeading(id,count,closed,searching){
  const g=groupInfo(id)
@@ -487,8 +394,7 @@ function row(r){
  title:'<button class="name" data-edit>'+esc(r.title)+'</button>',
  credit:'<div class="people">'+badges+'</div>',
  docs:'<div class="docs">'+fileButtons(r)+'</div>',
- verified:'<label class="done"><input type="checkbox" aria-label="Verified: '+esc(r.title)+'" data-done '+(verified?' checked':'')+'><span>'+(verified?'Yes':'No')+'</span></label>',
- importance:ratingControl(r)
+ verified:'<label class="done"><input type="checkbox" aria-label="Verified: '+esc(r.title)+'" data-done '+(verified?' checked':'')+'><span>'+(verified?'Yes':'No')+'</span></label>'
  }
  return '<tr class="entry" data-id="'+esc(r.id)+'" data-group="'+esc(r.group)+'"><td class="gripCell">'+(archived?'':mover('row',r.id,r.title))+'</td>'+
  book.columnOrder.map(k=>'<td class="col-'+k+'" data-col="'+k+'">'+cells[k]+'</td>').join('')+
@@ -511,7 +417,7 @@ function render(){
   const closed=folded.has(group)
   visible++
   html+=groupHeading(group,matches.length,closed,!!query)
-  if(!closed)html+=matches.sort(byImportance).map(row).join('')||'<tr class="emptyGroup" data-group="'+esc(group)+'"><td colspan="'+(book.columnOrder.length+2)+'">Drop an entry here or use + to add one.</td></tr>'
+  if(!closed)html+=matches.map(row).join('')||'<tr class="emptyGroup" data-group="'+esc(group)+'"><td colspan="'+(book.columnOrder.length+2)+'">Drop an entry here or use + to add one.</td></tr>'
  }
  $('rows').innerHTML=html
  $('empty').hidden=!!visible
@@ -649,11 +555,8 @@ async function commitMove(kind,id,{group,before},refocus=false){
  let changed={...book}
  if(kind==='row'){
   if(!book.groupOrder.includes(group))return
-  const entries=moveByImportance(book.entries,id,group,before)
-  if(entries===book.entries){
-   if(members(entries,group).some(r=>importanceOf(r)!==importanceOf(entries.find(x=>x.id===id))))toast('Higher scores come first. Drag to reorder entries with the same score.')
-   return
-  }
+  const entries=moveJournalRow(book.entries,id,group,before)
+  if(entries===book.entries)return
   const source=book.entries.find(r=>r.id===id)
   changed.entries=entries.map(r=>r.id===id&&r.group!==source.group?entryUpdate(source,{group}):r)
  }else{
@@ -685,7 +588,6 @@ $('rows').onclick=e=>{
  if(groupControl(btn))return
  const r=book.entries.find(r=>r.id===btn.closest('tr').dataset.id)
  if(!r)return
- if(btn.hasAttribute('data-clear-rating'))return
  if(btn.hasAttribute('data-file'))return preview(r.files[+btn.dataset.file])
  if(btn.dataset.person){
   const chosen=tags(r),c=btn.dataset.person
@@ -756,12 +658,11 @@ function edit(r,group){
  $('editForm').reset();$('edTitle').textContent=r?'Edit entry':'New entry'
  $('group').innerHTML=book.groupOrder.map(id=>'<option value="'+esc(id)+'">'+displayGroup(id)+' · '+esc(groupInfo(id).title)+'</option>').join('')
  $('group').value=r?.group||group||book.groupOrder[0]
- $('editRating').innerHTML=ratingControl(r)
  $('title').value=r?.title||'';$('notes').value=r?.notes||'';$('verified').checked=r?confirmed(r):false
  document.querySelectorAll('#people input').forEach(i=>i.checked=!!r&&tags(r).includes(i.value))
  $('archive').hidden=!r;$('archive').textContent=r?.archived?'Restore':'Archive'
  $('past').hidden=!r?.updated;$('past').open=false
- $('changes').innerHTML=(r?.updated?[r,...(r.history||[])]:[]).map(x=>'<div>'+esc(x.by||'Initial record')+(x.updated?' · '+esc(new Date(x.updated).toLocaleString()):'')+' · '+esc(x.title)+(x.group?' · '+esc(groupInfo(x.group)?.title||''):'')+' · '+esc(tags(x).join(' + ')||'Unassigned')+' · '+(confirmed(x)?'Verified':'Not verified')+' · Importance '+(importanceOf(x)??'—')+'</div>').join('')
+ $('changes').innerHTML=(r?.updated?[r,...(r.history||[])]:[]).map(x=>'<div>'+esc(x.by||'Initial record')+(x.updated?' · '+esc(new Date(x.updated).toLocaleString()):'')+' · '+esc(x.title)+(x.group?' · '+esc(groupInfo(x.group)?.title||''):'')+' · '+esc(tags(x).join(' + ')||'Unassigned')+' · '+(confirmed(x)?'Verified':'Not verified')+'</div>').join('')
  warn('editError');showFiles();$('editor').showModal();$('editor').scrollTop=0
 }
 function cancel(){if(busy)return;if(!dirty||confirm('Discard unsaved changes?'))$('editor').close()}
@@ -775,7 +676,6 @@ async function save(toggle){
  for(const k of ['title','notes'])next[k]=$(k).value.trim()
  next.verified=$('verified').checked
  next.group=$('group').value
- next.importance=Number($('editRating').querySelector('[data-rating]').dataset.rating)||null
  busy=true
  const controls=Array.from($('editForm').querySelectorAll('button,input,textarea,select'))
  for(let n of controls)n.disabled=true
@@ -798,7 +698,7 @@ async function save(toggle){
 function entryUpdate(current,patch,id=current.id,toggle=false){
  const entry={...current,...patch,id,rev:(current?.rev||0)+1,updated:new Date().toISOString(),by:auth.actor,archived:toggle?!current.archived:!!current?.archived}
  if(patch.credit)entry.credit=retainSources(current,patch.credit)
- entry.history=current?[{by:current.by,updated:current.updated,title:current.title,credit:current.credit,group:current.group,verified:confirmed(current),importance:importanceOf(current)},...(current.history||[])].slice(0,12):[]
+ entry.history=current?[{by:current.by,updated:current.updated,title:current.title,credit:current.credit,group:current.group,verified:confirmed(current)},...(current.history||[])].slice(0,12):[]
  return entry
 }
 async function writeBook(changed,v){
@@ -827,12 +727,12 @@ async function quick(r,patch){
  finally{busy=false;$('rows').classList.remove('saving');$('new').disabled=false;render()}
 }
 async function sync(manual=false){
- if(!auth||busy||checking||dragging||table.querySelector('[data-rating]:active')||$('editor').open||document.hidden)return
+ if(!auth||busy||checking||dragging||$('editor').open||document.hidden)return
  checking=true;const before=version
  if(manual)$('sync').textContent='Checking…'
  try{
  const {v,data}=await getBook()
- if(!auth||busy||dragging||table.querySelector('[data-rating]:active')||version!==before)return
+ if(!auth||busy||dragging||version!==before)return
  if(v!==version){book=data;version=v;render();toast('Journal updated')}
  else if(manual)toast('Up to date')
  $('sync').textContent='Up to date'
