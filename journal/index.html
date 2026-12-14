@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-y6UD/KFRCaq1wuHRy7n2jbmCvrAxe1yn/PdGjC5RrD4='; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BoHpLN6w9Nsf3lD8Dzbu5r3Hkw5nzVxmoEG72Zp1qSQ='; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Graphon · Research journal</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23135449'/%3E%3Cpath d='M5 5h10v10H5zM17 17h10v10H17z' fill='%23eff5e5'/%3E%3Cpath d='M17 5h10v10H17zM5 17h10v10H5z' fill='%2379b8a9'/%3E%3C/svg%3E">
 <style>:root{--bg:#f7f9f7;--paper:#fff;--ink:#142e2b;--accent:#15594d;--line:#dce4e0;--muted:#546963;--lite:#ecf3ef;--serif:Georgia,'Times New Roman',serif;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);font-size:16px;background:var(--bg)}
@@ -34,6 +34,77 @@ td .name{font-weight:550}
 .dialogbody label small{color:var(--muted);font-weight:400}
 @media(min-width:761px){th:nth-child(1){width:40%}th:nth-child(2){width:19%}th:nth-child(4){width:12%}td{padding-top:16px;padding-bottom:16px}}
 @media(max-width:760px){.filters{flex-direction:row;align-items:center;flex-wrap:nowrap}.search{flex:1;min-width:0}.filters input{font-size:.9rem}#copy{font-size:.83rem;min-height:42px}.people:before,.docs:before{font-size:.8rem;color:var(--muted);width:79px}.people:before{content:'Written by'}.docs:before{content:'Documents'}.done:before{content:'Verified?';font-size:.8rem;color:var(--muted);width:76px}.dialogbody .done:before{content:none}.done{white-space:nowrap}}
+
+/* Grouped entries and drag controls. */
+.filters #fold{margin-left:auto}
+#columns th{width:auto;padding:10px 12px;background:#fff}
+#columns .gripCell,.tablewrap .gripCell:first-child{width:42px;padding:0 0 0 8px}
+#columns th.editCell,.entry .editCell{width:52px;padding-right:14px;padding-left:4px}
+#columns th.col-verified{width:12%}
+#columns th.col-docs{width:23%}
+#columns th.col-credit{width:25%}
+.mover{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;min-height:32px;gap:6px;color:#52695e;border-radius:5px}
+.mover svg{pointer-events:none;color:#93a79e}
+th .mover{margin-left:-2px;justify-content:flex-start;white-space:nowrap;font-size:.875rem;font-weight:600}
+.gripCell .mover{height:38px;width:30px}
+.mover:hover,.mover:focus-visible,.grabbed{background:#e6f0ea;color:#134c40}
+.mover:hover svg,.grabbed svg{color:#15594d}
+.sectionRow td{padding:14px 15px 14px 12px;background:#edf4f0;border-top:1px solid #d5e3db}
+.sectionBody,.sectionName{display:flex;align-items:center;text-align:left;gap:8px}
+.sectionName{justify-content:flex-start;gap:15px;flex:1;min-width:0}
+.sectionText{display:block}
+.sectionText strong{display:block;font-size:1.035rem;color:#124f42;font-weight:620;line-height:1.4;letter-spacing:-.012em}
+.ordinal{font:italic 1.23rem var(--serif);color:#3a7967;align-self:flex-start;line-height:1.24;font-variant-numeric:tabular-nums}
+.rowCount{margin-left:5px;font-size:.8rem;color:#546c62;font-weight:500;background:#dce9e1;padding:2px 7px;border-radius:12px;vertical-align:1px}
+.question{display:block;margin-top:3px;color:#4d685e;font-size:.89rem;line-height:1.45;font-weight:400}
+[aria-expanded=false] .question{display:none}
+.foldBtn[aria-expanded=false] svg{transform:rotate(-90deg)}
+.sectionRow .iconOnly:hover{background:#daeae1}
+.emptyGroup td{color:var(--muted);font-size:.9rem;padding:18px 52px}
+.choice{gap:6px;padding:5px 8px;font-size:.875rem;color:#52655c}
+.choice[aria-pressed=true]:before{margin-right:-2px}
+.moveTop>td{box-shadow:inset 0 3px #268568}
+.moveBottom>td{box-shadow:inset 0 -3px #268568}
+.moveInto td{background:#d4eee2}
+.moveLeft{box-shadow:inset 3px 0 #268568}
+.moveRight{box-shadow:inset -3px 0 #268568}
+.isDragging,.isDragging *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+.dragGhost{pointer-events:none;position:fixed;left:0;top:0;z-index:50;background:#174d41;color:white;border-radius:8px;max-width:min(350px,78vw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.92rem;font-weight:500;padding:10px 14px;box-shadow:0 6px 24px #1538322a}
+@media(min-width:761px) and (max-width:1080px){
+ #columns th{padding-left:7px;padding-right:7px}
+ #columns th.col-credit{width:26%}
+ #columns th.col-verified{width:14%}
+ #columns th.col-docs{width:19%}
+ .choice{padding:4px 6px}
+ #columns .gripCell,.tablewrap .gripCell:first-child{width:35px;padding-left:3px}
+}
+@media(max-width:760px){
+ .filters{flex-wrap:wrap;gap:8px}
+ .filters .search{flex:1 0 100%}
+ .filters #fold{margin:0 auto 0 0}
+ #copy,#fold{font-size:.87rem;min-height:38px}
+ .sectionRow{display:flex;align-items:center;background:#edf4f0;border-top:1px solid #d5e3db}
+ .sectionRow td{display:block;padding:13px 6px 13px 0;flex:1;background:transparent;border:0}
+ .tablewrap .gripCell:first-child{width:34px;flex:none;padding:0}
+ .sectionName{gap:7px}
+ .ordinal{font-size:1rem;line-height:1.45}
+ .sectionBody{gap:2px}
+ .sectionText strong{font-size:.97rem}
+ .question{font-size:.875rem}
+ .sectionRow .iconOnly{width:28px}
+ .emptyGroup,.emptyGroup td{display:block}
+ .emptyGroup td{padding:15px}
+ tr.entry{grid-template-columns:25px 1fr 35px;grid-template-areas:'grip name edit' 'people people people' 'docs docs docs' 'status status status';padding:15px 10px;gap:12px 9px}
+ tr.entry td.gripCell{grid-area:grip;margin-left:-4px}
+ tr.entry td.col-title{grid-area:name}
+ tr.entry td.col-credit{grid-area:people;justify-self:stretch}
+ tr.entry td.col-docs{grid-area:docs;justify-self:stretch}
+ tr.entry td.col-verified{grid-area:status;justify-self:stretch}
+ tr.entry td.editCell{grid-area:edit;padding:0;width:34px}
+ .people,.docs{gap:5px}
+ .choice{padding:5px 7px}
+ .moveTop,.moveBottom,.moveInto{outline:2px solid #268568;outline-offset:-2px}
+}
 </style>
 </head>
 <body>
@@ -49,7 +120,6 @@ td .name{font-weight:550}
 <form id="login" autocomplete="off">
 <div class="seal" data-icon="lock"></div><h1>Research journal</h1>
 <p class="intro">Enter your password to read and edit the shared journal.</p>
-<div id="inviteField" hidden><label for="invite">Invitation link</label><input type="password" id="invite" placeholder="Paste the full private link" autocomplete="off" spellcheck="false"></div>
 <label for="password">Password</label>
 <div class="password"><input type="password" required id="password" autocomplete="off" maxlength="128" placeholder="Enter password"><button class="iconOnly" type="button" id="show" aria-label="Show password" data-icon="eye"></button></div>
 <button class="primary" id="unlock">Unlock journal</button>
@@ -66,10 +136,11 @@ td .name{font-weight:550}
 </section>
 <div class="filters">
 <div class="search"><span data-icon="search"></span><input type="search" id="query" placeholder="Search the journal" aria-label="Search the journal"></div>
-<button class="quiet" id="copy"><span data-icon="link"></span>Copy private link</button>
+<button class="quiet" id="fold" aria-label="Collapse all groups">Collapse all</button>
+<button class="quiet" id="copy"><span data-icon="link"></span>Copy link</button>
 </div>
 <div class="tablewrap">
-<table><thead><tr><th>Content</th><th>Written by</th><th>Documents</th><th>Verified?</th><th aria-label="Edit"></th></tr></thead><tbody id="rows"></tbody></table>
+<table aria-label="Research entries by group"><thead><tr id="columns"></tr></thead><tbody id="rows"></tbody></table>
 <div hidden id="empty"><div data-icon="search"></div><h3>No matching entries</h3><button class="link" id="clear">Clear filters</button></div>
 </div>
 <footer><span data-icon="shield"></span>Encrypted shared journal<span class="spacer"></span><button class="link" id="archived">View archive</button></footer>
@@ -79,7 +150,8 @@ td .name{font-weight:550}
 <div class="dialoghead"><h2 id="edTitle">New entry</h2><button class="iconOnly" type="button" id="close" aria-label="Close" data-icon="x"></button></div>
 <div class="dialogbody">
 <label for="title">Content</label><input id="title" required maxlength="190" placeholder="Title of the document, result or idea">
-<fieldset><legend>Written by <small>Select one or both</small></legend><div id="people"></div></fieldset>
+<label for="group">Group</label><div class="selectwrap"><select id="group" required></select></div>
+<fieldset><legend>Written by <small>Select all that apply</small></legend><div id="people"></div></fieldset>
 <label for="notes">Notes <small>(optional)</small></label><textarea rows="3" id="notes" maxlength="7000" placeholder="Add details or a question for review…"></textarea>
 <label for="pick">Documents</label><label class="drop" id="drop" for="pick"><span data-icon="upload"></span><span><strong>Choose files</strong> or drop them here<br><small>PDF, TeX, Lean, text, images, data and more · 20 MB per file</small></span><input type="file" id="pick" multiple></label>
 <div id="attachments"></div><p hidden id="editError" role="alert"></p>
@@ -149,14 +221,13 @@ function drawDensities(){
 }
 drawDensities()
 
-const contributors=['Human','AI']
+const contributors=['EH','LS','AI','Human']
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const enc=new TextEncoder(),text=s=>enc.encode(s),decode=d=>new TextDecoder().decode(d)
 const random=n=>crypto.getRandomValues(new Uint8Array(n)), hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join(''), uid=()=>hex(random(16))
-const readFrag=s=>s.trim().match(/(?:^|#)(?:key=)?([A-Za-z0-9_-]{43})$/)?.[1]||''
-let link=readFrag(location.hash), auth=null,book=null,version=null,archived=false,editing=null,oldRev=0,files=[],busy=false,previewUrl=null,lastTouch=Date.now(),toastTimer,checking=false,dirty=false
+let auth=null,book=null,version=null,archived=false,editing=null,oldRev=0,files=[],busy=false,previewUrl=null,lastTouch=Date.now(),toastTimer,checking=false,dirty=false
 if(location.hash)history.replaceState(null,'',location.pathname);
-$('inviteField').hidden=!!link
+
 const toast=s=>{clearTimeout(toastTimer);$('toast').textContent=s;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,4300)}
 const warn=(id,msg='')=>{$(id).textContent=msg;$(id).hidden=!msg}
 function lock(){
@@ -170,11 +241,11 @@ addEventListener('pagehide',()=>{if(auth){document.body.replaceChildren();auth=n
 addEventListener('pageshow',ev=>{if(ev.persisted)location.reload()})
 $('show').onclick=()=>{const on=$('password').type==='password';$('password').type=on?'text':'password';$('show').innerHTML=icon(on?'off':'eye');$('show').setAttribute('aria-label',on?'Hide password':'Show password')}
 async function call(endpoint,{method='GET',body,base,session=auth}={}){
- const headers={'X-Journal-Gate':session.gate,'X-Journal-Proof':session.proof}
+ const headers={'X-Journal-Proof':session.proof}
  if(base)headers['X-Journal-Base']=base
  const res=await fetch(api+endpoint,{method,body,headers,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(90000)})
  if(!res.ok){
- const err=new Error(({401:'Check the full invitation link and password.',429:'Too many attempts. Try again in five minutes.',409:'The journal changed. Please try saving again.',413:'The upload exceeds the size limit.',404:'The requested item is unavailable.'})[res.status]||'Cannot connect to the journal. Please try again.');err.status=res.status;throw err
+ const err=new Error(({401:'Incorrect password. Please try again.',429:'Too many attempts. Try again in five minutes.',409:'The journal changed. Please try saving again.',413:'The upload exceeds the size limit.',404:'The requested item is unavailable.'})[res.status]||'Cannot connect to the journal. Please try again.');err.status=res.status;throw err
  }
  return res
 }
@@ -193,27 +264,25 @@ async function getBook(session=auth){
  if(v===version&&book)return {v,data:book}
  const data=JSON.parse(decode(await openBox(await r.arrayBuffer(),'book',session.key)))
  if(data.schema!==1||!Array.isArray(data.entries))throw Error('Please reload this page.')
- return {v,data}
+ return {v,data:await withLayout(data,session)}
 }
-async function signIn(pw,invite){
+async function signIn(pw){
  const start=await crypto.subtle.importKey('raw',text(pw),'PBKDF2',false,['deriveBits'])
- const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:text('journal:access:v1:'+invite),iterations:420000},start,512)
- const session={gate:hex(await crypto.subtle.digest('SHA-256',text('journal:gate:'+invite))),proof:hex(bits.slice(0,32))}
- const r=await call('unlock',{method:'POST',session}),{actor,wrapped}=await r.json()
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:text('journal:password:v2:393c-phase'),iterations:420000},start,512)
+ const session={proof:hex(bits.slice(0,32))}
+ const r=await call('unlock',{method:'POST',session}),{actor,wrapped,layout}=await r.json()
  const wrap=await crypto.subtle.importKey('raw',bits.slice(32),'AES-GCM',false,['decrypt'])
  const key=await openBox(Uint8Array.from(atob(wrapped),x=>x.charCodeAt(0)),'key',wrap)
- session.actor=actor;session.key=await crypto.subtle.importKey('raw',key,'AES-GCM',false,['encrypt','decrypt'])
+ session.layoutEnvelope=layout;session.actor=actor;session.key=await crypto.subtle.importKey('raw',key,'AES-GCM',false,['encrypt','decrypt'])
  const {v,data}=await getBook(session)
  auth=session;version=v;book=data
 }
 $('login').onsubmit=async e=>{
  e.preventDefault();if(busy)return;warn('error')
- const invite=link||readFrag($('invite').value)
- if(!invite){warn('error','Paste the complete private link, including the part after #.');return}
  busy=true;$('unlock').disabled=true;$('unlock').textContent='Unlocking…'
  try{
- await signIn($('password').value,invite)
- link=invite;$('password').value='';$('invite').value='';$('login').reset()
+ await signIn($('password').value)
+ $('password').value='';$('login').reset()
  $('lobby').hidden=$('publicTools').hidden=true;$('desk').hidden=$('userTools').hidden=false
  $('sync').textContent='Up to date';lastTouch=Date.now();render()
  }catch(err){warn('error',err.status?err.message:'Could not unlock the journal. Check your connection and try again.');$('password').select()}
@@ -221,11 +290,14 @@ $('login').onsubmit=async e=>{
 }
 $('copy').onclick=async()=>{
  try{
-  await navigator.clipboard.writeText(location.origin+location.pathname+'#'+link)
-  toast('Private link copied. Share it only with your collaborator.')
- }catch{toast('Could not copy the link. Use the link in your original invitation.')}
+  await navigator.clipboard.writeText(location.origin+location.pathname)
+  toast('Journal link copied.')
+ }catch{toast('Could not copy the link. Copy it from the address bar.')}
 }
-function tags(r){const arr=r.credit||[];return contributors.filter(v=>arr.some(q=>v==='AI'?q.startsWith('AI'):q==='Human'||/^[A-Z]{2}$/.test(q)))}
+function tags(r){
+ const labels=new Set((r.credit||[]).map(q=>q.startsWith('AI')?'AI':q))
+ return contributors.filter(v=>labels.has(v))
+}
 function confirmed(r){return r.verified??(r.status==='Checked')}
 $('people').innerHTML=contributors.map(p=>'<label><input type="checkbox" value="'+esc(p)+'"><span>'+esc(p)+'</span></label>').join('')
 const ext=name=>(name.split('.').pop()||'File').toLowerCase(),typeLabel=s=>({tex:'TeX',lean:'Lean'})[s]||(s.length<7?s.toUpperCase():'File')
@@ -239,24 +311,280 @@ function fileButtons(r){
  return '<button class="filetag '+(t==='pdf'?'pdf':'')+'" title="'+esc(f.name)+'" aria-label="Open '+esc(f.name)+'" data-file="'+j+'">'+icon('file')+esc(typeLabel(t))+(counts[t]>1?' '+seen[t]:'')+'</button>'
  }).join('')+'<button class="iconOnly attach" data-attach title="Upload documents" aria-label="Upload documents">'+icon('upload')+(!r.files.length?' Upload':'')+'</button>'
 }
+// A group can be empty. The caller checks toGroup against the journal's group list.
+function moveJournalRow(entries, id, toGroup, beforeId = null) {
+  if (![id, toGroup].every(s => typeof s === 'string' && s.trim()) ||
+      (beforeId !== null && !(typeof beforeId === 'string' && beforeId.trim())))
+    throw Error('Invalid entry or group.')
+  const row = entries.find(r => r.id === id)
+  if (!row || row.archived || new Set(entries.map(r => r.id)).size !== entries.length)
+    throw Error('The entry has changed. Refresh the journal and try again.')
+  const target = entries.filter(r => !r.archived && r.group === toGroup)
+  const at = beforeId === null ? target.length : target.findIndex(r => r.id === beforeId)
+  if (at < 0) throw Error('The destination has changed. Refresh the journal and try again.')
+
+  // Dropping before the same row or its visible successor does not change the order.
+  if (target[at] === row || target[at - 1] === row) return entries
+  const next = entries.filter(r => r !== row)
+  const insert = target[at] ? next.indexOf(target[at])
+    : at ? next.indexOf(target[at - 1]) + 1 : next.length
+  next.splice(insert, 0, row.group === toGroup ? row : {...row, group: toGroup})
+  return next
+}
+
+function moveJournalGroup(order, groupId, beforeGroupId = null) {
+  const from = order.indexOf(groupId)
+  const to = beforeGroupId === null ? order.length : order.indexOf(beforeGroupId)
+  if (from < 0 || to < 0 || new Set(order).size !== order.length ||
+      order.some(s => typeof s !== 'string' || !s.trim()))
+    throw Error('The groups have changed. Refresh the journal and try again.')
+  if (from === to || from + 1 === to) return order
+  const next = order.slice()
+  next.splice(from, 1)
+  next.splice(from < to ? to - 1 : to, 0, groupId)
+  return next
+}
+
+const fields={title:'Content',credit:'Written by',docs:'Documents',verified:'Verified?'}
+const folded=new Set()
+let dragging=null,dragFrame=0,ghost=null,clickFence=0
+async function layoutFor(session){
+ if(!session.layout){
+  const raw=Uint8Array.from(atob(session.layoutEnvelope),c=>c.charCodeAt(0))
+  session.layout=JSON.parse(decode(await openBox(raw,'layout',session.key)))
+ }
+ return session.layout
+}
+async function withLayout(data,session){
+ const layout=await layoutFor(session)
+ const ordered=(stored,keys)=>[...new Set([...(stored||[]).filter(k=>keys.includes(k)),...keys])]
+ data.groupOrder=ordered(data.groupOrder,layout.map(g=>g.id))
+ data.columnOrder=ordered(data.columnOrder,Object.keys(fields))
+ const index=new Map(layout.flatMap(g=>g.entries.map(id=>[id,g.id])))
+ for(const entry of data.entries){
+  if(!data.groupOrder.includes(entry.group))entry.group=index.get(entry.id)||layout[0].id
+ }
+ return data
+}
+const groupInfo=id=>auth.layout.find(g=>g.id===id)
+const displayGroup=id=>String(auth.layout.findIndex(g=>g.id===id)+1).padStart(2,'0')
+const members=(entries,group)=>entries.filter(r=>!r.archived&&r.group===group)
+const grip='<svg viewBox="0 0 16 20" width="16" height="20" fill="currentColor" aria-hidden="true">'+[4,10,16].map(y=>'<circle cx="5" cy="'+y+'" r="1.45"/><circle cx="11" cy="'+y+'" r="1.45"/>').join('')+'</svg>'
+function mover(kind,id,title,label=''){
+ const direction=kind==='column'?'left or right':'up or down'
+ const hint='Drag to reorder or use the '+direction+' arrow keys'
+ return '<button type="button" class="mover" data-move="'+kind+'" data-key="'+esc(id)+'" aria-label="Move '+esc(title)+'" title="'+hint+'">'+grip+esc(label)+'</button>'
+}
+function renderHeader(){
+ $('columns').innerHTML='<th class="gripCell" aria-label="Move entry"></th>'+book.columnOrder.map(k=>'<th scope="col" class="col-'+k+'" data-col="'+k+'">'+mover('column',k,fields[k],fields[k])+'</th>').join('')+'<th class="editCell" aria-label="Edit"></th>'
+}
+function groupHeading(id,count,closed,searching){
+ const g=groupInfo(id)
+ const name=esc(g.title)
+ return '<tr class="sectionRow" data-group="'+esc(id)+'"><td class="gripCell">'+(!archived&&!searching?mover('group',id,g.title):'')+'</td><td colspan="5"><div class="sectionBody">'+
+ '<button class="sectionName" data-toggle aria-expanded="'+!closed+'"><span class="ordinal">'+displayGroup(id)+'</span><span class="sectionText"><strong>'+name+' <span class="rowCount">'+count+'</span></strong><span class="question">'+esc(g.question)+'</span></span></button>'+
+ (!archived?'<button class="iconOnly groupAdd" data-add title="Add entry to this group" aria-label="New entry in '+name+'">'+icon('plus')+'</button>':'')+
+ '<button class="iconOnly foldBtn" data-toggle aria-label="'+(closed?'Expand ':'Collapse ')+name+'" aria-expanded="'+!closed+'"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 5 5-5"/></svg></button></div></td></tr>'
+}
 function row(r){
- const chosen=tags(r)
- const badges=contributors.map(c=>'<button class="choice '+c.toLowerCase()+'" data-person="'+c+'" aria-pressed="'+chosen.includes(c)+'" title="Toggle '+c+' contribution">'+c+'</button>').join('')
- const verified=confirmed(r)
- return '<tr class="entry" data-id="'+esc(r.id)+'"><td><button class="name" data-edit>'+esc(r.title)+'</button></td><td><div class="people">'+badges+'</div></td><td><div class="docs">'+fileButtons(r)+'</div></td><td><label class="done"><input type="checkbox" aria-label="Verified: '+esc(r.title)+'" data-done '+(verified?' checked':'')+'><span>'+(verified?'Yes':'No')+'</span></label></td><td><button class="iconOnly edit" data-edit title="Edit entry" aria-label="Edit '+esc(r.title)+'">'+icon('edit')+'</button></td></tr>'
+ const chosen=tags(r),verified=confirmed(r)
+ const badges=contributors.map(c=>'<button class="choice '+(c==='AI'?'ai':'human')+'" data-person="'+c+'" aria-pressed="'+chosen.includes(c)+'" title="'+(c==='Human'?'Human contributor, name unspecified':'Toggle '+c+' contribution')+'">'+c+'</button>').join('')
+ const cells={
+ title:'<button class="name" data-edit>'+esc(r.title)+'</button>',
+ credit:'<div class="people">'+badges+'</div>',
+ docs:'<div class="docs">'+fileButtons(r)+'</div>',
+ verified:'<label class="done"><input type="checkbox" aria-label="Verified: '+esc(r.title)+'" data-done '+(verified?' checked':'')+'><span>'+(verified?'Yes':'No')+'</span></label>'
+ }
+ return '<tr class="entry" data-id="'+esc(r.id)+'" data-group="'+esc(r.group)+'"><td class="gripCell">'+(archived?'':mover('row',r.id,r.title))+'</td>'+
+ book.columnOrder.map(k=>'<td class="col-'+k+'" data-col="'+k+'">'+cells[k]+'</td>').join('')+
+ '<td class="editCell"><button class="iconOnly edit" data-edit title="Edit entry" aria-label="Edit '+esc(r.title)+'">'+icon('edit')+'</button></td></tr>'
 }
 function render(){
  if(!book)return
+ renderHeader()
  const scope=book.entries.filter(r=>!!r.archived===archived)
  $('archived').textContent=archived?'Back to journal':'View archive ('+(book.entries.length-scope.length)+')'
  $('totals').textContent=(archived?'Archive · ':'')+scope.length+' entries  ·  '+scope.filter(confirmed).length+' verified'
- const terms=$('query').value.trim().toLowerCase().split(/\s+/)
- const rows=scope.filter(r=>terms.every(t=>[r.title,r.notes,...tags(r),...r.files.map(f=>f.name)].join(' ').toLowerCase().includes(t)))
- $('rows').innerHTML=rows.map(row).join('');$('empty').hidden=rows.length>0
+ const query=$('query').value.trim().toLowerCase()
+ const terms=query.split(/\s+/)
+ 
+ let html='',visible=0
+ for(const group of book.groupOrder){
+  const g=groupInfo(group)
+  const matches=scope.filter(r=>r.group===group&&terms.every(t=>[r.title,r.notes,g.title,...tags(r),...r.files.map(f=>f.name)].join(' ').toLowerCase().includes(t)))
+  if(!matches.length&&(query||archived))continue
+  const closed=folded.has(group)
+  visible++
+  html+=groupHeading(group,matches.length,closed,!!query)
+  if(!closed)html+=matches.map(row).join('')||'<tr class="emptyGroup" data-group="'+esc(group)+'"><td colspan="6">Drop an entry here or use + to add one.</td></tr>'
+ }
+ $('rows').innerHTML=html
+ $('empty').hidden=!!visible
+ const all=book.groupOrder.every(k=>folded.has(k))
+ $('fold').hidden=!!query||!visible
+ $('fold').textContent=all?'Expand all':'Collapse all'
+ $('fold').setAttribute('aria-label',all?'Expand all groups':'Collapse all groups')
 }
-function reset(){$('query').value='';render()}
+$('fold').onclick=()=>{
+ const all=book.groupOrder.every(k=>folded.has(k))
+ folded.clear()
+ if(!all)for(const k of book.groupOrder)folded.add(k)
+ render()
+}
+function groupControl(btn){
+ const id=btn.closest('tr').dataset.group
+ if(btn.hasAttribute('data-toggle')){
+  if(folded.has(id))folded.delete(id);else folded.add(id)
+  render();return true
+ }
+ if(btn.hasAttribute('data-add')){edit(null,id);return true}
+ return !!btn.dataset.move
+}
+function retainSources(current,credit){
+ if(!credit.includes('AI'))return credit
+ const recorded=(current?.credit||[]).filter(q=>q.startsWith('AI'))
+ return recorded.length?[...credit.filter(v=>v!=='AI'),...recorded]:credit
+}
+function getOrder(kind,group){
+ if(kind==='column')return book.columnOrder
+ if(kind==='group')return book.groupOrder
+ return members(book.entries,group).map(r=>r.id)
+}
+function clearDragMarks(){
+ document.querySelectorAll('.moveTop,.moveBottom,.moveLeft,.moveRight,.moveInto').forEach(el=>el.classList.remove('moveTop','moveBottom','moveLeft','moveRight','moveInto'))
+}
+function cancelDrag(){
+ if(!dragging)return
+ cancelAnimationFrame(dragFrame)
+ dragging.handle.classList.remove('grabbed')
+ document.body.classList.remove('isDragging')
+ clearDragMarks()
+ ghost?.remove();ghost=null
+ dragging=null
+}
+function moveTarget(x,y){
+ const d=dragging
+ const el=document.elementFromPoint(x,y)
+ if(!el||!el.closest('.tablewrap'))return
+ const horizontal=d.kind==='column'
+ const target=el.closest(horizontal?'[data-col]':'tr[data-group]')
+ if(!target)return
+ const rect=target.getBoundingClientRect()
+ const group=target.dataset.group
+ const id=horizontal?target.dataset.col:d.kind==='group'?group:target.dataset.id
+ const order=getOrder(d.kind,group)
+ const after=horizontal?x>rect.left+rect.width/2:y>rect.top+rect.height/2
+ if(horizontal){
+  document.querySelectorAll('[data-col="'+id+'"]').forEach(n=>n.classList.add(after?'moveRight':'moveLeft'))
+ }else if(d.kind==='group'){
+  const groupRows=[...$('rows').children].filter(tr=>tr.dataset.group===group)
+  const bottom=groupRows[groupRows.length-1]
+  const below=target!==groupRows[0]||after
+  ;(below?bottom:groupRows[0]).classList.add(below?'moveBottom':'moveTop')
+  return {group,before:below?order[order.indexOf(id)+1]||null:id}
+ }else if(!id){
+  target.classList.add('moveInto')
+  return {group,before:null}
+ }else target.classList.add(after?'moveBottom':'moveTop')
+ return {group,before:after?order[order.indexOf(id)+1]||null:id}
+}
+function pointDrag(){
+ const d=dragging
+ if(!d?.active)return
+ const x=d.x,y=d.y
+ ghost.style.transform='translate('+Math.max(6,Math.min(x+12,innerWidth-ghost.offsetWidth-6))+'px,'+(y+12)+'px)'
+ clearDragMarks()
+ d.to=moveTarget(x,y)
+}
+function dragScroll(){
+ if(!dragging?.active)return
+ const edge=55,y=dragging.y
+ const dy=y<edge?-Math.ceil((edge-y)/4):y>innerHeight-edge?Math.ceil((y-innerHeight+edge)/4):0
+ if(dy){window.scrollBy(0,dy);pointDrag()}
+ dragFrame=requestAnimationFrame(dragScroll)
+}
+const table=$('rows').closest('table')
+table.addEventListener('pointerdown',e=>{
+ const handle=e.target.closest('[data-move]')
+ if(!handle||!e.isPrimary||e.button!==0||busy||dragging)return
+ const kind=handle.dataset.move
+ handle.setPointerCapture(e.pointerId)
+ dragging={handle,kind,id:handle.dataset.key,pointer:e.pointerId,x0:e.clientX,y0:e.clientY}
+})
+table.addEventListener('pointermove',e=>{
+ const d=dragging
+ if(!d||e.pointerId!==d.pointer)return
+ d.x=e.clientX;d.y=e.clientY
+ if(!d.active){
+  if(Math.hypot(d.x-d.x0,d.y-d.y0)<5)return
+  d.active=true;d.handle.classList.add('grabbed')
+  document.body.classList.add('isDragging')
+  ghost=document.createElement('div');ghost.className='dragGhost'
+  ghost.textContent=d.handle.getAttribute('aria-label').slice(5)
+  document.body.appendChild(ghost);dragFrame=requestAnimationFrame(dragScroll)
+ }
+ pointDrag()
+})
+table.addEventListener('pointerup',e=>{
+ const d=dragging
+ if(!d||e.pointerId!==d.pointer)return
+ if(d.active){d.x=e.clientX;d.y=e.clientY;pointDrag();clickFence=Date.now()+200}
+ cancelDrag()
+ if(d.active&&d.to)commitMove(d.kind,d.id,d.to)
+})
+table.addEventListener('pointercancel',cancelDrag)
+table.addEventListener('lostpointercapture',cancelDrag)
+table.addEventListener('click',e=>{if(Date.now()<clickFence){e.preventDefault();e.stopPropagation()}},true)
+addEventListener('blur',cancelDrag)
+addEventListener('keydown',e=>{if(e.key==='Escape')cancelDrag()})
+table.addEventListener('keydown',e=>{
+ const h=e.target.closest('[data-move]')
+ if(!h||busy||dragging)return
+ const {move:kind,key:id}=h.dataset
+ const group=h.closest('tr').dataset.group,order=getOrder(kind,group)
+ const prev=e.key===(kind==='column'?'ArrowLeft':'ArrowUp')
+ if(!prev&&e.key!==(kind==='column'?'ArrowRight':'ArrowDown'))return
+ e.preventDefault()
+ const i=order.indexOf(id)
+ if((prev&&i<=0)||(!prev&&i===order.length-1))return
+ commitMove(kind,id,{group,before:prev?order[i-1]:order[i+2]||null},true)
+})
+async function commitMove(kind,id,{group,before},refocus=false){
+ if(busy)return
+ let changed={...book}
+ if(kind==='row'){
+  if(!book.groupOrder.includes(group))return
+  const entries=moveJournalRow(book.entries,id,group,before)
+  if(entries===book.entries)return
+  const source=book.entries.find(r=>r.id===id)
+  changed.entries=entries.map(r=>r.id===id&&r.group!==source.group?entryUpdate(source,{group}):r)
+ }else{
+  const key=kind==='column'?'columnOrder':'groupOrder'
+  changed[key]=moveJournalGroup(book[key],id,before)
+  if(changed[key]===book[key])return
+ }
+ busy=true;$('sync').textContent='Saving…';table.classList.add('saving')
+ try{
+  await writeBook(changed,version)
+  if(kind==='row')folded.delete(group)
+  $('sync').textContent='Up to date'
+  toast(kind==='row'?'Entry moved':kind==='group'?'Group order saved':'Column order saved')
+ }catch(e){
+  $('sync').textContent='Refresh needed'
+  if(e.status===409){
+   try{const {data,v}=await getBook();book=data;version=v;$('sync').textContent='Up to date'}catch{}
+   toast('Another editor saved a change. Check the order and move again.')
+  }else toast('Move not saved. Refresh and try again.')
+ }finally{
+  busy=false;table.classList.remove('saving');render()
+  if(refocus)[...table.querySelectorAll('[data-move]')].find(h=>h.dataset.move===kind&&h.dataset.key===id)?.focus()
+ }
+}
+
+function reset(){$('query').value='';folded.clear();render()}
 $('rows').onclick=e=>{
  const btn=e.target.closest('button');if(!btn||busy)return
+ if(groupControl(btn))return
  const r=book.entries.find(r=>r.id===btn.closest('tr').dataset.id)
  if(!r)return
  if(btn.hasAttribute('data-file'))return preview(r.files[+btn.dataset.file])
@@ -273,7 +601,7 @@ $('rows').onchange=e=>{
  const r=book.entries.find(r=>r.id===ck.closest('tr').dataset.id)
  if(r){ck.nextElementSibling.textContent=ck.checked?'Yes':'No';quick(r,{verified:ck.checked})}
 }
-$('query').oninput=render
+$('query').oninput=()=>{folded.clear();render()}
 $('archived').onclick=()=>{archived=!archived;reset();scrollTo(0,0)}
 $('clear').onclick=reset
 function closePreview(){if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null}$('fileBody').replaceChildren();$('download').removeAttribute('href')}
@@ -324,14 +652,16 @@ $('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');more(
 
 $('editForm').oninput=()=>dirty=true
 
-function edit(r){
+function edit(r,group){
  editing=r?.id||null;oldRev=r?.rev||0;files=(r?.files||[]).slice();dirty=false
  $('editForm').reset();$('edTitle').textContent=r?'Edit entry':'New entry'
+ $('group').innerHTML=book.groupOrder.map(id=>'<option value="'+esc(id)+'">'+displayGroup(id)+' · '+esc(groupInfo(id).title)+'</option>').join('')
+ $('group').value=r?.group||group||book.groupOrder[0]
  $('title').value=r?.title||'';$('notes').value=r?.notes||'';$('verified').checked=r?confirmed(r):false
  document.querySelectorAll('#people input').forEach(i=>i.checked=!!r&&tags(r).includes(i.value))
  $('archive').hidden=!r;$('archive').textContent=r?.archived?'Restore':'Archive'
  $('past').hidden=!r?.updated;$('past').open=false
- $('changes').innerHTML=(r?.updated?[r,...(r.history||[])]:[]).map(x=>'<div>'+esc(x.by||'Initial record')+(x.updated?' · '+esc(new Date(x.updated).toLocaleString()):'')+' · '+esc(x.title)+' · '+esc(tags(x).join(' + ')||'Unassigned')+' · '+(confirmed(x)?'Verified':'Not verified')+'</div>').join('')
+ $('changes').innerHTML=(r?.updated?[r,...(r.history||[])]:[]).map(x=>'<div>'+esc(x.by||'Initial record')+(x.updated?' · '+esc(new Date(x.updated).toLocaleString()):'')+' · '+esc(x.title)+(x.group?' · '+esc(groupInfo(x.group)?.title||''):'')+' · '+esc(tags(x).join(' + ')||'Unassigned')+' · '+(confirmed(x)?'Verified':'Not verified')+'</div>').join('')
  warn('editError');showFiles();$('editor').showModal();$('editor').scrollTop=0
 }
 function cancel(){if(busy)return;if(!dirty||confirm('Discard unsaved changes?'))$('editor').close()}
@@ -344,6 +674,7 @@ async function save(toggle){
  const id=editing||uid(),next={id,credit:[...document.querySelectorAll('#people input:checked')].map(i=>i.value),by:auth.actor,updated:new Date().toISOString()}
  for(const k of ['title','notes'])next[k]=$(k).value.trim()
  next.verified=$('verified').checked
+ next.group=$('group').value
  busy=true
  const controls=Array.from($('editForm').querySelectorAll('button,input,textarea,select'))
  for(let n of controls)n.disabled=true
@@ -363,20 +694,27 @@ async function save(toggle){
  }catch(err){warn('editError',err.status||err.name==='Error'?err.message:'Unable to save. Keep this window open and try again.');$('editError').scrollIntoView({block:'center'})}
  finally{for(const n of controls)n.disabled=false;busy=false;$('save').textContent='Save changes';showFiles()}
 }
+function entryUpdate(current,patch,id=current.id,toggle=false){
+ const entry={...current,...patch,id,rev:(current?.rev||0)+1,updated:new Date().toISOString(),by:auth.actor,archived:toggle?!current.archived:!!current?.archived}
+ if(patch.credit)entry.credit=retainSources(current,patch.credit)
+ entry.history=current?[{by:current.by,updated:current.updated,title:current.title,credit:current.credit,group:current.group,verified:confirmed(current)},...(current.history||[])].slice(0,12):[]
+ return entry
+}
+async function writeBook(changed,v){
+ const body=await seal(text(JSON.stringify(changed)),'book')
+ if(body.byteLength>3*1024*1024)throw Error('This journal has reached its capacity.')
+ const result=await (await call('book',{method:'PUT',body,base:v})).json()
+ book=changed;version=result.version
+}
 async function persist(id,rev,patch,toggle=false){
  let data=book,v=version
  for(let a=0;a<3;a++){
   const current=data.entries.find(x=>x.id===id)
   if((current?.rev||0)!==rev)throw Error('Another editor changed this entry. Copy your changes and refresh before trying again.')
-  const entry={...current,...patch,id,rev:rev+1,updated:new Date().toISOString(),by:auth.actor,archived:toggle?!current.archived:!!current?.archived}
-  if(current&&patch.credit&&tags(entry).join()===tags(current).join())entry.credit=current.credit
-  entry.history=current?[{by:current.by,updated:current.updated,title:current.title,credit:current.credit,verified:confirmed(current)},...(current.history||[])].slice(0,12):[]
+  const entry=entryUpdate(current,patch,id,toggle)
   const changed={...data,entries:current?data.entries.map(x=>x.id===id?entry:x):[entry,...data.entries]}
-  const body=await seal(text(JSON.stringify(changed)),'book')
-  if(body.byteLength>3*1024*1024)throw Error('This journal has reached its capacity.')
   try{
-   const result=await (await call('book',{method:'PUT',body,base:v})).json()
-   book=changed;version=result.version;return
+   await writeBook(changed,v);return
   }catch(err){if(err.status!==409||a===2)throw err}
   const latest=await getBook();data=latest.data;v=latest.v
  }
@@ -388,12 +726,12 @@ async function quick(r,patch){
  finally{busy=false;$('rows').classList.remove('saving');$('new').disabled=false;render()}
 }
 async function sync(manual=false){
- if(!auth||busy||checking||$('editor').open||document.hidden)return
+ if(!auth||busy||checking||dragging||$('editor').open||document.hidden)return
  checking=true;const before=version
  if(manual)$('sync').textContent='Checking…'
  try{
  const {v,data}=await getBook()
- if(!auth||busy||version!==before)return
+ if(!auth||busy||dragging||version!==before)return
  if(v!==version){book=data;version=v;render();toast('Journal updated')}
  else if(manual)toast('Up to date')
  $('sync').textContent='Up to date'
