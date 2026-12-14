@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a94jOk68yC3tofvIwT5Ti9/N1iV0GmNotiukXgxRjlQ='; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Graphon · Research journal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23135449'/%3E%3Cpath d='M5 5h10v10H5zM17 17h10v10H17z' fill='%23eff5e5'/%3E%3Cpath d='M17 5h10v10H17zM5 17h10v10H5z' fill='%2379b8a9'/%3E%3C/svg%3E">
+<style>:root{--bg:#f7f9f7;--paper:#fff;--ink:#142e2b;--accent:#15594d;--line:#dce4e0;--muted:#546963;--lite:#ecf3ef;--serif:Georgia,'Times New Roman',serif;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);font-size:16px;background:var(--bg)}
+*{box-sizing:border-box}body,h1,h2,h3,p,form{margin:0}button,input,select,textarea{font:inherit;color:inherit}button,a,summary,select{cursor:pointer}a{text-decoration:none;color:inherit}button{background:none;padding:0;border:0}button,a.quiet,.actions,.bar,.brand,.tools,.security,.tabs,.filters,.search,.filtergroup,#resultline,footer,.dialoghead,.dialogfoot,.drop,.fileitem,.filetag,.heading,.edits,#people,.people,.meta{display:flex;align-items:center;gap:9px}button,a.quiet{font-size:.915rem;font-weight:550;justify-content:center;transition:background .13s,color .13s}button:disabled{cursor:wait;opacity:.58}button:focus-visible,a:focus-visible,summary:focus-visible,.drop:focus-within{outline:3px solid #68ab98;outline-offset:3px}svg{display:block;flex:none}span[data-icon]{flex:none}[hidden]{display:none!important}
+header{background:#fff;border-bottom:1px solid var(--line)}.bar,#desk{max-width:1280px;margin:auto;padding:0 42px}.bar{height:74px;justify-content:space-between}.brand{font:600 1.45rem var(--serif);letter-spacing:-.04em;gap:11px;color:#123e37}.brandname,.tools,.security,footer,.sync,.edits{font:500 .885rem -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--muted);letter-spacing:0}.divider{width:1px;height:21px;background:var(--line);margin:0 5px}
+#lobby{display:grid;place-items:center;padding:48px 24px 12vh;min-height:calc(100svh - 75px);background:radial-gradient(ellipse at 15% 95%,#eaf1ec,transparent 63%),var(--bg)}.paper{width:min(930px,100%);display:grid;grid-template-columns:.99fr 1.01fr;overflow:hidden;border-radius:18px;background:white;box-shadow:0 24px 70px #123e3710,0 2px 6px #123e3706;border:1px solid #d7e1db}.figure{background:#0b403b;display:flex;flex-direction:column;justify-content:center;position:relative;color:#d5efe5;overflow:hidden}.figure>svg{width:100%;height:auto}.figure>div{display:flex;align-items:center;font:1.2rem var(--serif);margin:0 9.1% 7.8%;gap:5px}.figure>div span{flex:1;height:1px;background:#ffffff35;margin:0 11px}.figure small{font:500 .82rem -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:.03em}.figure sup{align-self:start;font-size:.73rem;margin-left:-4px}#login{padding:52px 13%;display:flex;flex-direction:column;justify-content:center}.seal{width:43px;height:43px;display:grid;place-items:center;border-radius:50%;background:var(--lite);color:var(--accent);margin-bottom:24px}.seal svg{width:21px;height:21px}h1,h2,h3{font-family:var(--serif);font-weight:400}h1{font-size:clamp(2.2rem,3.4vw,3.2rem);line-height:1.1;letter-spacing:-.045em}#login h1{font-size:clamp(2rem,3vw,2.62rem)}.intro{font-size:1rem;color:var(--muted);line-height:1.55;margin-top:11px}#login .intro{margin-bottom:26px}
+label,legend{display:block;font-size:.9rem;font-weight:600;margin-bottom:8px}input,textarea,select{width:100%;background:white;border:1px solid #cedbd4;outline:0;border-radius:8px;padding:11px 13px;min-width:0;line-height:1.4;font-size:1rem}input::placeholder,textarea::placeholder{color:#74847f}input:focus,textarea:focus,select:focus{border-color:#398472;box-shadow:0 0 0 3px #21856f18}.password{position:relative}.password input{padding-right:42px}.password .iconOnly{position:absolute;top:6px;right:6px}.primary,.quiet{border-radius:8px;min-height:41px;padding:0 16px;white-space:nowrap}.primary{background:var(--accent);color:white;border:1px solid #0b493e;box-shadow:0 1px 2px #0a423621;min-height:44px}.primary:hover{background:#0c4138}.quiet{background:#fff;border:1px solid var(--line);color:var(--ink)}.iconOnly{color:var(--muted);width:34px;height:34px;border-radius:7px;flex:none}.iconOnly:hover,.quiet:hover,.filetag:hover{background:var(--lite);color:var(--accent)}#unlock{margin-top:16px;min-height:46px;font-size:1rem}#inviteField{margin-bottom:15px}.security{margin-top:23px;gap:6px;font-size:.83rem;justify-content:center}.security svg,footer svg{width:16px}[role=alert]{color:#9f462c;font-size:.91rem;line-height:1.5;margin-top:12px}
+#desk{padding-top:49px;padding-bottom:40px}.heading{align-items:flex-end;justify-content:space-between;margin-bottom:38px}.heading .intro{font-size:.94rem}.kicker{font-weight:650;text-transform:uppercase;font-size:.76rem;letter-spacing:.14em;color:#357363;margin-bottom:10px}.tabs{border-bottom:1px solid var(--line);gap:27px;overflow:auto;scrollbar-width:none}.tabs button{padding:0 1px 13px;white-space:nowrap;border-bottom:3px solid transparent;color:var(--muted)}.tabs button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent);font-weight:650}.tabs button:hover{color:#163f35}.tabs small{font-size:.76rem;padding:2px 6px;background:#eaf0ec;border-radius:5px}.tabs [aria-selected=true] small{background:#d8ebe2}.filters{justify-content:space-between;margin:22px 0 18px;gap:12px}.search{max-width:435px;position:relative;flex:1}.search span{position:absolute;left:13px;color:var(--muted)}.search input{padding-left:40px}.selectwrap{position:relative;min-width:0}.selectwrap:after{content:'';position:absolute;right:15px;top:calc(50% - 5px);border-bottom:1.6px solid;border-right:1.6px solid;width:6px;height:6px;transform:rotate(45deg);pointer-events:none;color:var(--muted)}select{appearance:none;cursor:pointer;padding-right:34px}.filters input,.filters select{height:42px;font-size:.91rem;padding-top:8px;padding-bottom:8px}#resultline{font-size:.9rem;gap:15px;color:var(--muted);margin:0 0 14px}.link{color:var(--accent);font-weight:550}.link:hover{text-decoration:underline}.tablewrap{background:#fff;overflow:hidden;border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 12px #17352c04}table{border-collapse:collapse;table-layout:fixed;width:100%;text-align:left}th{font-weight:600;font-size:.86rem;color:#495e57;background:#eff4f1;padding:14px 12px}th:first-child,td:first-child{padding-left:22px}th:first-child{width:42%}th:nth-child(2){width:18%}th:nth-child(4){width:14%}th:last-child{width:56px}td{padding:20px 12px;border-top:1px solid #e2e9e5;vertical-align:middle}tr.entry:hover{background:#fafcfa}td .name{display:block;width:100%;text-align:left;font-size:1.01rem;font-weight:600;line-height:1.42;overflow-wrap:anywhere}td .name:hover{color:#146957;text-decoration:underline;text-underline-offset:3px}.meta{font-size:.8rem;gap:7px;color:var(--muted);flex-wrap:wrap;margin-top:7px;line-height:1.3}.meta span+span:before{content:'·';padding-right:7px}.meta span:first-child{font-weight:550;color:#397261}.people,.docs{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.people{justify-content:flex-start}.badge,.status,.filetag{white-space:nowrap;line-height:1.3;font-size:.82rem;font-weight:550}.badge,.status{padding:5px 9px;border-radius:6px;background:#eaf0ed;color:#436257;display:inline-block}.status{border-radius:20px;padding:5px 11px}.status.review{background:#fdf2d9;color:#77520d}.status.open{background:#e5effb;color:#275280}.status.checked{background:#dff2e5;color:#1e613b}.status.disputed{background:#ffede6;color:#93482e}.status.superseded{background:#eee;color:#625e5a}.filetag{border:1px solid var(--line);border-radius:6px;padding:5px 8px;gap:5px;background:#fff;color:#344c45}.filetag svg{height:15px;width:15px;color:#53756c}.filetag.pdf svg{color:#b84b3c}.attach{font-size:.83rem;margin-left:0;gap:4px;min-width:30px;height:30px}.docs .attach:hover{color:var(--accent)}td .role{display:block;text-align:left;font-weight:400;color:var(--muted);font-size:.79rem;margin:6px 0 0}.edit{opacity:.75}.edit:hover{opacity:1}#empty{padding:70px 10px;text-align:center}#empty svg,#empty button{margin:auto}h3{font-size:1.55rem;margin:12px 0}footer{margin-top:19px;font-size:.84rem}.spacer{flex:1}
+dialog{border:0;color:var(--ink);border-radius:16px;padding:0;width:min(640px,calc(100vw - 32px));max-height:94dvh;box-shadow:0 30px 100px #071f1a33}dialog::backdrop{background:#0e27276b;backdrop-filter:blur(3px)}body:has(dialog[open]){overflow:hidden}.dialoghead,.dialogfoot{padding:16px 25px;background:#fff;position:sticky;z-index:1;gap:12px}.dialoghead{top:0;justify-content:space-between;border-bottom:1px solid var(--line)}.dialogfoot{bottom:0;border-top:1px solid var(--line)}h2{font-size:1.7rem;letter-spacing:-.035em}.dialogbody{padding:23px 25px}.dialogbody>label:not(:first-child),fieldset,.pair{margin-top:17px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pair>div{min-width:0}.dialogbody textarea{resize:vertical;min-height:76px}fieldset{padding:0;border:0;margin-left:0;margin-right:0}legend{padding:0}legend small,.drop small,.fileitem small,details{font-size:.82rem;font-weight:400;color:var(--muted)}legend small{margin-left:6px}#people{gap:8px;flex-wrap:wrap}#people label{position:relative;cursor:pointer;margin:0}#people input,.drop input{position:absolute;width:1px;height:1px;opacity:0;padding:0}#people span{border:1px solid #ccd8d0;border-radius:7px;padding:8px 13px;display:block;font-weight:500;font-size:.9rem}#people input:checked+span{color:var(--accent);background:#e4f2eb;border-color:#38846e}#people input:checked+span:before{content:'✓ ';font-weight:bold}#people input:focus-visible+span{box-shadow:0 0 0 3px #21856f33}.dialogbody .drop{border:1px dashed #9fbab0;border-radius:9px;justify-content:center;padding:17px;position:relative;background:#f8fbf9;text-align:center;gap:12px;line-height:1.55;cursor:pointer;margin-top:0!important;font-weight:400}.drop strong{color:var(--accent)}.drop.over,.drop:hover{background:var(--lite)}.fileitem{padding:6px 0;border-bottom:1px solid var(--line)}.fileitem button:first-child{font-size:.89rem;overflow-wrap:anywhere;text-align:left;justify-content:start;flex:1}.fileitem button:hover{color:var(--accent)}.fileitem small{white-space:nowrap}.fileitem>span{overflow-wrap:anywhere;flex:1}details{margin-top:18px}summary{font-size:.88rem;font-weight:500}#changes>div{padding-top:10px;line-height:1.5;overflow-wrap:anywhere}#archive{color:var(--muted)}#viewer{width:min(900px,calc(100vw - 32px))}#fileName{font-size:1.15rem;font-family:inherit;letter-spacing:normal;word-break:break-all}#fileBody{padding:20px 24px;max-height:72vh;overflow:auto}#fileBody img{max-width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.875rem;line-height:1.55}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);max-width:95vw;width:max-content;background:#153f38;color:white;font-size:.95rem;border-radius:9px;padding:14px 19px;z-index:5;box-shadow:0 4px 20px #153f3824}
+@media(max-width:980px){.bar,#desk{padding-left:22px;padding-right:22px}th:first-child{width:37%}th:nth-child(2){width:19%}th:nth-child(4){width:15%}th:last-child{width:46px}th,td{padding-left:7px;padding-right:7px}.tabs{gap:20px}.filters{flex-wrap:wrap}.filtergroup{gap:6px}.filters select{max-width:160px}#login{padding:40px 9%}}
+@media(max-width:760px){.bar{height:62px}.brandname,.divider,.sync{display:none}.bar,#desk{padding-left:16px;padding-right:16px}.brand{font-size:1.25rem;gap:7px}.brand svg{width:27px}.tools{font-size:.8rem;gap:6px}.quiet{min-height:36px;padding:0 10px}#lobby{padding:30px 18px 8vh;min-height:calc(100svh - 63px)}.paper{grid-template-columns:1fr;max-width:435px}.figure{height:clamp(176px,51vw,230px);justify-content:center;align-items:center}.figure>div{display:none}.figure>svg{width:auto;height:100%;object-fit:contain}#login{padding:30px 26px 34px}.seal{display:none}.heading{align-items:flex-start;margin-bottom:26px}.heading .primary{padding:0 12px;margin-top:23px;gap:4px}.heading h1{font-size:clamp(1.7rem,6.3vw,2.45rem)}.heading .intro{font-size:.86rem;margin-top:8px}#desk{padding-top:30px}.filters{flex-direction:column;align-items:stretch;gap:8px;margin-top:14px}.search{max-width:none}.filtergroup{display:grid;grid-template-columns:1.18fr 1fr 1fr}.filters select{max-width:none;font-size:.8rem;padding-left:8px;padding-right:20px}.selectwrap:after{right:9px}.tabs{gap:18px}.tabs button{font-size:.9rem}thead{display:none}table,tbody{display:block}tr.entry{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:'name name' 'people people' 'docs docs' 'status edit';align-items:center;gap:13px;padding:18px;border-top:1px solid var(--line)}tr.entry:first-child{border:0}.entry td,.entry td:first-child{padding:0;border:0}.entry td:nth-child(1){grid-area:name}.entry td:nth-child(2){grid-area:people}.entry td:nth-child(3){grid-area:docs}.entry td:nth-child(4){grid-area:status}.entry td:nth-child(5){grid-area:edit;justify-self:end}td .role{margin:0 0 0 4px}.dialogbody{padding:18px 16px}.dialoghead,.dialogfoot{padding:12px 15px}.dialogfoot{gap:7px}#people span{padding:7px 9px}#people{gap:5px}.dialogbody .pair{gap:9px}dialog{width:calc(100vw - 16px)}#fileName{font-size:.875rem}.drop svg{display:none}#user{padding:5px 8px}.meta{font-size:.79rem}footer,footer button{font-size:.78rem}footer{gap:4px}#toast{max-width:92vw}}
+@media(max-width:380px){.heading .primary{font-size:.81rem}.heading .primary svg{display:none}.tools,.tools button{font-size:.78rem}.heading h1{font-size:1.56rem}.filtergroup{grid-template-columns:1fr 1fr}.filtergroup>div:last-child{grid-column:span 2}#login{padding-left:20px;padding-right:20px}}
+.pdfopen{display:inline-flex;align-items:center;font-size:.95rem;font-weight:550}.people .role{flex-basis:100%;margin:0}.filtergroup select:focus-visible{outline-offset:1px}#editor input[type=date]{height:46px}.actions{flex:none}
+@media(min-width:761px){.people{gap:5px;align-items:flex-start}}
+@media(max-width:760px){.people .role{flex-basis:auto;margin:0 0 0 5px}}
+.heading{margin-bottom:24px}.choice{font-size:.86rem;font-weight:550;min-height:31px;padding:5px 10px;border:1px solid var(--line);background:#fff;color:#677a73;border-radius:7px}
+.choice[aria-pressed=true].human{color:#135b49;background:#e0f1e9;border-color:#b2dece}
+.choice[aria-pressed=true].ai{color:#5b478a;background:#f0ebfb;border-color:#d8cef3}
+.choice[aria-pressed=true]:before{content:'✓';font-size:.76rem;margin-right:-4px}
+.choice:hover{border-color:#90aa9e}
+.done{cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:.89rem;color:#556962;font-weight:500;margin:0}
+.done input{padding:0;margin:0;width:18px;height:18px;accent-color:#175e4d;cursor:pointer;box-shadow:none}
+.done input:checked+span{color:#14594e;font-weight:600}
+td .name{font-weight:550}
+.saving{opacity:.7;pointer-events:none}
+.dialogbody label small{color:var(--muted);font-weight:400}
+@media(min-width:761px){th:nth-child(1){width:40%}th:nth-child(2){width:19%}th:nth-child(4){width:12%}td{padding-top:16px;padding-bottom:16px}}
+@media(max-width:760px){.filters{flex-direction:row;align-items:center;flex-wrap:nowrap}.search{flex:1;min-width:0}.filters input{font-size:.9rem}#copy{font-size:.83rem;min-height:42px}.people:before,.docs:before{font-size:.8rem;color:var(--muted);width:79px}.people:before{content:'Written by'}.docs:before{content:'Documents'}.done:before{content:'Verified?';font-size:.8rem;color:var(--muted);width:76px}.dialogbody .done:before{content:none}.done{white-space:nowrap}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><g fill="currentColor"><rect x="1" y="1" width="13" height="13" rx="2"/><rect x="17" y="17" width="13" height="13" rx="2"/></g><g fill="#7cb5a4"><rect x="17" y="1" width="13" height="13" rx="2"/><rect x="1" y="17" width="13" height="13" rx="2"/></g></svg>Graphon<span class="divider"></span><span class="brandname">Research journal</span></div>
+<div class="tools" id="publicTools"><span data-icon="lock"></span> Private workspace</div>
+<div class="tools" hidden id="userTools"><span class="sync" id="sync" role="status"></span><button id="refresh" class="iconOnly" title="Refresh" aria-label="Refresh" data-icon="refresh"></button><button id="lock" class="quiet"><span data-icon="lock"></span>Lock</button></div>
+</div></header>
+<main id="lobby">
+<div class="paper">
+<div class="figure"><svg id="phase" role="img" aria-label="Edge–triangle phase diagram from the M393C atlas. The interiors of the A, B, C and F regions are schematic." viewBox="0 0 440 443" fill="#deefe6" font-size="13"></svg><div>Phase diagram<span></span><small>Schematic</small></div></div>
+<form id="login" autocomplete="off">
+<div class="seal" data-icon="lock"></div><h1>Research journal</h1>
+<p class="intro">Enter your password to read and edit the shared journal.</p>
+<div id="inviteField" hidden><label for="invite">Invitation link</label><input type="password" id="invite" placeholder="Paste the full private link" autocomplete="off" spellcheck="false"></div>
+<label for="password">Password</label>
+<div class="password"><input type="password" required id="password" autocomplete="off" maxlength="128" placeholder="Enter password"><button class="iconOnly" type="button" id="show" aria-label="Show password" data-icon="eye"></button></div>
+<button class="primary" id="unlock">Unlock journal</button>
+<p id="error" role="alert" hidden></p>
+<div class="security"><span data-icon="shield"></span>Entries and files are encrypted</div>
+</form>
+</div>
+<noscript>This journal requires JavaScript for decryption.</noscript>
+</main>
+<main id="desk" hidden>
+<section class="heading">
+<div><div class="kicker">Edge–triangle model</div><h1>Research journal</h1><p class="intro" id="totals"></p></div>
+<button id="new" class="primary"><span data-icon="plus"></span>New entry</button>
+</section>
+<div class="filters">
+<div class="search"><span data-icon="search"></span><input type="search" id="query" placeholder="Search the journal" aria-label="Search the journal"></div>
+<button class="quiet" id="copy"><span data-icon="link"></span>Copy private link</button>
+</div>
+<div class="tablewrap">
+<table><thead><tr><th>Content</th><th>Written by</th><th>Documents</th><th>Verified?</th><th aria-label="Edit"></th></tr></thead><tbody id="rows"></tbody></table>
+<div hidden id="empty"><div data-icon="search"></div><h3>No matching entries</h3><button class="link" id="clear">Clear filters</button></div>
+</div>
+<footer><span data-icon="shield"></span>Encrypted shared journal<span class="spacer"></span><button class="link" id="archived">View archive</button></footer>
+</main>
+<dialog id="editor" aria-labelledby="edTitle">
+<form id="editForm">
+<div class="dialoghead"><h2 id="edTitle">New entry</h2><button class="iconOnly" type="button" id="close" aria-label="Close" data-icon="x"></button></div>
+<div class="dialogbody">
+<label for="title">Content</label><input id="title" required maxlength="190" placeholder="Title of the document, result or idea">
+<fieldset><legend>Written by <small>Select one or both</small></legend><div id="people"></div></fieldset>
+<label for="notes">Notes <small>(optional)</small></label><textarea rows="3" id="notes" maxlength="7000" placeholder="Add details or a question for review…"></textarea>
+<label for="pick">Documents</label><label class="drop" id="drop" for="pick"><span data-icon="upload"></span><span><strong>Choose files</strong> or drop them here<br><small>PDF, TeX, Lean, text, images, data and more · 20 MB per file</small></span><input type="file" id="pick" multiple></label>
+<div id="attachments"></div><p hidden id="editError" role="alert"></p>
+<label class="done"><input type="checkbox" id="verified"> Verified</label><details id="past" hidden><summary>Change history</summary><div id="changes"></div></details>
+</div>
+<div class="dialogfoot"><button id="archive" class="link" type="button">Archive</button><span class="spacer"></span><button type="button" id="cancel" class="quiet">Cancel</button><button class="primary" id="save">Save changes</button></div>
+</form></dialog>
+<dialog id="viewer" aria-labelledby="fileName">
+<div class="dialoghead"><h2 id="fileName">Document</h2><div class="actions"><a id="download" download class="quiet"><span data-icon="download"></span>Download</a><button class="iconOnly" id="closePreview" aria-label="Close preview" data-icon="x"></button></div></div>
+<div id="fileBody"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script>'use strict';
+(()=>{
+if(self!==top){document.body.replaceChildren();return}
+const api='https://graphon-journal-e4888e8a.heym0701.chatgpt.site/api/', $=s=>document.getElementById(s)
+const paths={link:'<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 1 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/>',
+ lock:'<rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/>',
+ eye:'<path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+ off:'<path d="M2 2l20 20M9 5a11 11 0 0 1 13 7 16 16 0 0 1-3 4M5 7a14 14 0 0 0-3 5q7 12 15 6M10 10q-2 5 4 4"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M6 18 18 6"/>',
+ shield:'<path d="M12 2l8 3v6q0 6.5-8 11-8-4.5-8-11V5zM8.5 11l2.5 3 5-5"/>',
+ search:'<circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>',
+ refresh:'<path d="M3 10a9 9 0 0 1 16-4l2 3M21 4v5h-5M21 14a9 9 0 0 1-16 4l-2-3M3 20v-5h5"/>',
+ upload:'<path d="M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 3v13M7 8l5-5 5 5"/>',
+ download:'<path d="M3 16v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3M12 3v12M7 10l5 5 5-5"/>',
+ edit:'<path d="M4 16 16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4"/>',
+ file:'<path d="M6 2h8l5 5v14H5V2zM14 2v6h5M8 13h8M8 17h6"/>',
+ clip:'<path d="M21 11l-9 9C5 26-2 18 4 12l9-9c5-4 11 1 6 6l-9 9c-2 2-5-1-3-3l8-8"/>'};
+const icon=x=>'<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[x]+'</svg>';
+document.querySelectorAll('[data-icon]').forEach(n=>n.innerHTML=icon(n.dataset.icon))
+// From the M393C edge–triangle phase atlas (regions.js).
+// Topological reconstruction of KRRS (2017), Figure 1, not measured boundaries.
+// Shared curves are traced once so neighboring cells meet without gaps.
+const NUMERICAL_REGIONS=(()=>{
+ const O=[321,1150],T=[1013,254],R=[672,899];
+ const C={2:[699,1150],3:[784,1121],4:[912,1008],5:[946,858],6:[969,728]};
+ const P={3:[831,890],4:[915,791],5:[935,685],6:[961,610]};
+ const J={3:[760,1056],4:[903,968],5:[937,821],6:[957,688]};
+ const line=(a,b)=>[a,b];
+ const cubic=(a,b,c,d)=>Array.from({length:257},(_,i)=>{const t=i/256,s=1-t;return[0,1].map(k=>s*s*s*a[k]+3*s*s*t*b[k]+3*s*t*t*c[k]+t*t*t*d[k]);});
+ const join=(...parts)=>parts.flatMap((p,i)=>i?p.slice(1):p);
+ const rev=p=>[...p].reverse();
+ const er0=cubic(O,[490,1130],[600,1000],R),er1=cubic(R,[800,750],[940,480],T),er=join(er0,er1);
+ const upper=cubic(O,[560,955],[850,565],T);
+ const low={2:cubic(C[2],[726,1140],[758,1133],C[3]),3:cubic(C[3],[860,1100],[897,1060],C[4]),4:cubic(C[4],[936,960],[943,910],C[5]),5:cubic(C[5],[958,805],[967,765],C[6])};
+ const floor=line(O,C[2]),tail=cubic(C[6],[990,600],[1003,400],T),lower=join(floor,...Object.values(low),tail);
+ const a2=join(cubic(R,[716,912],[727,947],[731,980]),cubic([731,980],[728,1058],[717,1120],C[2]));
+ const left={3:cubic(P[3],[770,889],[736,962],J[3]),4:cubic(P[4],[884,790],[888,885],J[4]),5:cubic(P[5],[929,682],[930,775],J[5]),6:cubic(P[6],[944,604],[951,666],J[6])};
+ const foot={3:cubic(J[3],[768,1085],[776,1107],C[3]),4:cubic(J[4],[906,984],[910,999],C[4]),5:cubic(J[5],[940,835],[944,850],C[5]),6:cubic(J[6],[963,713],[967,724],C[6])};
+ const right={3:cubic(P[3],[902,891],[895,1003],C[3]),4:cubic(P[4],[948,782],[940,903],C[4]),5:cubic(P[5],[950,685],[952,785],C[5]),6:cubic(P[6],[975,604],[976,686],C[6])};
+ const bridge={2:cubic(C[2],[729,1126],[750,1099],J[3]),3:cubic(C[3],[866,1098],[896,1059],J[4]),4:cubic(C[4],[936,931],[940,882],J[5]),5:cubic(C[5],[959,791],[959,733],J[6])};
+ const top={3:cubic(P[3],[899,680],[973,430],T),4:cubic(P[4],[946,609],[983,404],T),5:cubic(P[5],[964,547],[995,375],T),6:cubic(P[6],[986,493],[1000,350],T)};
+ const interp=(pts,x)=>{for(let i=1;i<pts.length;i++){if(x<=pts[i][0]){const a=pts[i-1],b=pts[i],u=(x-a[0])/(b[0]-a[0]||1);return a[1]+u*(b[1]-a[1]);}}return pts[pts.length-1][1];};
+ const anchors=[[321,0],[699,.5],[784,2/3],[912,.75],[946,.8],[969,5/6],[1013,1]];
+ const warp=([x,y])=>{const e=Math.max(0,Math.min(1,interp(anchors,x))),yl=interp(lower,x),yr=interp(er,x),yu=interp(upper,x);let q=y>=yr?(yl-y)/(yl-yr||1):1+(yr-y)/(yr-yu||1);return[e,Math.max(0,Math.min(2,q))];};
+ const cells=[];
+ const add=(id,phase,n,label,polygon,color)=>{const points=[];polygon.forEach((p,i)=>{if(p[0]===T[0]||p[0]===O[0]){const neighbors=[polygon[i-1],polygon[i+1]].filter(q=>q&&q[0]!==p[0]);for(const q of neighbors)points.push([p[0]===T[0]?.99999:.00001,warp(q)[1]]);}else points.push(warp(p));});cells.push({id,phase,n,label,color,points});};
+ add('a2','A2',2,'A(2,0)',join(er0,a2,rev(floor)),'#cbb78d');
+ for(let n=3;n<=6;n++)add('a'+n,'A',n,`A(${n},0)`,join(left[n],foot[n],rev(right[n])),['#d7c7a4','#c0a46e','#e3d6b8','#af935b'][n-3]);
+ add('b1','B1',1,'B(1,1)',join(rev(er1),a2,bridge[2],rev(left[3]),top[3]),'#9db7a5');
+ for(let n=2;n<=4;n++)add('b'+n,'B',n,`B(${n},1)`,join(rev(top[n+1]),right[n+1],bridge[n+1],rev(left[n+2]),top[n+2]),['#b5c9ba','#7d9d8b','#c5d6c8'][n-2]);
+ for(let n=1;n<=4;n++)add('c'+n,'C',n,`C(${n},2)`,join(bridge[n+1],foot[n+2],rev(low[n+1])),['#a3bac7','#829fae','#bdcdd6','#6e8e9e'][n-1]);
+ add('f','F',1,'F(1,1)',join(upper,rev(er)),'#c7b6bd');
+ return cells;
+})();
+
+function lower(e){if(e<=.5)return 0;if(e>=1)return 1;const n=Math.max(1,Math.floor(e/(1-e)+1e-10));const c=(1+Math.sqrt(Math.max(0,1-(n+2)*e/(n+1))))/(n+2);return n*(n+1)*(n+2)*c**3-3*n*(n+1)*c*c+3*n*e*c;}
+function lowerPoints(){const out=[[0,0],[.5,0]];for(let n=1;n<=100;n++){const a=n/(n+1),b=(n+1)/(n+2);for(let j=1;j<=32;j++){const e=a+(b-a)*j/32;out.push([e,lower(e)]);}}out.push([1,1]);return out;}
+function points(f,a=0,b=1,n=500){return Array.from({length:n+1},(_,i)=>{const e=a+(b-a)*i/n;return [e,f(e)]});}
+
+function phaseFigure(){
+ const x=e=>+(56+340*e).toFixed(3),y=t=>+(356-300*t).toFixed(3)
+ const path=ps=>ps.map(([e,t],i)=>(i?'L':'M')+x(e)+' '+y(t)).join('')
+ let html='<defs><pattern id="infeasible" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#aac8bb" stroke-width=".6" opacity=".26"/></pattern></defs><rect x="56" y="56" width="340" height="300" fill="url(#infeasible)"/>'
+ html+='<path fill="#dee5d6" d="'+path([...lowerPoints(),...points(e=>e**1.5).reverse()])+'Z"/>'
+ for(const cell of NUMERICAL_REGIONS){
+  const pts=cell.points.map(([e,q])=>[e,q<=1?lower(e)+q*(e**3-lower(e)):e**3+(q-1)*(e**1.5-e**3)])
+  html+='<path d="'+path(pts)+'Z" fill="'+cell.color+'" stroke="#16463f" stroke-width=".7" stroke-linejoin="round"/>'
+ }
+ for(let i=0;i<=4;i++){
+  const xx=x(i/4),yy=y(i/4)
+  html+='<path d="M'+xx+' 56V356 M56 '+yy+'H396" stroke="#cbe5d6" stroke-width=".8" opacity="'+(i===0?'.8':'.26')+'"/>'
+  if(i%2===0){
+   html+='<text text-anchor="middle" x="'+xx+'" y="377">'+(i/4).toFixed(1)+'</text><text text-anchor="end" x="46" y="'+(yy+4)+'">'+(i/4).toFixed(1)+'</text>'
+  }
+ }
+ for(const curve of [lowerPoints(),points(e=>e**1.5),points(e=>e**3)])html+='<path d="'+path(curve)+'" stroke="#f4f2df" stroke-width="1.6" stroke-linejoin="round" fill="none"/>'
+ for(let n=2;n<=7;n++){
+ const e=(n-1)/n,t=(n-1)*(n-2)/n**2
+ html+='<circle cx="'+x(e)+'" cy="'+y(t)+'" r="3.5" stroke="#153b35" stroke-width="1.3" fill="#fff6da"/>'
+ }
+ html+='<g font-family="Georgia,serif" font-style="italic" font-size="19"><text x="50" y="39">t</text><text x="409" y="362">e</text><text x="119" y="224">t = e<tspan dy="-7" font-size="12" font-style="normal">3/2</tspan></text><text x="338" y="326">t = e<tspan dy="-7" font-size="12" font-style="normal">3</tspan></text></g>'
+ html+='<path d="M150 233 187 285M330 315 287 262" fill="none" stroke="#e7f2e9" stroke-width="1.1"/>'
+ const labels=[['A','#d7c7a4'],['B','#9db7a5'],['C','#a3bac7'],['F','#c7b6bd']]
+ labels.forEach(([l,col],i)=>{let pos=98+i*70;html+='<rect x="'+pos+'" y="403" width="12" height="12" rx="2" fill="'+col+'"/><text x="'+(pos+20)+'" y="415" font-size="16" font-family="Georgia,serif" font-style="italic">'+l+'</text>'})
+ $('phase').innerHTML=html
+}
+phaseFigure()
+
+const contributors=['Human','AI']
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const enc=new TextEncoder(),text=s=>enc.encode(s),decode=d=>new TextDecoder().decode(d)
+const random=n=>crypto.getRandomValues(new Uint8Array(n)), hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join(''), uid=()=>hex(random(16))
+const readFrag=s=>s.trim().match(/(?:^|#)(?:key=)?([A-Za-z0-9_-]{43})$/)?.[1]||''
+let link=readFrag(location.hash), auth=null,book=null,version=null,archived=false,editing=null,oldRev=0,files=[],busy=false,previewUrl=null,lastTouch=Date.now(),toastTimer,checking=false,dirty=false
+if(location.hash)history.replaceState(null,'',location.pathname);
+$('inviteField').hidden=!!link
+const toast=s=>{clearTimeout(toastTimer);$('toast').textContent=s;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,4300)}
+const warn=(id,msg='')=>{$(id).textContent=msg;$(id).hidden=!msg}
+function lock(){
+ if(previewUrl) URL.revokeObjectURL(previewUrl);
+ location.replace(location.pathname+'?locked=1')
+}
+$('lock').onclick=lock
+for(const t of ['pointerdown','keydown','scroll','touchstart'])document.addEventListener(t,()=>{lastTouch=Date.now()},{capture:true,passive:true})
+setInterval(()=>{if(auth&&!busy&&Date.now()-lastTouch>30*60*1000)lock()},15000)
+addEventListener('pagehide',()=>{if(auth){document.body.replaceChildren();auth=null;book=null}})
+addEventListener('pageshow',ev=>{if(ev.persisted)location.reload()})
+$('show').onclick=()=>{const on=$('password').type==='password';$('password').type=on?'text':'password';$('show').innerHTML=icon(on?'off':'eye');$('show').setAttribute('aria-label',on?'Hide password':'Show password')}
+async function call(endpoint,{method='GET',body,base,session=auth}={}){
+ const headers={'X-Journal-Gate':session.gate,'X-Journal-Proof':session.proof}
+ if(base)headers['X-Journal-Base']=base
+ const res=await fetch(api+endpoint,{method,body,headers,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(90000)})
+ if(!res.ok){
+ const err=new Error(({401:'Check the full invitation link and password.',429:'Too many attempts. Try again in five minutes.',409:'The journal changed. Please try saving again.',413:'The upload exceeds the size limit.',404:'The requested item is unavailable.'})[res.status]||'Cannot connect to the journal. Please try again.');err.status=res.status;throw err
+ }
+ return res
+}
+async function openBox(buf,id,key=auth.key){
+ const data=new Uint8Array(buf)
+ return await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12),additionalData:text('journal:'+id+':v1')},key,data.slice(12))
+}
+async function seal(data,id){
+ const iv=random(12)
+ const out=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:text('journal:'+id+':v1')},auth.key,data)
+ const all=new Uint8Array(12+out.byteLength);all.set(iv);all.set(new Uint8Array(out),12);return all
+}
+async function getBook(session=auth){
+ const r=await call('book',{session}), v=r.headers.get('X-Journal-Version')
+ if(!v)throw Error('The journal version is unavailable. Try again.')
+ if(v===version&&book)return {v,data:book}
+ const data=JSON.parse(decode(await openBox(await r.arrayBuffer(),'book',session.key)))
+ if(data.schema!==1||!Array.isArray(data.entries))throw Error('Please reload this page.')
+ return {v,data}
+}
+async function signIn(pw,invite){
+ const start=await crypto.subtle.importKey('raw',text(pw),'PBKDF2',false,['deriveBits'])
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:text('journal:access:v1:'+invite),iterations:420000},start,512)
+ const session={gate:hex(await crypto.subtle.digest('SHA-256',text('journal:gate:'+invite))),proof:hex(bits.slice(0,32))}
+ const r=await call('unlock',{method:'POST',session}),{actor,wrapped}=await r.json()
+ const wrap=await crypto.subtle.importKey('raw',bits.slice(32),'AES-GCM',false,['decrypt'])
+ const key=await openBox(Uint8Array.from(atob(wrapped),x=>x.charCodeAt(0)),'key',wrap)
+ session.actor=actor;session.key=await crypto.subtle.importKey('raw',key,'AES-GCM',false,['encrypt','decrypt'])
+ const {v,data}=await getBook(session)
+ auth=session;version=v;book=data
+}
+$('login').onsubmit=async e=>{
+ e.preventDefault();if(busy)return;warn('error')
+ const invite=link||readFrag($('invite').value)
+ if(!invite){warn('error','Paste the complete private link, including the part after #.');return}
+ busy=true;$('unlock').disabled=true;$('unlock').textContent='Unlocking…'
+ try{
+ await signIn($('password').value,invite)
+ link=invite;$('password').value='';$('invite').value='';$('login').reset()
+ $('lobby').hidden=$('publicTools').hidden=true;$('desk').hidden=$('userTools').hidden=false
+ $('sync').textContent='Up to date';lastTouch=Date.now();render()
+ }catch(err){warn('error',err.status?err.message:'Could not unlock the journal. Check your connection and try again.');$('password').select()}
+ finally{busy=false;$('unlock').disabled=false;$('unlock').textContent='Unlock journal'}
+}
+$('copy').onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText(location.origin+location.pathname+'#'+link)
+  toast('Private link copied. Share it only with your collaborator.')
+ }catch{toast('Could not copy the link. Use the link in your original invitation.')}
+}
+function tags(r){const arr=r.credit||[];return contributors.filter(v=>arr.some(q=>v==='AI'?q.startsWith('AI'):q==='Human'||/^[A-Z]{2}$/.test(q)))}
+function confirmed(r){return r.verified??(r.status==='Checked')}
+$('people').innerHTML=contributors.map(p=>'<label><input type="checkbox" value="'+esc(p)+'"><span>'+esc(p)+'</span></label>').join('')
+const ext=name=>(name.split('.').pop()||'File').toLowerCase(),typeLabel=s=>({tex:'TeX',lean:'Lean'})[s]||(s.length<7?s.toUpperCase():'File')
+const size=n=>n<1024?n+' B':n<1048576?Math.ceil(n/1024)+' KB':(n/1048576).toFixed(1)+' MB'
+function dateLabel(v){return v?new Date(v+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):''}
+function fileButtons(r){
+ const counts={},seen={}
+ for(let f of r.files){let t=ext(f.name);counts[t]=(counts[t]||0)+1}
+ return r.files.map((f,j)=>{
+ let t=ext(f.name);seen[t]=(seen[t]||0)+1
+ return '<button class="filetag '+(t==='pdf'?'pdf':'')+'" title="'+esc(f.name)+'" aria-label="Open '+esc(f.name)+'" data-file="'+j+'">'+icon('file')+esc(typeLabel(t))+(counts[t]>1?' '+seen[t]:'')+'</button>'
+ }).join('')+'<button class="iconOnly attach" data-attach title="Upload documents" aria-label="Upload documents">'+icon('upload')+(!r.files.length?' Upload':'')+'</button>'
+}
+function row(r){
+ const chosen=tags(r)
+ const badges=contributors.map(c=>'<button class="choice '+c.toLowerCase()+'" data-person="'+c+'" aria-pressed="'+chosen.includes(c)+'" title="Toggle '+c+' contribution">'+c+'</button>').join('')
+ const verified=confirmed(r)
+ return '<tr class="entry" data-id="'+esc(r.id)+'"><td><button class="name" data-edit>'+esc(r.title)+'</button></td><td><div class="people">'+badges+'</div></td><td><div class="docs">'+fileButtons(r)+'</div></td><td><label class="done"><input type="checkbox" aria-label="Verified: '+esc(r.title)+'" data-done '+(verified?' checked':'')+'><span>'+(verified?'Yes':'No')+'</span></label></td><td><button class="iconOnly edit" data-edit title="Edit entry" aria-label="Edit '+esc(r.title)+'">'+icon('edit')+'</button></td></tr>'
+}
+function render(){
+ if(!book)return
+ const scope=book.entries.filter(r=>!!r.archived===archived)
+ $('archived').textContent=archived?'Back to journal':'View archive ('+(book.entries.length-scope.length)+')'
+ $('totals').textContent=(archived?'Archive · ':'')+scope.length+' entries  ·  '+scope.filter(confirmed).length+' verified'
+ const terms=$('query').value.trim().toLowerCase().split(/\s+/)
+ const rows=scope.filter(r=>terms.every(t=>[r.title,r.notes,...tags(r),...r.files.map(f=>f.name)].join(' ').toLowerCase().includes(t)))
+ $('rows').innerHTML=rows.map(row).join('');$('empty').hidden=rows.length>0
+}
+function reset(){$('query').value='';render()}
+$('rows').onclick=e=>{
+ const btn=e.target.closest('button');if(!btn||busy)return
+ const r=book.entries.find(r=>r.id===btn.closest('tr').dataset.id)
+ if(!r)return
+ if(btn.hasAttribute('data-file'))return preview(r.files[+btn.dataset.file])
+ if(btn.dataset.person){
+  const chosen=tags(r),c=btn.dataset.person
+  const credit=chosen.includes(c)?chosen.filter(t=>t!==c):[...chosen,c]
+  btn.setAttribute('aria-pressed',credit.includes(c));return quick(r,{credit})
+ }
+ edit(r);if(btn.hasAttribute('data-attach')){$('drop').scrollIntoView({block:'center'});$('pick').click()}
+}
+$('rows').onchange=e=>{
+ const ck=e.target;if(!ck.hasAttribute('data-done'))return
+ if(busy){ck.checked=!ck.checked;return}
+ const r=book.entries.find(r=>r.id===ck.closest('tr').dataset.id)
+ if(r){ck.nextElementSibling.textContent=ck.checked?'Yes':'No';quick(r,{verified:ck.checked})}
+}
+$('query').oninput=render
+$('archived').onclick=()=>{archived=!archived;reset();scrollTo(0,0)}
+$('clear').onclick=reset
+function closePreview(){if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null}$('fileBody').replaceChildren();$('download').removeAttribute('href')}
+$('viewer').onclose=closePreview;$('closePreview').onclick=()=>$('viewer').close()
+let viewId=0
+async function preview(f){
+ const id=++viewId
+ $('fileName').textContent=f.name;$('fileBody').textContent='Opening encrypted file…';$('download').hidden=true
+ $('viewer').showModal()
+ try{
+ const r=await call('file/'+f.id),raw=await openBox(await r.arrayBuffer(),f.id)
+ if(!auth||!$('viewer').open||viewId!==id)return
+ const fmt=ext(f.name), image=['png','jpeg','jpg','webp','gif'].includes(fmt),plain=['tex','txt','lean','md','csv','log','json'].includes(fmt)
+ const isPdf=fmt==='pdf'&&decode(raw.slice(0,5))==='%PDF-'
+ const mime=isPdf?'application/pdf':image?'image/'+(fmt==='jpg'?'jpeg':fmt):'application/octet-stream'
+ previewUrl=URL.createObjectURL(new Blob([raw],{type:mime}));$('download').href=previewUrl;$('download').download=f.name;$('download').hidden=false
+ const area=$('fileBody');area.replaceChildren()
+ if(isPdf){
+ const a=document.createElement('a');a.href=previewUrl;a.target='_blank';a.rel='noopener noreferrer';a.className='primary pdfopen';a.textContent='Open PDF in new tab';area.append(a)
+ const p=document.createElement('p');p.className='intro';p.textContent='PDF · '+size(f.size)+' · Decrypted on this device';area.append(p)
+ }else if(image){const img=new Image();img.src=previewUrl;img.alt=f.name;area.append(img)}
+ else if(plain){const pre=document.createElement('pre');pre.textContent=decode(raw.slice(0,350000))+(raw.byteLength>350000?'\n… Download the file to read the rest.':'');area.append(pre)}
+ else area.textContent='Ready to download · '+size(f.size)
+ }catch(err){if(viewId===id)$('fileBody').textContent='The file could not be opened. Check your connection and try again.'}
+}
+function showFiles(){
+ $('attachments').innerHTML=files.map((f,i)=>'<div class="fileitem">'+(f.local?'<span>'+esc(f.name)+'</span>':'<button type="button" data-view="'+i+'">'+icon('file')+esc(f.name)+'</button>')+'<small>'+size(f.size)+'</small><button type="button" class="iconOnly" data-remove="'+i+'" aria-label="Detach '+esc(f.name)+'">'+icon('x')+'</button></div>').join('')
+}
+$('attachments').onclick=e=>{
+ const b=e.target.closest('button');if(!b||busy)return
+ if(b.dataset.view!==undefined)preview(files[+b.dataset.view]);else if(b.dataset.remove!==undefined){files.splice(+b.dataset.remove,1);dirty=true;showFiles()}
+}
+function more(list){
+ if(busy)return
+ warn('editError')
+ for(const f of list){
+ if(files.length>=20){warn('editError','An entry can contain up to 20 files.');break}
+ if(!f.size||f.size>20*1024*1024){warn('editError','Only non-empty files up to 20 MB each can be added.');continue}
+ if(files.some(x=>x.name===f.name&&x.size===f.size)){warn('editError','A file with this name and size is already attached. Detach it first to replace it.');continue}
+ files.push({name:f.name,size:f.size,id:uid(),local:f});dirty=true
+ }
+ showFiles()
+}
+$('pick').onchange=()=>{more($('pick').files);$('pick').value=''}
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')}
+$('drop').ondragleave=()=>$('drop').classList.remove('over')
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');more(e.dataTransfer.files)}
+
+$('editForm').oninput=()=>dirty=true
+
+function edit(r){
+ editing=r?.id||null;oldRev=r?.rev||0;files=(r?.files||[]).slice();dirty=false
+ $('editForm').reset();$('edTitle').textContent=r?'Edit entry':'New entry'
+ $('title').value=r?.title||'';$('notes').value=r?.notes||'';$('verified').checked=r?confirmed(r):false
+ document.querySelectorAll('#people input').forEach(i=>i.checked=!!r&&tags(r).includes(i.value))
+ $('archive').hidden=!r;$('archive').textContent=r?.archived?'Restore':'Archive'
+ $('past').hidden=!r?.updated;$('past').open=false
+ $('changes').innerHTML=(r?.updated?[r,...(r.history||[])]:[]).map(x=>'<div>'+esc(x.by||'Initial record')+(x.updated?' · '+esc(new Date(x.updated).toLocaleString()):'')+' · '+esc(x.title)+' · '+esc(tags(x).join(' + ')||'Unassigned')+' · '+(confirmed(x)?'Verified':'Not verified')+'</div>').join('')
+ warn('editError');showFiles();$('editor').showModal();$('editor').scrollTop=0
+}
+function cancel(){if(busy)return;if(!dirty||confirm('Discard unsaved changes?'))$('editor').close()}
+$('editor').oncancel=e=>{e.preventDefault();cancel()};$('cancel').onclick=$('close').onclick=cancel
+$('new').onclick=()=>{if(!busy)edit(null)}
+$('editForm').onsubmit=e=>{e.preventDefault();save(false)}
+$('archive').onclick=()=>{if(!busy&&confirm(($('archive').textContent==='Restore'?'Restore this entry?':'Move this entry to the archive? You can restore it later.')))save(true)}
+async function save(toggle){
+ if(busy)return;warn('editError');if(!$('title').value.trim()){$('title').focus();return}
+ const id=editing||uid(),next={id,credit:[...document.querySelectorAll('#people input:checked')].map(i=>i.value),by:auth.actor,updated:new Date().toISOString()}
+ for(const k of ['title','notes'])next[k]=$(k).value.trim()
+ next.verified=$('verified').checked
+ busy=true
+ const controls=Array.from($('editForm').querySelectorAll('button,input,textarea,select'))
+ for(let n of controls)n.disabled=true
+ try{
+ let pending=files.filter(f=>f.local);let count=0
+ for(const f of pending){
+ $('save').textContent='Uploading '+(++count)+' / '+pending.length
+ const body=await seal(await f.local.arrayBuffer(),f.id)
+ try{await call('file/'+f.id,{method:'PUT',body})}
+ catch(err){if(err.status!==409)throw err;const test=await call('file/'+f.id);await openBox(await test.arrayBuffer(),f.id)}
+ delete f.local
+ }
+ next.files=files.map(({id,name,size})=>({id,name,size}))
+ $('save').textContent='Saving…'
+ await persist(id,oldRev,next,toggle)
+ dirty=false;$('editor').close();archived=book.entries.find(r=>r.id===id).archived;reset();$('sync').textContent='Up to date';toast(toggle?(archived?'Moved to archive':'Entry restored'):'Saved to the shared journal')
+ }catch(err){warn('editError',err.status||err.name==='Error'?err.message:'Unable to save. Keep this window open and try again.');$('editError').scrollIntoView({block:'center'})}
+ finally{for(const n of controls)n.disabled=false;busy=false;$('save').textContent='Save changes';showFiles()}
+}
+async function persist(id,rev,patch,toggle=false){
+ let data=book,v=version
+ for(let a=0;a<3;a++){
+  const current=data.entries.find(x=>x.id===id)
+  if((current?.rev||0)!==rev)throw Error('Another editor changed this entry. Copy your changes and refresh before trying again.')
+  const entry={...current,...patch,id,rev:rev+1,updated:new Date().toISOString(),by:auth.actor,archived:toggle?!current.archived:!!current?.archived}
+  if(current&&patch.credit&&tags(entry).join()===tags(current).join())entry.credit=current.credit
+  entry.history=current?[{by:current.by,updated:current.updated,title:current.title,credit:current.credit,verified:confirmed(current)},...(current.history||[])].slice(0,12):[]
+  const changed={...data,entries:current?data.entries.map(x=>x.id===id?entry:x):[entry,...data.entries]}
+  const body=await seal(text(JSON.stringify(changed)),'book')
+  if(body.byteLength>3*1024*1024)throw Error('This journal has reached its capacity.')
+  try{
+   const result=await (await call('book',{method:'PUT',body,base:v})).json()
+   book=changed;version=result.version;return
+  }catch(err){if(err.status!==409||a===2)throw err}
+  const latest=await getBook();data=latest.data;v=latest.v
+ }
+}
+async function quick(r,patch){
+ busy=true;$('sync').textContent='Saving…';$('rows').classList.add('saving');$('new').disabled=true
+ try{await persist(r.id,r.rev,patch);$('sync').textContent='Up to date';toast('Saved')}
+ catch(e){$('sync').textContent='Refresh needed';toast(e.name==='Error'?e.message:'Change not saved. Refresh and try again.')}
+ finally{busy=false;$('rows').classList.remove('saving');$('new').disabled=false;render()}
+}
+async function sync(manual=false){
+ if(!auth||busy||checking||$('editor').open||document.hidden)return
+ checking=true;const before=version
+ if(manual)$('sync').textContent='Checking…'
+ try{
+ const {v,data}=await getBook()
+ if(!auth||busy||version!==before)return
+ if(v!==version){book=data;version=v;render();toast('Journal updated')}
+ else if(manual)toast('Up to date')
+ $('sync').textContent='Up to date'
+ }catch{$('sync').textContent='Offline';if(manual)toast('Unable to refresh. Please try again.')}
+ finally{checking=false}
+}
+$('refresh').onclick=()=>sync(true)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&auth){if(Date.now()-lastTouch>30*60*1000&&!busy)lock();else sync()}})
+setInterval(()=>sync(),35000)
+})()
+</script>
+</body></html>
