@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-y09yCoJ4FL01RJ5zw9vYjPAI+pbUEZBe2iqD/2a+9rg='; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pkMWg3tKmaaPN+zv8VT4vwigD4h2UEFg1cX9mMGqzFM='; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Graphon · Research journal</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23135449'/%3E%3Cpath d='M5 5h10v10H5zM17 17h10v10H17z' fill='%23eff5e5'/%3E%3Cpath d='M17 5h10v10H17zM5 17h10v10H5z' fill='%2379b8a9'/%3E%3C/svg%3E">
 <style>:root{--bg:#f7f9f7;--paper:#fff;--ink:#142e2b;--accent:#15594d;--line:#dce4e0;--muted:#546963;--lite:#ecf3ef;--serif:Georgia,'Times New Roman',serif;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);font-size:16px;background:var(--bg)}
@@ -40,9 +40,14 @@ td .name{font-weight:550}
 #columns th{width:auto;padding:10px 12px;background:#fff}
 #columns .gripCell,.tablewrap .gripCell:first-child{width:42px;padding:0 0 0 8px}
 #columns th.editCell,.entry .editCell{width:52px;padding-right:14px;padding-left:4px}
-#columns th.col-verified{width:12%}
-#columns th.col-docs{width:23%}
-#columns th.col-credit{width:25%}
+#columns th.col-verified{width:11%}
+#columns th.col-docs{width:20%}
+#columns th.col-credit{width:23%}
+#columns th.col-notes{width:100px}
+.noteButton{min-height:32px;min-width:58px;padding:5px 9px;gap:6px;border:1px solid var(--line);border-radius:7px;font-size:.86rem;font-variant-numeric:tabular-nums;color:var(--muted)}
+.noteButton svg{width:17px;height:17px}
+.noteButton.hasNotes{background:var(--lite);color:var(--accent);border-color:#d3e6db}
+.noteButton:hover{background:#dfeee6;color:#104f43;border-color:#a6cab9}
 .mover{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;min-height:32px;gap:6px;color:#52695e;border-radius:5px}
 .mover svg{pointer-events:none;color:#93a79e}
 th .mover{margin-left:-2px;justify-content:flex-start;white-space:nowrap;font-size:.875rem;font-weight:600}
@@ -72,9 +77,12 @@ th .mover{margin-left:-2px;justify-content:flex-start;white-space:nowrap;font-si
 .dragGhost{pointer-events:none;position:fixed;left:0;top:0;z-index:50;background:#174d41;color:white;border-radius:8px;max-width:min(350px,78vw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.92rem;font-weight:500;padding:10px 14px;box-shadow:0 6px 24px #1538322a}
 @media(min-width:761px) and (max-width:1080px){
  #columns th{padding-left:7px;padding-right:7px}
- #columns th.col-credit{width:26%}
- #columns th.col-verified{width:14%}
- #columns th.col-docs{width:19%}
+ #columns th.col-credit{width:25%}
+ #columns th.col-verified{width:96px}
+ #columns th.col-docs{width:18%}
+ #columns th.col-notes{width:82px}
+ .entry td{padding-left:7px;padding-right:7px}
+ #columns th.editCell,.entry .editCell{width:42px;padding-right:4px}
  .choice{padding:4px 6px}
  #columns .gripCell,.tablewrap .gripCell:first-child{width:35px;padding-left:3px}
 }
@@ -94,16 +102,92 @@ th .mover{margin-left:-2px;justify-content:flex-start;white-space:nowrap;font-si
  .sectionRow .iconOnly{width:28px}
  .emptyGroup,.emptyGroup td{display:block}
  .emptyGroup td{padding:15px}
- tr.entry{grid-template-columns:25px 1fr 35px;grid-template-areas:'grip name edit' 'people people people' 'docs docs docs' 'status status status';padding:15px 10px;gap:12px 9px}
+ tr.entry{grid-template-columns:25px minmax(0,1fr) auto 35px;grid-template-areas:'grip name name edit' 'people people people people' 'docs docs docs docs' 'status status notes notes';padding:15px 10px;gap:12px 9px}
  tr.entry td.gripCell{grid-area:grip;margin-left:-4px}
- tr.entry td.col-title{grid-area:name}
+ tr.entry td.col-title{grid-area:name;justify-self:stretch;min-width:0}
  tr.entry td.col-credit{grid-area:people;justify-self:stretch}
  tr.entry td.col-docs{grid-area:docs;justify-self:stretch}
  tr.entry td.col-verified{grid-area:status;justify-self:stretch}
+ tr.entry td.col-notes{grid-area:notes;justify-self:end;display:flex;align-items:center;gap:8px}
+ tr.entry td.col-notes:before{content:'Notes';font-size:.8rem;color:var(--muted)}
+ .noteButton{min-height:36px}
  tr.entry td.editCell{grid-area:edit;padding:0;width:34px}
  .people,.docs{gap:5px}
  .choice{padding:5px 7px}
  .moveTop,.moveBottom,.moveInto{outline:2px solid #268568;outline-offset:-2px}
+}
+
+/* Shared notes drawer */
+#notePanel{--gutter:26px;position:fixed;inset:0 0 0 auto;margin:0;width:min(530px,100vw);max-width:100vw;height:100vh;height:100dvh;max-height:none;border-radius:0;overflow:hidden;background:var(--paper);box-shadow:-16px 0 56px #10302a24}
+#notePanel[open]{display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+#notePanel::backdrop{background:#112d2a42;backdrop-filter:blur(1px)}
+@media(prefers-reduced-motion:no-preference){
+ #notePanel[open]{animation:openNotes .18s ease-out}
+ @keyframes openNotes{from{transform:translateX(24px);opacity:.6}to{transform:none;opacity:1}}
+}
+.sheetTop{padding:calc(18px + env(safe-area-inset-top)) var(--gutter) 17px;border-bottom:1px solid var(--line)}
+.sheetHead,.noteMeta,.noteTools,.attachNote,.noteHint,#notesHeading{display:flex;align-items:center;gap:10px}
+.sheetHead,.noteHint{justify-content:space-between}
+#notesHeading{font-size:1.85rem}
+#noteCount{padding:3px 9px;font:600 .85rem/1.25 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;letter-spacing:0;color:var(--accent);background:var(--lite);border-radius:15px}
+#noteCount:empty{display:none}
+#closeNotes{margin-right:-6px}
+#noteEntry{margin-top:8px;color:var(--muted);font-size:.93rem;line-height:1.45;overflow-wrap:anywhere;max-height:20dvh;overflow:auto}
+.sheetScroll{min-height:0;overflow:auto;overscroll-behavior:contain;padding:20px var(--gutter) calc(24px + env(safe-area-inset-bottom))}
+#noteComposer{padding:14px 14px 10px;border:1px solid #c4d6cc;border-radius:11px;background:white;box-shadow:0 2px 5px #113f3007}
+#noteComposer:focus-within{border-color:#599682;box-shadow:0 0 0 3px #21856f13}
+#noteComposer.over{background:var(--lite);outline:2px dashed var(--accent);outline-offset:3px}
+#noteLabel{font-size:.88rem;font-weight:600;color:var(--accent);margin-bottom:6px}
+#noteText{display:block;background:none;box-shadow:none;padding:0;resize:vertical;min-height:74px;max-height:55dvh;line-height:1.5;border:0}
+#notePending .fileitem{border-bottom:0;border-top:1px solid var(--line);font-size:.875rem;min-width:0}
+#notePending .fileitem>:first-child{min-width:0}
+.noteTools{border-top:1px solid var(--line);padding-top:10px;margin-top:9px;flex-wrap:wrap;gap:8px}
+.attachNote{position:relative;cursor:pointer;color:var(--accent);gap:6px;margin:0;min-height:35px;font-size:.87rem;font-weight:550;border-radius:5px}
+.attachNote:hover{text-decoration:underline}
+.attachNote:focus-within{outline:3px solid #68ab98;outline-offset:3px}
+#notePick{position:absolute;left:0;top:50%;width:1px;height:1px;clip-path:inset(50%);padding:0;border:0;overflow:hidden}
+#saveNote,#noteCancel,#noteCopy{min-height:36px;font-size:.875rem}
+#saveNote{padding:0 13px;border-radius:7px}
+#noteCancel{padding:0 4px;color:var(--muted)}
+#noteCopy{margin-top:3px}
+.noteHint{font-size:.79rem;line-height:1.45;color:var(--muted);margin:7px 2px 0;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+#noteStatus{font-weight:550;color:var(--accent);overflow-wrap:anywhere}
+#noteList{margin-top:16px}
+.noteItem{padding:17px 0}
+.noteItem+.noteItem{border-top:1px solid var(--line)}
+.noteMeta{gap:4px 9px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.noteMeta strong{color:var(--accent);font-size:.89rem;font-weight:650}
+.noteEdited{color:var(--muted);font-size:.79rem;line-height:1.45;overflow-wrap:anywhere}
+.noteEdit,.noteDelete{min-height:29px;font-size:.82rem;font-weight:500;border-radius:5px;color:var(--muted);padding:0 4px}
+.noteDelete{margin-right:-4px}
+.noteEdit:hover{background:var(--lite);color:var(--accent)}
+.noteDelete:hover{background:#fff0eb;color:#963825}
+.noteText{font-size:.96rem;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.58;margin-top:6px;tab-size:4}
+.noteText:empty,.noteFiles:empty{display:none}
+.noteFiles{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:11px}
+.noteFile{width:100%;min-height:40px;justify-content:flex-start;line-height:1.4;gap:9px;padding:8px 11px;border:1px solid var(--line);background:var(--bg);border-radius:8px;text-align:left;font-size:.89rem}
+.noteFile:hover{background:var(--lite);border-color:#b8cfc4}
+.noteFile svg{color:var(--accent)}
+.noteFile span{overflow-wrap:anywhere;min-width:0;flex:1}
+.noteFile small{white-space:nowrap;color:var(--muted);font-size:.8rem;font-weight:400}
+.notesEmpty{color:var(--muted);text-align:center;font-size:.92rem;line-height:1.5;padding:26px 12px}
+@media(max-width:600px){
+ #notePanel{--gutter:16px;width:100vw}
+ .sheetTop{padding-top:calc(13px + env(safe-area-inset-top));padding-bottom:13px}
+ .sheetScroll{padding-top:16px}
+ #noteComposer{padding:12px 11px 9px}
+ #noteEntry{font-size:.88rem}
+ #closeNotes{width:40px;height:40px}
+ #saveNote,#noteCancel,.attachNote{min-height:40px;font-size:.85rem}
+ .noteMeta{column-gap:6px}
+ .noteEdit,.noteDelete{min-height:35px}
+}
+@media(max-width:355px){
+ tr.entry{grid-template-areas:'grip name name edit' 'people people people people' 'docs docs docs docs' 'status status status status' 'notes notes notes notes'}
+ tr.entry td.col-notes{justify-self:start}
+ tr.entry td.col-notes:before{width:76px}
+ .noteTools{gap:6px}
+ #saveNote{padding:0 9px}
 }
 </style>
 </head>
@@ -152,13 +236,37 @@ th .mover{margin-left:-2px;justify-content:flex-start;white-space:nowrap;font-si
 <label for="title">Content</label><input id="title" required maxlength="190" placeholder="Title of the document, result or idea">
 <label for="group">Group</label><div class="selectwrap"><select id="group" required></select></div>
 <fieldset><legend>Written by <small>Select all that apply</small></legend><div id="people"></div></fieldset>
-<label for="notes">Notes <small>(optional)</small></label><textarea rows="3" id="notes" maxlength="7000" placeholder="Add details or a question for review…"></textarea>
+<label for="notes">Entry note <small>(optional)</small></label><textarea rows="3" id="notes" maxlength="7000" placeholder="Add details or a question for review…"></textarea>
 <label for="pick">Documents</label><label class="drop" id="drop" for="pick"><span data-icon="upload"></span><span><strong>Choose files</strong> or drop them here<br><small>PDF, TeX, Lean, text, images, data and more · 20 MB per file</small></span><input type="file" id="pick" multiple></label>
 <div id="attachments"></div><p hidden id="editError" role="alert"></p>
 <label class="done"><input type="checkbox" id="verified"> Verified</label><details id="past" hidden><summary>Change history</summary><div id="changes"></div></details>
 </div>
 <div class="dialogfoot"><button id="archive" class="link" type="button">Archive</button><span class="spacer"></span><button type="button" id="cancel" class="quiet">Cancel</button><button class="primary" id="save">Save changes</button></div>
 </form></dialog>
+<dialog id="notePanel" aria-labelledby="notesHeading" aria-describedby="noteEntry">
+<div class="sheetTop">
+<div class="sheetHead"><h2 id="notesHeading">Notes <span id="noteCount"></span></h2><button class="iconOnly" type="button" id="closeNotes" aria-label="Close notes" data-icon="x"></button></div>
+<div id="noteEntry"></div>
+</div>
+<div class="sheetScroll" id="noteScroll">
+<form id="noteForm" autocomplete="off">
+<div id="noteComposer">
+<label for="noteText" id="noteLabel">New note</label>
+<textarea id="noteText" rows="3" maxlength="20000" placeholder="Write a note or drop files here…"></textarea>
+<div id="notePending"></div>
+<div class="noteTools">
+<label class="attachNote" for="notePick"><span data-icon="clip"></span>Attach files<input id="notePick" type="file" multiple></label>
+<span class="spacer"></span><button type="button" id="noteCancel" class="link" hidden>Cancel</button>
+<button type="submit" class="primary" id="saveNote">Add note</button>
+</div>
+</div>
+<div class="noteHint"><span>Up to 20 MB per file</span><span id="noteStatus" role="status"></span></div>
+<p id="noteError" role="alert" hidden></p>
+<button id="noteCopy" class="link" type="button" hidden>Save as a new note</button>
+</form>
+<div id="noteList"></div>
+</div>
+</dialog>
 <dialog id="viewer" aria-labelledby="fileName">
 <div class="dialoghead"><h2 id="fileName">Document</h2><div class="actions"><a id="download" download class="quiet"><span data-icon="download"></span>Download</a><button class="iconOnly" id="closePreview" aria-label="Close preview" data-icon="x"></button></div></div>
 <div id="fileBody"></div>
@@ -179,6 +287,7 @@ const paths={link:'<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 1 0-7-7l-2 2M14 11a5 
  upload:'<path d="M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 3v13M7 8l5-5 5 5"/>',
  download:'<path d="M3 16v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3M12 3v12M7 10l5 5 5-5"/>',
  edit:'<path d="M4 16 16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4"/>',
+ note:'<path d="M20 14l-6 6H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2zM14 20v-6h6M7 8h9M7 12h4"/>',
  file:'<path d="M6 2h8l5 5v14H5V2zM14 2v6h5M8 13h8M8 17h6"/>',
  clip:'<path d="M21 11l-9 9C5 26-2 18 4 12l9-9c5-4 11 1 6 6l-9 9c-2 2-5-1-3-3l8-8"/>'};
 const icon=x=>'<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[x]+'</svg>';
@@ -346,7 +455,7 @@ function moveJournalGroup(order, groupId, beforeGroupId = null) {
   return next
 }
 
-const fields={title:'Content',credit:'Written by',docs:'Documents',verified:'Verified?'}
+const fields={title:'Content',credit:'Written by',docs:'Documents',verified:'Verified?',notes:'Notes'}
 const folded=new Set()
 let dragging=null,dragFrame=0,ghost=null,clickFence=0
 async function layoutFor(session){
@@ -394,7 +503,8 @@ function row(r){
  title:'<button class="name" data-edit>'+esc(r.title)+'</button>',
  credit:'<div class="people">'+badges+'</div>',
  docs:'<div class="docs">'+fileButtons(r)+'</div>',
- verified:'<label class="done"><input type="checkbox" aria-label="Verified: '+esc(r.title)+'" data-done '+(verified?' checked':'')+'><span>'+(verified?'Yes':'No')+'</span></label>'
+ verified:'<label class="done"><input type="checkbox" aria-label="Verified: '+esc(r.title)+'" data-done '+(verified?' checked':'')+'><span>'+(verified?'Yes':'No')+'</span></label>',
+ notes:noteButton(r)
  }
  return '<tr class="entry" data-id="'+esc(r.id)+'" data-group="'+esc(r.group)+'"><td class="gripCell">'+(archived?'':mover('row',r.id,r.title))+'</td>'+
  book.columnOrder.map(k=>'<td class="col-'+k+'" data-col="'+k+'">'+cells[k]+'</td>').join('')+
@@ -412,7 +522,7 @@ function render(){
  let html='',visible=0
  for(const group of book.groupOrder){
   const g=groupInfo(group)
-  const matches=scope.filter(r=>r.group===group&&terms.every(t=>[r.title,r.notes,g.title,...tags(r),...r.files.map(f=>f.name)].join(' ').toLowerCase().includes(t)))
+  const matches=scope.filter(r=>r.group===group&&(!query||matchesEntry(r,g,terms)))
   if(!matches.length&&(query||archived))continue
   const closed=folded.has(group)
   visible++
@@ -425,6 +535,7 @@ function render(){
  $('fold').hidden=!!query||!visible
  $('fold').textContent=all?'Expand all':'Collapse all'
  $('fold').setAttribute('aria-label',all?'Expand all groups':'Collapse all groups')
+ if($('notePanel').open)renderNotes()
 }
 $('fold').onclick=()=>{
  const all=book.groupOrder.every(k=>folded.has(k))
@@ -582,12 +693,206 @@ async function commitMove(kind,id,{group,before},refocus=false){
  }
 }
 
+// BEGIN NOTE MODEL
+// Keep the original entry note in its existing field for older journal clients.
+function notesFor(r){
+ const list=r.journalNotes||[]
+ if(!r.notes&&!r.noteFiles?.length)return list
+ return [...list,{id:'original',text:r.notes||'',files:r.noteFiles||[],by:r.noteBy||'',
+  updated:r.noteUpdated||'',editedBy:r.noteEditedBy||''}]
+}
+function notePatch(r,before,next){
+ const list=r.journalNotes||[]
+ const id=before?.id||next?.id
+ if(!id||(next&&before&&before.id!==next.id))throw Error('Invalid note.')
+ const current=notesFor(r).find(n=>n.id===id)||null
+ if(next&&JSON.stringify(current)===JSON.stringify(next))return {}
+ if(JSON.stringify(current)!==JSON.stringify(before)){
+  throw Object.assign(Error('This note has changed. Your draft is still here. Review the latest version below.'),{conflict:true})
+ }
+ if(id==='original'){
+  return {notes:next?.text||'',noteFiles:next?.files||[],noteBy:next?.by||'',
+   noteUpdated:next?.updated||'',noteEditedBy:next?.editedBy||''}
+ }
+ if(!before)return {journalNotes:[next,...list]}
+ return {journalNotes:next?list.map(n=>n.id===id?next:n):list.filter(n=>n.id!==id)}
+}
+// END NOTE MODEL
+
+function matchesEntry(r,g,terms){
+ const notes=notesFor(r)
+ const emails=terms.includes('has:email')
+ const searchNotes=emails?notes.filter(n=>n.source==='Email'):notes
+ if(emails&&!searchNotes.length)return false
+ const haystack=[r.title,g.title,...tags(r),...r.files.map(f=>f.name),
+  ...searchNotes.flatMap(n=>[n.text,n.by,n.source,n.sent,...n.files.map(f=>f.name)])].join(' ').toLowerCase()
+ return terms.every(t=>t==='has:email'||haystack.includes(t))
+}
+function noteButton(r){
+ const n=notesFor(r).length
+ const label=(n?n+' note'+(n===1?'':'s'):'Add a note')+' · '+esc(r.title)
+ return '<button type="button" data-notes class="noteButton'+(n?' hasNotes':'')+'" aria-haspopup="dialog" aria-label="'+label+'" title="'+label+'">'+icon(n?'note':'plus')+'<span>'+(n||'Add')+'</span></button>'
+}
+let noteEntryId=null,noteOriginal=null,noteFiles=[],draftId=null
+const currentNoteEntry=()=>book.entries.find(r=>r.id===noteEntryId)
+function noteDate(v){
+ if(!v)return ''
+ if(/^\d{4}-\d{2}-\d{2}$/.test(v))return dateLabel(v)
+ return new Date(v).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})
+}
+function noteItem(n,i){
+ const label=(n.by||(n.id==='original'?'Entry note':'Note'))+(n.source?' · '+n.source:'')
+ const when=noteDate(n.sent||n.updated)
+ const updated=n.editedBy?'Edited by '+n.editedBy+(n.sent?' · '+noteDate(n.updated):''):''
+ const links=n.files.map((f,j)=>'<button class="noteFile" data-note-file="'+j+'" aria-label="Open '+esc(f.name)+'">'+icon('file')+'<span>'+esc(f.name)+'</span><small>'+size(f.size)+'</small></button>').join('')
+ return '<article class="noteItem" data-note-index="'+i+'"><div class="noteMeta"><strong>'+esc(label)+'</strong><time>'+esc(when)+'</time><span class="spacer"></span>'+
+  '<button class="noteEdit" data-note-edit aria-label="Edit note '+(i+1)+'">Edit</button><button class="noteDelete" data-note-delete aria-label="Delete note '+(i+1)+'">Delete</button></div>'+
+  (updated?'<div class="noteEdited">'+esc(updated)+'</div>':'')+
+  (n.text?'<div class="noteText" dir="auto">'+esc(n.text)+'</div>':'')+(links?'<div class="noteFiles">'+links+'</div>':'')+'</article>'
+}
+function renderNotes(){
+ const r=currentNoteEntry()
+ if(!r)return
+ const notes=notesFor(r)
+ $('noteEntry').textContent=r.title
+ $('noteCount').textContent=notes.length
+ $('noteList').innerHTML=notes.map(noteItem).join('')||'<p class="notesEmpty">No notes yet.</p>'
+}
+function changedNote(){
+ return $('noteText').value!==(noteOriginal?.text||'')||
+  JSON.stringify(noteFiles.map(f=>f.id))!==JSON.stringify((noteOriginal?.files||[]).map(f=>f.id))
+}
+function updateNoteControls(){
+ const nonempty=!!($('noteText').value.trim()||noteFiles.length)
+ $('saveNote').disabled=busy||!nonempty||!changedNote()
+ $('noteCancel').hidden=!noteOriginal&&!changedNote()
+ $('noteCopy').disabled=busy||!nonempty
+}
+function updateNoteFiles(){
+ $('notePending').innerHTML=attachmentRows(noteFiles)
+ updateNoteControls()
+}
+function startNote(n=null){
+ noteOriginal=n
+ draftId=n?.id||uid()
+ noteFiles=(n?.files||[]).slice()
+ $('noteLabel').textContent=n?'Edit note':'New note'
+ $('noteText').value=n?.text||''
+ $('noteText').maxLength=n?.id==='original'?7000:20000
+ $('notePick').value=''
+ $('saveNote').textContent=n?'Save changes':'Add note'
+ $('noteCopy').hidden=true
+ $('noteStatus').textContent=''
+ $('noteComposer').classList.remove('over')
+ warn('noteError')
+ updateNoteFiles()
+ $('noteScroll').scrollTop=0
+}
+function showNotes(r){
+ noteEntryId=r.id
+ startNote()
+ renderNotes()
+ $('notePanel').showModal()
+ $('noteScroll').scrollTop=0
+}
+function mayDiscard(){return !changedNote()||confirm('Discard your unsaved note changes?')}
+function closeNotes(){
+ if(busy||!mayDiscard())return
+ $('notePanel').close()
+ noteEntryId=null;noteFiles=[];noteOriginal=null;draftId=null
+ $('noteForm').reset();$('noteList').replaceChildren();$('notePending').replaceChildren()
+}
+$('closeNotes').onclick=closeNotes
+$('notePanel').oncancel=e=>{e.preventDefault();closeNotes()}
+$('notePanel').onclick=e=>{
+ if(e.target===$('notePanel')&&e.clientX<$('notePanel').getBoundingClientRect().left)closeNotes()
+}
+$('noteCancel').onclick=()=>{if(!busy&&mayDiscard())startNote()}
+$('noteText').oninput=()=>{$('noteStatus').textContent='';updateNoteControls()}
+function addNoteFiles(list){
+ if(busy||!list?.length)return
+ $('noteStatus').textContent=''
+ queueFiles(noteFiles,list,'noteError')
+ updateNoteFiles()
+}
+$('notePick').onchange=e=>{addNoteFiles(e.target.files);e.target.value=''}
+$('notePanel').ondragover=e=>{e.preventDefault();$('noteComposer').classList.add('over')}
+$('notePanel').ondragleave=e=>{if(!$('notePanel').contains(e.relatedTarget))$('noteComposer').classList.remove('over')}
+$('notePanel').ondrop=e=>{
+ e.preventDefault();$('noteComposer').classList.remove('over')
+ addNoteFiles(e.dataTransfer.files);$('noteScroll').scrollTop=0
+}
+$('notePanel').onpaste=e=>{
+ if(e.clipboardData?.files.length){e.preventDefault();addNoteFiles(e.clipboardData.files);$('noteScroll').scrollTop=0}
+}
+$('notePending').onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b||busy)return
+ if(b.dataset.view!==undefined)preview(noteFiles[+b.dataset.view])
+ else if(b.dataset.remove!==undefined){noteFiles.splice(+b.dataset.remove,1);updateNoteFiles()}
+}
+$('noteList').onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b||busy)return
+ const n=notesFor(currentNoteEntry())[+b.closest('article').dataset.noteIndex]
+ if(!n)return
+ if(b.hasAttribute('data-note-file'))return preview(n.files[+b.dataset.noteFile])
+ if(b.hasAttribute('data-note-edit')){
+  if(mayDiscard()){startNote(n);$('noteText').focus()}
+ }else if(b.hasAttribute('data-note-delete')){
+  if(noteOriginal?.id===n.id&&changedNote()){
+   warn('noteError','Save or cancel your changes before deleting this note.');$('noteScroll').scrollTop=0;return
+  }
+  if(confirm('Delete this shared note and remove its attachments from the journal?'))saveNote(n,true)
+ }
+}
+$('noteForm').onsubmit=e=>{e.preventDefault();saveNote(noteOriginal)}
+$('noteCopy').onclick=()=>{draftId=uid();saveNote(null)}
+async function saveNote(before,remove=false){
+ if(busy||(!remove&&!$('noteText').value.trim()&&!noteFiles.length))return
+ busy=true
+ const panel=$('notePanel'),controls=[...panel.querySelectorAll('input,textarea,button')]
+ controls.forEach(el=>el.disabled=true)
+ warn('noteError');$('noteStatus').textContent=''
+ const button=$('saveNote')
+ const originalLabel=button.textContent
+ try{
+  let next=null
+  if(!remove){
+   const attached=await uploadFiles(noteFiles,button)
+   next={...before,id:before?.id||draftId,text:$('noteText').value.trim(),files:attached,
+    by:before?before.by:auth.actor,updated:new Date().toISOString()}
+   if(before)next.editedBy=auth.actor
+  }
+  button.textContent=remove?'Deleting…':'Saving…'
+  await changeEntry(noteEntryId,current=>{
+   if(!current)throw Error('This entry is no longer available.')
+   return entryUpdate(current,notePatch(current,before,next))
+  })
+  if(!remove||before.id===noteOriginal?.id)startNote()
+  $('noteStatus').textContent=remove?'Note deleted':'Note saved'
+  $('sync').textContent='Up to date'
+ }catch(err){
+  button.textContent=originalLabel
+  if(err.conflict&&before&&!remove)$('noteCopy').hidden=false
+  warn('noteError',err.conflict&&remove?'This note has changed. Check the latest version below.':
+   err.status||err.name==='Error'?err.message:'Could not save. Your draft is still here.')
+  $('noteScroll').scrollTop=0
+ }finally{
+  busy=false
+  controls.forEach(el=>el.disabled=false)
+  button.textContent=noteOriginal?'Save changes':'Add note'
+  updateNoteFiles();render()
+ }
+}
+
 function reset(){$('query').value='';folded.clear();render()}
 $('rows').onclick=e=>{
  const btn=e.target.closest('button');if(!btn||busy)return
  if(groupControl(btn))return
  const r=book.entries.find(r=>r.id===btn.closest('tr').dataset.id)
  if(!r)return
+ if(btn.hasAttribute('data-notes'))return showNotes(r)
  if(btn.hasAttribute('data-file'))return preview(r.files[+btn.dataset.file])
  if(btn.dataset.person){
   const chosen=tags(r),c=btn.dataset.person
@@ -628,22 +933,28 @@ async function preview(f){
  else area.textContent='Ready to download · '+size(f.size)
  }catch(err){if(viewId===id)$('fileBody').textContent='The file could not be opened. Check your connection and try again.'}
 }
-function showFiles(){
- $('attachments').innerHTML=files.map((f,i)=>'<div class="fileitem">'+(f.local?'<span>'+esc(f.name)+'</span>':'<button type="button" data-view="'+i+'">'+icon('file')+esc(f.name)+'</button>')+'<small>'+size(f.size)+'</small><button type="button" class="iconOnly" data-remove="'+i+'" aria-label="Detach '+esc(f.name)+'">'+icon('x')+'</button></div>').join('')
+function attachmentRows(items){
+ return items.map((f,i)=>'<div class="fileitem">'+(f.local?'<span>'+esc(f.name)+'</span>':'<button type="button" data-view="'+i+'">'+icon('file')+esc(f.name)+'</button>')+'<small>'+size(f.size)+'</small><button type="button" class="iconOnly" data-remove="'+i+'" aria-label="Detach '+esc(f.name)+'">'+icon('x')+'</button></div>').join('')
 }
+function showFiles(){$('attachments').innerHTML=attachmentRows(files)}
 $('attachments').onclick=e=>{
  const b=e.target.closest('button');if(!b||busy)return
  if(b.dataset.view!==undefined)preview(files[+b.dataset.view]);else if(b.dataset.remove!==undefined){files.splice(+b.dataset.remove,1);dirty=true;showFiles()}
 }
+function queueFiles(items,list,errorId){
+ warn(errorId)
+ for(const f of list){
+ if(items.length>=20){warn(errorId,'You can attach up to 20 files.');break}
+ if(!f.size||f.size>20*1024*1024){warn(errorId,'Only non-empty files up to 20 MB each can be added.');continue}
+ if(items.some(x=>x.name===f.name&&x.size===f.size)){warn(errorId,'A file with this name and size is already attached. Detach it first to replace it.');continue}
+ items.push({name:f.name,size:f.size,id:uid(),local:f})
+ }
+}
 function more(list){
  if(busy)return
- warn('editError')
- for(const f of list){
- if(files.length>=20){warn('editError','An entry can contain up to 20 files.');break}
- if(!f.size||f.size>20*1024*1024){warn('editError','Only non-empty files up to 20 MB each can be added.');continue}
- if(files.some(x=>x.name===f.name&&x.size===f.size)){warn('editError','A file with this name and size is already attached. Detach it first to replace it.');continue}
- files.push({name:f.name,size:f.size,id:uid(),local:f});dirty=true
- }
+ const previous=files.length
+ queueFiles(files,list,'editError')
+ if(files.length!==previous)dirty=true
  showFiles()
 }
 $('pick').onchange=()=>{more($('pick').files);$('pick').value=''}
@@ -670,6 +981,23 @@ $('editor').oncancel=e=>{e.preventDefault();cancel()};$('cancel').onclick=$('clo
 $('new').onclick=()=>{if(!busy)edit(null)}
 $('editForm').onsubmit=e=>{e.preventDefault();save(false)}
 $('archive').onclick=()=>{if(!busy&&confirm(($('archive').textContent==='Restore'?'Restore this entry?':'Move this entry to the archive? You can restore it later.')))save(true)}
+async function uploadFiles(items,button){
+ const pending=items.filter(f=>f.local)
+ let count=0
+ for(const f of pending){
+  button.textContent='Uploading '+(++count)+' / '+pending.length
+  const raw=await f.local.arrayBuffer()
+  const body=await seal(raw,f.id)
+  try{await call('file/'+f.id,{method:'PUT',body})}
+  catch(err){
+   if(err.status!==409)throw err
+   const test=await call('file/'+f.id),stored=new Uint8Array(await openBox(await test.arrayBuffer(),f.id))
+   if(stored.length!==raw.byteLength||!new Uint8Array(raw).every((b,i)=>b===stored[i]))throw Error('The upload could not be verified. Detach the file and try again.')
+  }
+  delete f.local
+ }
+ return items.map(({id,name,size})=>({id,name,size}))
+}
 async function save(toggle){
  if(busy)return;warn('editError');if(!$('title').value.trim()){$('title').focus();return}
  const id=editing||uid(),next={id,credit:[...document.querySelectorAll('#people input:checked')].map(i=>i.value),by:auth.actor,updated:new Date().toISOString()}
@@ -680,15 +1008,7 @@ async function save(toggle){
  const controls=Array.from($('editForm').querySelectorAll('button,input,textarea,select'))
  for(let n of controls)n.disabled=true
  try{
- let pending=files.filter(f=>f.local);let count=0
- for(const f of pending){
- $('save').textContent='Uploading '+(++count)+' / '+pending.length
- const body=await seal(await f.local.arrayBuffer(),f.id)
- try{await call('file/'+f.id,{method:'PUT',body})}
- catch(err){if(err.status!==409)throw err;const test=await call('file/'+f.id);await openBox(await test.arrayBuffer(),f.id)}
- delete f.local
- }
- next.files=files.map(({id,name,size})=>({id,name,size}))
+ next.files=await uploadFiles(files,$('save'))
  $('save').textContent='Saving…'
  await persist(id,oldRev,next,toggle)
  dirty=false;$('editor').close();archived=book.entries.find(r=>r.id===id).archived;reset();$('sync').textContent='Up to date';toast(toggle?(archived?'Moved to archive':'Entry restored'):'Saved to the shared journal')
@@ -697,6 +1017,12 @@ async function save(toggle){
 }
 function entryUpdate(current,patch,id=current.id,toggle=false){
  const entry={...current,...patch,id,rev:(current?.rev||0)+1,updated:new Date().toISOString(),by:auth.actor,archived:toggle?!current.archived:!!current?.archived}
+ if('notes' in patch&&!('noteUpdated' in patch)&&entry.notes!==(current?.notes||'')){
+  const prior=!!(current?.notes||current?.noteFiles?.length)
+  entry.noteBy=prior?(current.noteBy||''):auth.actor
+  entry.noteEditedBy=prior?auth.actor:''
+  entry.noteUpdated=entry.updated
+ }
  if(patch.credit)entry.credit=retainSources(current,patch.credit)
  entry.history=current?[{by:current.by,updated:current.updated,title:current.title,credit:current.credit,group:current.group,verified:confirmed(current)},...(current.history||[])].slice(0,12):[]
  return entry
@@ -708,16 +1034,22 @@ async function writeBook(changed,v){
  book=changed;version=result.version
 }
 async function persist(id,rev,patch,toggle=false){
+ return changeEntry(id,current=>{
+  if((current?.rev||0)!==rev)throw Error('Another editor changed this entry. Copy your changes and refresh before trying again.')
+  return entryUpdate(current,patch,id,toggle)
+ })
+}
+async function changeEntry(id,update){
  let data=book,v=version
  for(let a=0;a<3;a++){
   const current=data.entries.find(x=>x.id===id)
-  if((current?.rev||0)!==rev)throw Error('Another editor changed this entry. Copy your changes and refresh before trying again.')
-  const entry=entryUpdate(current,patch,id,toggle)
+  const entry=update(current)
   const changed={...data,entries:current?data.entries.map(x=>x.id===id?entry:x):[entry,...data.entries]}
   try{
    await writeBook(changed,v);return
   }catch(err){if(err.status!==409||a===2)throw err}
   const latest=await getBook();data=latest.data;v=latest.v
+  book=data;version=v
  }
 }
 async function quick(r,patch){
