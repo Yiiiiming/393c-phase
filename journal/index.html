@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-D/R9hw2xydV1OkxlgJmSFXsiBALXlCWgXdKuIcWSzK8='; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLjRmkSOXaGvMqCo9CaLDagA5wmb/CpUktte7B8SiiE='; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Graphon · Research journal</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23135449'/%3E%3Cpath d='M5 5h10v10H5zM17 17h10v10H17z' fill='%23eff5e5'/%3E%3Cpath d='M17 5h10v10H17zM5 17h10v10H5z' fill='%2379b8a9'/%3E%3C/svg%3E">
 <style>:root{--bg:#f7f9f7;--paper:#fff;--ink:#142e2b;--accent:#15594d;--line:#dce4e0;--muted:#546963;--lite:#ecf3ef;--serif:Georgia,'Times New Roman',serif;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);font-size:16px;background:var(--bg)}
@@ -375,6 +375,12 @@ th .mover{margin-left:-2px;justify-content:flex-start;white-space:nowrap;font-si
  #noteList .mailWho{font-size:.735rem;gap:4px}
  #noteList .mailWho time{font-size:.735rem}
 }
+
+#pause{width:min(420px,calc(100vw - 32px));padding:clamp(22px,5vw,34px)}
+#pause::backdrop{background:var(--bg);backdrop-filter:none}
+body:has(#pause[open])>:not(#pause){visibility:hidden!important}
+#pause .seal{margin-bottom:16px}
+#retryAccess{margin-top:22px}
 </style>
 </head>
 <body>
@@ -478,6 +484,11 @@ th .mover{margin-left:-2px;justify-content:flex-start;white-space:nowrap;font-si
 <div class="dialoghead"><h2 id="fileName">Document</h2><div class="actions"><a id="download" download class="quiet"><span data-icon="download"></span>Download</a><button class="iconOnly" id="closePreview" aria-label="Close preview" data-icon="x"></button></div></div>
 <div id="fileBody"></div>
 </dialog>
+<dialog id="pause" aria-labelledby="pauseTitle" aria-describedby="pauseText" closedby="none">
+<div class="seal" data-icon="lock"></div><h2 id="pauseTitle">Research journal</h2>
+<p id="pauseText" class="intro" role="status"></p>
+<button type="button" class="primary" id="retryAccess" autofocus>Check again</button>
+</dialog>
 <div id="toast" role="status" hidden></div>
 <script>'use strict';
 (()=>{
@@ -559,11 +570,39 @@ setInterval(()=>{if(auth&&!busy&&Date.now()-lastTouch>30*60*1000)lock()},15000)
 addEventListener('pagehide',()=>{if(auth){document.body.replaceChildren();auth=null;book=null}})
 addEventListener('pageshow',ev=>{if(ev.persisted)location.reload()})
 $('show').onclick=()=>{const on=$('password').type==='password';$('password').type=on?'text':'password';$('show').innerHTML=icon(on?'off':'eye');$('show').setAttribute('aria-label',on?'Hide password':'Show password')}
+// An opaque modal leaves editors and attachments in place during a temporary freeze.
+const pause=$('pause'),retryAccess=$('retryAccess')
+const pauseText='Journal access is temporarily paused. Please try again later.'
+let availabilitySerial=0
+function showPause(message,waiting=false){
+ $('pauseText').textContent=message
+ retryAccess.disabled=waiting
+ if(pause.isConnected&&!pause.open)pause.showModal()
+}
+pause.oncancel=e=>e.preventDefault()
+async function checkAccess(){
+ const serial=++availabilitySerial
+ try{
+  const r=await fetch(api+'availability',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(10000)})
+  if(!r.ok)throw Error()
+  const {frozen}=await r.json()
+  if(serial!==availabilitySerial||!pause.isConnected)return
+  if(typeof frozen!=='boolean')throw Error()
+  if(frozen)showPause(pauseText)
+  else if(pause.open&&!document.hidden){pause.close();if(auth)sync();else warn('error')}
+ }catch{
+  if(serial===availabilitySerial&&pause.open)showPause('Could not check journal access. Please check your connection and try again.')
+ }
+}
+retryAccess.onclick=()=>{showPause('Checking journal access…',true);checkAccess()}
+setInterval(()=>{if(!document.hidden)checkAccess()},45000)
+checkAccess()
 async function call(endpoint,{method='GET',body,base,session=auth}={}){
  const headers={'X-Journal-Proof':session.proof}
  if(base)headers['X-Journal-Base']=base
  const res=await fetch(api+endpoint,{method,body,headers,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(90000)})
  if(!res.ok){
+ if(res.status===423){availabilitySerial++;showPause(pauseText);throw Object.assign(new Error(pauseText),{status:423})}
  const err=new Error(({401:'Incorrect password. Please try again.',429:'Too many attempts. Try again in five minutes.',409:'The journal changed. Please try saving again.',413:'The upload exceeds the size limit.',404:'The requested item is unavailable.'})[res.status]||'Cannot connect to the journal. Please try again.');err.status=res.status;throw err
  }
  return res
@@ -1783,7 +1822,7 @@ async function quick(r,patch){
  finally{busy=false;$('rows').classList.remove('saving');$('new').disabled=false;render()}
 }
 async function sync(manual=false){
- if(!auth||busy||checking||dragging||$('editor').open||document.hidden)return
+ if(!auth||busy||checking||dragging||$('editor').open||document.hidden||pause.open)return
  checking=true;const before=version
  if(manual)$('sync').textContent='Checking…'
  try{
@@ -1796,7 +1835,11 @@ async function sync(manual=false){
  finally{checking=false}
 }
 $('refresh').onclick=()=>sync(true)
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&auth){if(Date.now()-lastTouch>30*60*1000&&!busy)lock();else sync()}})
+document.addEventListener('visibilitychange',()=>{
+ if(auth&&!document.hidden&&Date.now()-lastTouch>30*60*1000&&!busy)return lock()
+ if(auth&&!pause.open)showPause('Checking journal access…',true)
+ if(!document.hidden)checkAccess()
+})
 setInterval(()=>sync(),35000)
 setInterval(()=>{if(auth&&$('notePanel').open)sync()},10000)
 })()
