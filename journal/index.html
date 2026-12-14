@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fJu9bYqh+bLqFroWZIuBp37+dPu5HjgXZcu/aMhwMww='; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-b1+ZHzLzb8MVpz7vvTBNbiQ0MefvTCaI9xKgGf+92Rs='; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Graphon · Research journal</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23135449'/%3E%3Cpath d='M5 5h10v10H5zM17 17h10v10H17z' fill='%23eff5e5'/%3E%3Cpath d='M17 5h10v10H17zM5 17h10v10H5z' fill='%2379b8a9'/%3E%3C/svg%3E">
 <style>:root{--bg:#f7f9f7;--paper:#fff;--ink:#142e2b;--accent:#15594d;--line:#dce4e0;--muted:#546963;--lite:#ecf3ef;--serif:Georgia,'Times New Roman',serif;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);font-size:16px;background:var(--bg)}
@@ -332,12 +332,55 @@ th .mover{margin-left:-2px;justify-content:flex-start;white-space:nowrap;font-si
 #noteList .resetScope{white-space:normal;text-align:left;line-height:1.4}
 #noteList .mailBody .noteText{user-select:text}
 #noteLabel{overflow-wrap:anywhere}
+
+/* Shared Trash */
+#chatTrash{border-radius:7px;min-height:35px;padding:0 9px;color:var(--muted);gap:6px;font-size:.86rem}
+#chatTrash:hover{background:var(--lite);color:var(--ink)}
+#noteList .messageCard{position:relative}
+#noteList .quickTrash{position:absolute;top:7px;right:7px;width:35px;height:35px;color:var(--muted)}
+#noteList .messageCard:not(.expanded) .mailWho{padding-right:31px}
+#noteList .quickTrash:hover,#deleteEntry:hover{color:#a53327;background:#ffe8e3}
+#noteList .noteDelete{gap:5px;margin-left:auto}
+#noteList .noteDelete svg,#noteList .quickTrash svg,#chatTrash svg{width:16px;height:16px}
+#chatNotice,#trashStatus{background:#edf5f1;border-radius:8px;font-size:.88rem;line-height:1.45;margin:9px 0 0;padding:8px 12px}
+#chatNotice{display:flex;align-items:center;justify-content:space-between;gap:10px;overflow-wrap:anywhere}
+#undoChat{min-height:27px;flex:none}
+#trashDialog{width:min(590px,calc(100vw - 24px));max-height:min(800px,90dvh);background:#fff}
+#trashDialog[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden}
+#trashCount{font:600 .84rem/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--accent);border-radius:1em;background:var(--lite);padding:4px 8px;vertical-align:middle}
+.trashTop{padding:16px 24px 10px}
+#trashList{overflow:auto;overscroll-behavior:contain;padding:0 24px 14px}
+.trashRow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:15px 0}
+.trashRow+.trashRow{border-top:1px solid var(--line)}
+.trashRow div{display:grid;line-height:1.45;gap:3px;overflow-wrap:anywhere}
+.trashRow small{color:var(--muted);font-size:.81rem}
+.trashRow strong{font-size:.965rem;font-weight:580}
+.trashRow .quiet{font-size:.86rem;min-height:35px;padding:0 12px;color:var(--accent)}
+#confirmChatDelete{width:min(428px,calc(100vw - 30px))}
+#chatDeleteSubject{display:block;margin:16px 0 6px;line-height:1.45;overflow-wrap:anywhere;max-height:19dvh;overflow:auto}
+#chatDeleteMessage,#trashError{font-size:.93rem;line-height:1.5;color:var(--muted)}
+#trashError{color:#9d3427;margin-top:9px}
+#moveChatToTrash{background:#a6372b;border-color:#8f281e;min-height:41px}
+#moveChatToTrash:hover{background:#88281e}
+@media(max-width:600px){
+ .trashTop{padding:11px 15px 6px}
+ #trashList{padding:0 15px 10px}
+ .trashRow{gap:8px}
+ #editor .dialogfoot{padding-inline:10px;gap:6px;flex-wrap:wrap}
+ #editor .dialogfoot button{padding-inline:7px;font-size:.82rem}
+ #openTrash{width:30px}
+}
+@media(max-width:380px){
+ #openChat span[data-icon],#lock span[data-icon]{display:none}
+ #noteList .mailWho{font-size:.735rem;gap:4px}
+ #noteList .mailWho time{font-size:.735rem}
+}
 </style>
 </head>
 <body>
 <header><div class="bar"><div class="brand"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><g fill="currentColor"><rect x="1" y="1" width="13" height="13" rx="2"/><rect x="17" y="17" width="13" height="13" rx="2"/></g><g fill="#7cb5a4"><rect x="17" y="1" width="13" height="13" rx="2"/><rect x="1" y="17" width="13" height="13" rx="2"/></g></svg>Graphon<span class="divider"></span><span class="brandname">Research journal</span></div>
 <div class="tools" id="publicTools"><span data-icon="lock"></span> Private workspace</div>
-<div class="tools" hidden id="userTools"><span class="sync" id="sync" role="status"></span><button id="refresh" class="iconOnly" title="Refresh" aria-label="Refresh" data-icon="refresh"></button><button id="openChat" class="quiet" aria-haspopup="dialog"><span data-icon="note"></span>Chat</button><button id="lock" class="quiet"><span data-icon="lock"></span>Lock</button></div>
+<div class="tools" hidden id="userTools"><span class="sync" id="sync" role="status"></span><button id="refresh" class="iconOnly" title="Refresh" aria-label="Refresh" data-icon="refresh"></button><button id="openTrash" class="iconOnly" title="Trash" aria-label="Trash" aria-haspopup="dialog" data-icon="trash"></button><button id="openChat" class="quiet" aria-haspopup="dialog"><span data-icon="note"></span>Chat</button><button id="lock" class="quiet"><span data-icon="lock"></span>Lock</button></div>
 </div></header>
 <main id="lobby">
 <div class="paper">
@@ -391,13 +434,14 @@ th .mover{margin-left:-2px;justify-content:flex-start;white-space:nowrap;font-si
 <div id="attachments"></div><p hidden id="editError" role="alert"></p>
 <label class="done"><input type="checkbox" id="verified"> Verified</label><details id="past" hidden><summary>Change history</summary><div id="changes"></div></details>
 </div>
-<div class="dialogfoot"><button id="archive" class="link" type="button">Archive</button><span class="spacer"></span><button type="button" id="cancel" class="quiet">Cancel</button><button class="primary" id="save">Save changes</button></div>
+<div class="dialogfoot"><button id="deleteEntry" class="iconOnly" type="button" data-icon="trash" title="Move entry to Trash" aria-label="Delete entry"></button><button id="archive" class="link" type="button">Archive</button><span class="spacer"></span><button type="button" id="cancel" class="quiet">Cancel</button><button class="primary" id="save">Save changes</button></div>
 </form></dialog>
 <dialog id="notePanel" aria-labelledby="notesHeading">
 <div class="sheetTop">
-<div class="sheetHead"><h2 id="notesHeading">Chat <span id="noteCount"></span></h2><button class="iconOnly" type="button" id="closeNotes" aria-label="Close chat" data-icon="x"></button></div>
+<div class="sheetHead"><h2 id="notesHeading">Chat <span id="noteCount"></span></h2><span class="spacer"></span><button type="button" id="chatTrash" aria-haspopup="dialog"><span data-icon="trash"></span>Trash</button><button class="iconOnly" type="button" id="closeNotes" aria-label="Close chat" data-icon="x"></button></div>
 <div class="chatBar"><div class="chatTabs" aria-label="Show messages"><button data-inbox="all" aria-pressed="true">All</button><button data-inbox="messages" aria-pressed="false">Messages</button><button data-inbox="email" aria-pressed="false">Emails</button></div><button id="compose" class="primary"><span data-icon="plus"></span>New</button></div>
 <input type="search" id="chatSearch" placeholder="Search messages" aria-label="Search messages" autocomplete="off">
+<div id="chatNotice" role="status" hidden><span id="chatStatus"></span><button type="button" id="undoChat" class="link" hidden>Undo</button></div>
 </div>
 <div class="sheetScroll" id="noteScroll">
 <form hidden id="noteForm" autocomplete="off">
@@ -408,7 +452,7 @@ th .mover{margin-left:-2px;justify-content:flex-start;white-space:nowrap;font-si
 <div id="notePending"></div>
 <div class="noteTools">
 <label class="attachNote" for="notePick"><span data-icon="clip"></span>Attach files<input id="notePick" type="file" multiple></label>
-<span class="spacer"></span><button type="button" id="noteCancel" class="link" hidden>Cancel</button>
+<span class="spacer"></span><button type="button" id="noteCancel" class="link">Cancel</button>
 <button type="submit" class="primary" id="saveNote">Post</button>
 </div>
 </div>
@@ -419,6 +463,17 @@ th .mover{margin-left:-2px;justify-content:flex-start;white-space:nowrap;font-si
 <div id="noteList"></div>
 </div>
 </dialog>
+<dialog id="trashDialog" aria-labelledby="trashTitle">
+<div class="dialoghead"><h2 id="trashTitle">Trash <span id="trashCount"></span></h2><button type="button" class="iconOnly" aria-label="Close Trash" id="closeTrash" data-icon="x"></button></div>
+<div class="trashTop">
+<input type="search" id="trashSearch" placeholder="Search Trash" aria-label="Search Trash" autocomplete="off">
+<p id="trashStatus" role="status" hidden></p></div>
+<div id="trashList"></div>
+</dialog>
+<dialog id="confirmChatDelete" aria-labelledby="chatDeleteTitle" aria-describedby="chatDeleteMessage">
+<div class="dialogbody"><h2 id="chatDeleteTitle">Move to Trash?</h2><strong id="chatDeleteSubject"></strong><p id="chatDeleteMessage"></p><p id="trashError" role="alert" hidden></p></div>
+<div class="dialogfoot"><span class="spacer"></span><button type="button" id="cancelChatDelete" class="quiet" autofocus>Cancel</button><button type="button" id="moveChatToTrash" class="primary">Move to Trash</button></div>
+</dialog>
 <dialog id="viewer" aria-labelledby="fileName">
 <div class="dialoghead"><h2 id="fileName">Document</h2><div class="actions"><a id="download" download class="quiet"><span data-icon="download"></span>Download</a><button class="iconOnly" id="closePreview" aria-label="Close preview" data-icon="x"></button></div></div>
 <div id="fileBody"></div>
@@ -428,7 +483,8 @@ th .mover{margin-left:-2px;justify-content:flex-start;white-space:nowrap;font-si
 (()=>{
 if(self!==top){document.body.replaceChildren();return}
 const api='https://graphon-journal-e4888e8a.heym0701.chatgpt.site/api/', $=s=>document.getElementById(s)
-const paths={link:'<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 1 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/>',
+const paths={trash:'<path d="M3 6h18M9 6V3h6v3M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v7M14 10v7"/>',
+ link:'<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 1 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/>',
  lock:'<rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/>',
  eye:'<path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/>',
  off:'<path d="M2 2l20 20M9 5a11 11 0 0 1 13 7 16 16 0 0 1-3 4M5 7a14 14 0 0 0-3 5q7 12 15 6M10 10q-2 5 4 4"/>',
@@ -690,6 +746,7 @@ function render(){
  $('fold').setAttribute('aria-label',all?'Expand all groups':'Collapse all groups')
  if($('notePanel').open)renderNotes()
  renderCode()
+ if($('trashDialog').open)renderTrash()
 }
 $('fold').onclick=()=>{
  const all=book.groupOrder.every(k=>folded.has(k))
@@ -888,6 +945,32 @@ function noteDate(v){
  return new Date(v).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})
 }
 
+// BEGIN CHAT TRASH
+function chatSelection(chat,id){
+ const first=chat.find(m=>m.id===id)
+ if(!first)throw Error('This message is no longer in the chat.')
+ return [first,...chat.filter(m=>m.parent===id)]
+}
+function moveToTrash(data,snapshot,actor,stamp){
+ const id=snapshot[0].id,chat=data.chat||[],bin=data.chatTrash||[]
+ if(bin.some(item=>item.id===id)||JSON.stringify(chatSelection(chat,id))!==JSON.stringify(snapshot))
+  throw Error('This conversation changed. Review the latest replies before deleting it.')
+ const ids=new Set(snapshot.map(m=>m.id))
+ const item={id,messages:snapshot,deletedBy:actor,deletedAt:stamp}
+ return {...data,chat:chat.filter(m=>!ids.has(m.id)),chatTrash:[item,...bin]}
+}
+function restoreChat(data,item){
+ const bin=data.chatTrash||[],chat=data.chat||[]
+ const current=bin.find(v=>v.id===item.id)
+ if(JSON.stringify(current)!==JSON.stringify(item))throw Error('This item changed or was already restored.')
+ const ids=new Set(chat.map(m=>m.id))
+ if(item.messages.some(m=>ids.has(m.id)))throw Error('A message with this ID already exists.')
+ const parent=item.messages[0].parent
+ if(parent&&!chat.some(m=>m.id===parent&&!m.parent))throw Error('Restore the original conversation first.')
+ return {...data,chat:[...chat,...item.messages],chatTrash:bin.filter(v=>v.id!==item.id)}
+}
+// END CHAT TRASH
+
 let noteOriginal=null,noteFiles=[],draftId=null,replyTo=null,chatTab='all',chatScope=null
 const expandedMail=new Set()
 function msgTitle(m){
@@ -922,7 +1005,8 @@ function bodyOf(m,isTop,hasReplies=false){
   (m.editedBy?'<small class="noteEdited">Edited '+esc(noteDate(m.updated))+'</small>':'')+
   (m.text?'<div class="noteText" dir="auto">'+esc(m.text)+'</div>':'')+(links?'<div class="noteFiles">'+links+'</div>':'')+
   '<div class="mailTools">'+(isTop?'<button class="noteEdit" data-reply>Reply in chat</button>':'')+
-  (canEdit?'<button class="noteEdit" data-edit-message>Edit</button>'+(!hasReplies?'<button class="noteDelete" data-delete-message>Delete</button>':''):'')+'</div></div>'
+  (canEdit?'<button class="noteEdit" data-edit-message>Edit</button>':'')+
+  '<button class="noteDelete" type="button" data-delete-message>'+icon('trash')+(hasReplies?'Delete thread':'Delete')+'</button></div></div>'
 }
 function messageCard({m,replies}){
  const open=expandedMail.has(m.id),last=replies.at(-1),metrics=[]
@@ -934,7 +1018,8 @@ function messageCard({m,replies}){
  '<strong class="mailSubject" dir="auto">'+esc(msgTitle(m))+'</strong>'+
  (preview?'<span class="mailSnippet" dir="auto">'+esc(preview.slice(0,250))+'</span>':'')+
  (metrics.length?'<span class="mailStats">'+esc(metrics.join(' · '))+'</span>':'')+'</button>'+
- (open?bodyOf(m,true,!!last)+replies.map(x=>bodyOf(x,false)).join(''):'')+'</article>'
+ (open?bodyOf(m,true,!!last)+replies.map(x=>bodyOf(x,false)).join(''):
+ '<button class="quickTrash iconOnly" type="button" data-message="'+esc(m.id)+'" data-delete-message title="Move to Trash" aria-label="Delete '+esc(msgTitle(m))+'">'+icon('trash')+'</button>')+'</article>'
 }
 function renderNotes(){
  const list=threadList(book.chat||[],chatTab,$('chatSearch').value,chatScope)
@@ -978,14 +1063,14 @@ function startNote(m=null,parent=null){
 }
 function showChat(scope=null){
  chatTab=scope?'email':'all';chatScope=scope
- expandedMail.clear();$('chatSearch').value='';stopCompose()
+ expandedMail.clear();$('chatSearch').value='';stopCompose();trashNotice()
  renderNotes()
  $('notePanel').showModal();$('noteScroll').scrollTop=0
 }
 function mayDiscard(){return !changedNote()||confirm('Discard this draft?')}
 function closeNotes(){
  if(busy||!mayDiscard())return
- $('notePanel').close();stopCompose();$('noteList').replaceChildren()
+ $('notePanel').close();stopCompose();trashNotice();$('noteList').replaceChildren()
 }
 $('openChat').onclick=()=>{if(!busy)showChat()}
 $('compose').onclick=()=>{if(!busy&&mayDiscard())startNote()}
@@ -1047,54 +1132,48 @@ $('noteList').onclick=e=>{
  if(!m)return
  if(b.hasAttribute('data-note-file'))return preview(m.files[+b.dataset.noteFile])
  if(b.hasAttribute('data-reply')){if(mayDiscard())startNote(null,thread);return}
+ if(b.hasAttribute('data-delete-message'))return requestChatRemoval(m)
  if(m.source||m.by!==auth.actor)return
  if(b.hasAttribute('data-edit-message')){if(mayDiscard())startNote(m);return}
- if(b.hasAttribute('data-delete-message')&&mayDiscard()&&confirm('Delete this message and its attachments from the chat?'))saveNote(m,true)
 }
 function updateChat(list,before,next,actor){
+ if(!next)throw Error('Move the message to Trash instead.')
  if((before&&(before.source||before.by!==actor))||(next&&(next.source||next.by!==actor)))throw Error('Only the author can edit a message.')
  if(next?.parent&&!list.some(x=>x.id===next.parent&&!x.parent))throw Error('The conversation was removed. Post as a new message instead.')
- if(!next&&list.some(m=>m.parent===before.id))throw Error('A message with replies cannot be removed.')
  const r={journalNotes:list}
  return notePatch(r,before,next).journalNotes||list
 }
 async function commitChat(before,next){
- for(let a=0;a<3;a++){
-  const chat=updateChat(book.chat||[],before,next,auth.actor)
-  try{await writeBook({...book,chat},version);return}
-  catch(e){
-   if(e.status!==409||a===2)throw e
-   const fresh=await getBook();book=fresh.data;version=fresh.v
-  }
- }
+ return commitSharedChange(data=>{
+  if((data.chatTrash||[]).some(r=>r.messages.some(m=>m.id===next.id)))
+   throw Object.assign(Error('This message is in Trash. Restore it before editing.'),{conflict:true})
+  const chat=updateChat(data.chat||[],before,next,auth.actor)
+  return keepDetached({...data,chat},before,next,'message')
+ })
 }
 $('noteForm').onsubmit=e=>{e.preventDefault();saveNote(noteOriginal)}
 $('noteCopy').onclick=()=>{draftId=uid();replyTo=null;saveNote(null)}
-async function saveNote(before,remove=false){
- if(busy||(!remove&&!$('noteText').value.trim()&&!noteFiles.length))return
+async function saveNote(before){
+ if(busy||(!$('noteText').value.trim()&&!noteFiles.length))return
  busy=true
  const controls=[...$('notePanel').querySelectorAll('input,textarea,button')]
  controls.forEach(el=>el.disabled=true)
  warn('noteError')
  const button=$('saveNote'),label=button.textContent
  try{
-  let next=null
-  if(!remove){
-   const files=await uploadFiles(noteFiles,button),now=new Date().toISOString()
-   next={id:draftId,by:auth.actor,parent:replyTo,subject:$('chatSubject').value.trim(),text:$('noteText').value.trim(),
+  const files=await uploadFiles(noteFiles,button),now=new Date().toISOString()
+  const next={id:draftId,by:auth.actor,parent:replyTo,subject:$('chatSubject').value.trim(),text:$('noteText').value.trim(),
     sent:before?.sent||now,updated:now,files}
-   if(before)next.editedBy=auth.actor
-  }
-  button.textContent=remove?'Deleting…':'Posting…'
+  if(before)next.editedBy=auth.actor
+  button.textContent='Posting…'
   await commitChat(before,next)
-  if(next)expandedMail.add(next.parent||next.id)
-  stopCompose()
+  expandedMail.add(next.parent||next.id)
+  stopCompose();trashNotice()
   chatTab='all';chatScope=null;$('chatSearch').value='';$('noteScroll').scrollTop=0
   $('sync').textContent='Up to date'
  }catch(err){
   button.textContent=label
-  if(remove&&$('noteForm').hidden)startNote()
-  if(!remove&&(err.conflict||replyTo))$('noteCopy').hidden=false
+  if(err.conflict||replyTo)$('noteCopy').hidden=false
   warn('noteError',err.status||err.name==='Error'?err.message:'Could not save. Please try again.')
   $('noteScroll').scrollTop=0
  }finally{
@@ -1185,7 +1264,7 @@ function codeRow(f,index){
  const path=codePath(f),pos=path.lastIndexOf('/')
  return '<li data-file-idx="'+index+'"><button class="codeOpen" title="'+esc(path)+'"><span>'+esc(path.slice(pos+1))+'</span>'+
   (pos>=0?'<small>'+esc(path.slice(0,pos))+'</small>':'')+'</button><small>'+size(f.size)+'</small>'+
-  '<button class="codeRemove" aria-label="Remove '+esc(path)+'">Remove</button></li>'
+  '<button class="codeRemove" aria-label="Delete '+esc(path)+'">Delete</button></li>'
 }
 function codeBody(g,items){
  return '<div class="codeActions"><p>'+esc(groupInfo(g)?.question)+'</p>'+
@@ -1277,7 +1356,7 @@ function editFiles(list,add,remove){
 }
 async function updateCode(g,files,remove){
  if(busy||codeBusy||!book.groupOrder.includes(g))return
- if(remove&&!confirm('Remove '+codePath(remove)+' from the shared code folder?'))return
+ if(remove)return requestCodeRemoval(g,remove)
  const pending=[]
  warn('codeStatus')
  if(!remove){
@@ -1301,7 +1380,7 @@ async function updateCode(g,files,remove){
    }
   }
   $('codeFind').value='';codeOpen.add(g)
-  $('sync').textContent='Up to date';toast(remove?'File removed':codeLabel(next.length)+' added')
+  $('sync').textContent='Up to date';toast(codeLabel(next.length)+' added')
  }catch(e){
   $('sync').textContent='Check changes'
   const message=e.name==='Error'?e.message:'Code was not saved. Try again.'
@@ -1325,6 +1404,196 @@ $('codeGroups').onclick=e=>{
  const f=codeFiles(g)[Number(b.closest('li').dataset.fileIdx)]
  if(b.classList.contains('codeRemove'))return updateCode(g,[],f)
  preview({...f,name:codePath(f).split('/').pop()})
+}
+
+// All moves change the encrypted index in one write. No file blobs are removed.
+async function commitSharedChange(transform){
+ for(let attempt=0;attempt<3;attempt++){
+  const changed=transform(book)
+  try{await writeBook(changed,version);return}
+  catch(e){
+   if(e.status!==409||attempt===2)throw e
+   const fresh=await getBook()
+   book=fresh.data;version=fresh.v
+  }
+ }
+}
+function keepDetached(data,previous,next,from){
+ if(!previous?.files?.length||!next?.files)return data
+ const removed=previous.files.flatMap((file,index)=>next.files.some(f=>f.id===file.id)?[]:[{
+  id:uid(),kind:'file',from,owner:previous.id,file,index,ownerTitle:previous.title||msgTitle(previous),
+  deletedBy:auth.actor,deletedAt:new Date().toISOString()
+ }])
+ return removed.length?{...data,projectTrash:[...removed,...(data.projectTrash||[])]}:data
+}
+function placeAt(list,item,index){
+ const copy=list.slice()
+ copy.splice(index,0,item)
+ return copy
+}
+function trashProjectItem(data,item){
+ const bin=data.projectTrash||[]
+ if(bin.some(r=>r.id===item.id))throw Error('Already in Trash.')
+ const result={...data,projectTrash:[item,...bin]}
+ if(item.kind==='entry'){
+  const current=data.entries.find(r=>r.id===item.entry.id)
+  if(!current||JSON.stringify(current)!==JSON.stringify(item.entry))throw Error('This entry changed. Reopen it to review the latest version.')
+  result.entries=data.entries.filter(r=>r.id!==item.entry.id)
+ }else if(item.kind==='code'){
+  const kept=editFiles(codeFiles(item.group,data),[],item.file)
+  result.codeModules={...data.codeModules,[item.group]:kept}
+ }else throw Error('Unexpected item.')
+ return result
+}
+function restoreProjectItem(data,item){
+ const bin=data.projectTrash||[]
+ if(JSON.stringify(bin.find(r=>r.id===item.id))!==JSON.stringify(item))throw Error('This item changed or was already restored.')
+ const result={...data,projectTrash:bin.filter(r=>r.id!==item.id)}
+ if(item.kind==='entry'){
+  const r=item.entry
+  if(data.entries.some(x=>x.id===r.id))throw Error('This entry already exists.')
+  result.entries=placeAt(data.entries,{...r,rev:(r.rev||0)+1},item.index)
+ }else if(item.kind==='code'){
+  const list=codeFiles(item.group,data)
+  const codeNames=f=>[codePath(f),...(f.also||[])].map(x=>x.normalize('NFKC').toLowerCase())
+  const paths=list.flatMap(codeNames)
+  if(codeNames(item.file).some(name=>paths.some(p=>p===name||p.startsWith(name+'/')||name.startsWith(p+'/'))))
+   throw Error('That path is already in use. Move the conflicting file first.')
+  result.codeModules={...data.codeModules,[item.group]:placeAt(list,item.file,item.index)}
+ }else if(item.kind==='file'){
+  const key=item.from==='entry'?'entries':'chat',owner=(data[key]||[]).find(r=>r.id===item.owner)
+  if(!owner)throw Error('Restore the original entry or message first.')
+  if(owner.files.some(f=>f.id===item.file.id))throw Error('This attachment is already present.')
+  if(owner.files.length>=20)throw Error('The original item already has 20 files.')
+  const row={...owner,files:placeAt(owner.files,item.file,item.index)}
+  if(key==='entries')row.rev=(owner.rev||0)+1
+  else row.updated=new Date().toISOString()
+  result[key]=data[key].map(r=>r.id===owner.id?row:r)
+ }else throw Error('Unexpected item.')
+ return result
+}
+function trashDetails(record){
+ if(record.messages){
+  const [m,...replies]=record.messages
+  const kind=m.source==='Email'?'Email excerpt':m.parent?'Reply':'Message'
+  const extra=replies.length?' · '+replies.length+(replies.length===1?' reply':' replies'):''
+  return {title:msgTitle(m),type:kind+' · '+m.by+extra,search:record.messages.flatMap(v=>[v.text,...v.files.map(f=>f.name)]).join(' ')}
+ }
+ if(record.kind==='entry')return {title:record.entry.title,type:record.entry.archived?'Archived entry':'Entry',search:record.entry.files.map(f=>f.name).join(' ')}
+ if(record.kind==='code')return {title:codePath(record.file),type:'Code · '+groupInfo(record.group).title,search:(record.file.also||[]).join(' ')}
+ return {title:record.file.name,type:'Attachment · '+record.ownerTitle,search:''}
+}
+let lastRemoved=null,confirmTask=null,trashRows=[]
+function trashNotice(message='',item=null){
+ lastRemoved=item
+ $('chatNotice').hidden=!message
+ $('chatStatus').textContent=message
+ $('undoChat').hidden=!item
+}
+function renderTrash(){
+ const query=$('trashSearch').value.trim().toLowerCase()
+ const records=[...(book.chatTrash||[]),...(book.projectTrash||[])].sort((a,b)=>Date.parse(b.deletedAt)-Date.parse(a.deletedAt))
+ trashRows=records.filter(r=>{
+  if(!query)return true
+  const {title,type,search}=trashDetails(r)
+  return [title,type,search,r.deletedBy].join(' ').toLowerCase().includes(query)
+ })
+ $('trashCount').textContent=records.length
+ $('trashList').innerHTML=trashRows.map((r,i)=>{
+  const {title,type}=trashDetails(r)
+  return '<article class="trashRow"><div><small>'+esc(type)+'</small><strong dir="auto">'+esc(title)+'</strong><small>'+esc(r.deletedBy)+' · '+esc(noteDate(r.deletedAt))+'</small></div>'+
+   '<button type="button" class="quiet" data-restore="'+i+'" aria-label="Restore '+esc(title)+'">Restore</button></article>'
+ }).join('')||'<p class="notesEmpty">'+(query?'No matching items.':'Trash is empty.')+'</p>'
+}
+function showTrash(){
+ if(busy)return
+ $('trashSearch').value='';warn('trashStatus');renderTrash()
+ $('trashDialog').showModal();$('trashDialog').scrollTop=0
+}
+$('chatTrash').onclick=$('openTrash').onclick=showTrash
+$('trashSearch').oninput=renderTrash
+$('closeTrash').onclick=()=>{if(!busy)$('trashDialog').close()}
+$('trashDialog').oncancel=e=>{if(busy)e.preventDefault()}
+$('trashDialog').onclose=()=>{trashRows=[];$('trashList').replaceChildren();$('trashSearch').value=''}
+$('trashList').onclick=e=>{
+ const b=e.target.closest('[data-restore]')
+ if(b&&!busy)restoreItem(trashRows[+b.dataset.restore])
+}
+$('undoChat').onclick=()=>{if(lastRemoved&&!busy)restoreItem(lastRemoved)}
+async function restoreItem(record){
+ const fromTrash=$('trashDialog').open
+ busy=true
+ if(fromTrash){$('trashList').inert=true;warn('trashStatus','Restoring…')}
+ try{
+  await commitSharedChange(data=>record.messages?restoreChat(data,record):restoreProjectItem(data,record))
+  if(record.kind==='code')codeOpen.add(record.group)
+  if(record.kind==='entry')folded.delete(record.entry.group)
+  if(fromTrash)warn('trashStatus','Restored to its original location.')
+  if($('notePanel').open)trashNotice('Restored.')
+  $('sync').textContent='Up to date'
+ }catch(e){
+  const message=e.name==='Error'?e.message:'Could not restore the item. Please try again.'
+  if(fromTrash)warn('trashStatus',message);else trashNotice(message)
+ }finally{busy=false;$('trashList').inert=false;render()}
+}
+function askTrash(title,description,run){
+ if(busy)return
+ confirmTask=run
+ $('chatDeleteSubject').textContent=title
+ $('chatDeleteMessage').textContent=description+' You can restore it from Trash.'
+ warn('trashError')
+ $('confirmChatDelete').showModal()
+}
+$('cancelChatDelete').onclick=()=>{if(!busy)$('confirmChatDelete').close()}
+$('confirmChatDelete').oncancel=e=>{if(busy)e.preventDefault()}
+$('confirmChatDelete').onclose=()=>{confirmTask=null;$('chatDeleteSubject').textContent=''}
+$('moveChatToTrash').onclick=async()=>{
+ if(!confirmTask||busy)return
+ busy=true
+ const move=$('moveChatToTrash')
+ move.disabled=$('cancelChatDelete').disabled=true;move.textContent='Moving…'
+ try{
+  await confirmTask()
+  $('confirmChatDelete').close()
+  $('sync').textContent='Up to date'
+ }catch(e){warn('trashError',e.name==='Error'?e.message:'The item could not be moved. Please try again.')}
+ finally{
+  busy=false;move.disabled=$('cancelChatDelete').disabled=false;move.textContent='Move to Trash'
+  render()
+ }
+}
+function requestChatRemoval(m){
+ const selected=chatSelection(book.chat,m.id),count=selected.length-1
+ const subject=m.parent?'This reply':m.source==='Email'?'This email excerpt':'This message'
+ const extra=count?' and '+count+(count===1?' reply':' replies'):''
+ if(!$('noteForm').hidden&&selected.some(t=>t.id===noteOriginal?.id||t.id===replyTo)){
+  trashNotice('Save or cancel your draft for this conversation first.')
+  $('noteScroll').scrollTop=0
+  return
+ }
+ askTrash(msgTitle(m),subject+extra+' will move to the shared Trash.'+(m.source==='Email'?' The original email stays in your mailbox.':''),async()=>{
+  const stamp=new Date().toISOString()
+  await commitSharedChange(data=>moveToTrash(data,selected,auth.actor,stamp))
+  expandedMail.delete(m.id)
+  trashNotice('Moved to Trash.',book.chatTrash[0])
+ })
+}
+$('deleteEntry').onclick=()=>{
+ const index=book.entries.findIndex(r=>r.id===editing),entry=book.entries[index]
+ if(!entry||busy)return
+ const record={kind:'entry',id:uid(),entry,index,deletedBy:auth.actor,deletedAt:new Date().toISOString()}
+ askTrash(entry.title,'This entry and its attached documents will move to the shared Trash.'+(dirty?' Unsaved edits will be discarded.':''),async()=>{
+  await commitSharedChange(data=>trashProjectItem(data,record))
+  dirty=false;$('editor').close();toast('Entry moved to Trash.')
+ })
+}
+function requestCodeRemoval(group,file){
+ const record={kind:'code',id:uid(),group,file,index:codeFiles(group).indexOf(file),deletedBy:auth.actor,deletedAt:new Date().toISOString()}
+ const copies=file.also?.length||0
+ askTrash(codePath(file),'This file'+(copies?' and its '+copies+' alternate ZIP path'+(copies>1?'s':''):'')+' will move to the shared Trash.',async()=>{
+  await commitSharedChange(data=>trashProjectItem(data,record))
+  toast('File moved to Trash.')
+ })
 }
 
 function reset(){$('query').value='';folded.clear();render()}
@@ -1412,7 +1681,7 @@ function edit(r,group){
  $('group').value=r?.group||group||book.groupOrder[0]
  $('title').value=r?.title||'';$('notes').value=r?.notes||'';$('verified').checked=r?confirmed(r):false
  document.querySelectorAll('#people input').forEach(i=>i.checked=!!r&&tags(r).includes(i.value))
- $('archive').hidden=!r;$('archive').textContent=r?.archived?'Restore':'Archive'
+ $('deleteEntry').hidden=!r;$('archive').hidden=!r;$('archive').textContent=r?.archived?'Restore':'Archive'
  $('past').hidden=!r?.updated;$('past').open=false
  $('changes').innerHTML=(r?.updated?[r,...(r.history||[])]:[]).map(x=>'<div>'+esc(x.by||'Initial record')+(x.updated?' · '+esc(new Date(x.updated).toLocaleString()):'')+' · '+esc(x.title)+(x.group?' · '+esc(groupInfo(x.group)?.title||''):'')+' · '+esc(tags(x).join(' + ')||'Unassigned')+' · '+(confirmed(x)?'Verified':'Not verified')+'</div>').join('')
  warn('editError');showFiles();$('editor').showModal();$('editor').scrollTop=0
@@ -1484,10 +1753,12 @@ async function changeEntry(id,update){
  let data=book,v=version
  for(let a=0;a<3;a++){
   const current=data.entries.find(x=>x.id===id)
+  if(!current&&(data.projectTrash||[]).some(r=>r.kind==='entry'&&r.entry.id===id))
+   throw Error('This entry is in Trash. Restore it before editing.')
   const entry=update(current)
   const changed={...data,entries:current?data.entries.map(x=>x.id===id?entry:x):[entry,...data.entries]}
   try{
-   await writeBook(changed,v);return
+   await writeBook(keepDetached(changed,current,entry,'entry'),v);return
   }catch(err){if(err.status!==409||a===2)throw err}
   const latest=await getBook();data=latest.data;v=latest.v
   book=data;version=v
