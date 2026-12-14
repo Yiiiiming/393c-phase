@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-b1+ZHzLzb8MVpz7vvTBNbiQ0MefvTCaI9xKgGf+92Rs='; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-D/R9hw2xydV1OkxlgJmSFXsiBALXlCWgXdKuIcWSzK8='; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Graphon · Research journal</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23135449'/%3E%3Cpath d='M5 5h10v10H5zM17 17h10v10H17z' fill='%23eff5e5'/%3E%3Cpath d='M17 5h10v10H17zM5 17h10v10H5z' fill='%2379b8a9'/%3E%3C/svg%3E">
 <style>:root{--bg:#f7f9f7;--paper:#fff;--ink:#142e2b;--accent:#15594d;--line:#dce4e0;--muted:#546963;--lite:#ecf3ef;--serif:Georgia,'Times New Roman',serif;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);font-size:16px;background:var(--bg)}
@@ -601,7 +601,7 @@ $('login').onsubmit=async e=>{
  busy=true;$('unlock').disabled=true;$('unlock').textContent='Unlocking…'
  try{
  await signIn($('password').value)
- for(const group of book.groupOrder)folded.add(group)
+ for(const group of book.groupOrder)journalFolded.add(group)
  $('password').value='';$('login').reset()
  $('lobby').hidden=$('publicTools').hidden=true;$('desk').hidden=$('userTools').hidden=false
  $('sync').textContent='Up to date';lastTouch=Date.now();render()
@@ -666,7 +666,12 @@ function moveJournalGroup(order, groupId, beforeGroupId = null) {
 }
 
 const fields={title:'Content',credit:'Written by',docs:'Documents',verified:'Verified?'}
-const folded=new Set()
+// Keep project folds local to the journal, the archive and temporary search results.
+const journalFolded=new Set(),archiveFolded=new Set(),searchFolded=new Set()
+const viewFolds=(inArchive=archived)=>inArchive?archiveFolded:journalFolded
+const activeFolds=()=>$('query').value.trim()?searchFolded:viewFolds()
+const allFolded=()=>archived?book.entries.every(r=>!r.archived||archiveFolded.has(r.group)):
+ book.groupOrder.every(k=>journalFolded.has(k))
 let dragging=null,dragFrame=0,ghost=null,clickFence=0
 async function layoutFor(session){
  if(!session.layout){
@@ -726,6 +731,7 @@ function render(){
  $('archived').textContent=archived?'Back to journal':'View archive ('+(book.entries.length-scope.length)+')'
  $('totals').textContent=(archived?'Archive · ':'')+scope.length+' entries  ·  '+scope.filter(confirmed).length+' verified'
  const query=$('query').value.trim().toLowerCase()
+ const folded=activeFolds()
  const terms=query.split(/\s+/)
  
  let html='',visible=0
@@ -740,7 +746,7 @@ function render(){
  }
  $('rows').innerHTML=html
  $('empty').hidden=!!visible
- const all=book.groupOrder.every(k=>folded.has(k))
+ const all=allFolded()
  $('fold').hidden=!!query||!visible
  $('fold').textContent=all?'Expand all':'Collapse all'
  $('fold').setAttribute('aria-label',all?'Expand all groups':'Collapse all groups')
@@ -749,7 +755,7 @@ function render(){
  if($('trashDialog').open)renderTrash()
 }
 $('fold').onclick=()=>{
- const all=book.groupOrder.every(k=>folded.has(k))
+ const all=allFolded(),folded=viewFolds()
  folded.clear()
  if(!all)for(const k of book.groupOrder)folded.add(k)
  render()
@@ -757,6 +763,7 @@ $('fold').onclick=()=>{
 function groupControl(btn){
  const id=btn.closest('tr').dataset.group
  if(btn.hasAttribute('data-toggle')){
+  const folded=activeFolds()
   if(folded.has(id))folded.delete(id);else folded.add(id)
   render();return true
  }
@@ -889,7 +896,7 @@ async function commitMove(kind,id,{group,before},refocus=false){
  busy=true;$('sync').textContent='Saving…';table.classList.add('saving')
  try{
   await writeBook(changed,version)
-  if(kind==='row')folded.delete(group)
+  if(kind==='row')activeFolds().delete(group)
   $('sync').textContent='Up to date'
   toast(kind==='row'?'Entry moved':kind==='group'?'Group order saved':'Column order saved')
  }catch(e){
@@ -1527,7 +1534,7 @@ async function restoreItem(record){
  try{
   await commitSharedChange(data=>record.messages?restoreChat(data,record):restoreProjectItem(data,record))
   if(record.kind==='code')codeOpen.add(record.group)
-  if(record.kind==='entry')folded.delete(record.entry.group)
+  if(record.kind==='entry'&&!!record.entry.archived===archived)activeFolds().delete(record.entry.group)
   if(fromTrash)warn('trashStatus','Restored to its original location.')
   if($('notePanel').open)trashNotice('Restored.')
   $('sync').textContent='Up to date'
@@ -1596,7 +1603,7 @@ function requestCodeRemoval(group,file){
  })
 }
 
-function reset(){$('query').value='';folded.clear();render()}
+function clearSearch(){$('query').value='';searchFolded.clear();render()}
 $('rows').onclick=e=>{
  const btn=e.target.closest('button');if(!btn||busy)return
  if(groupControl(btn))return
@@ -1617,9 +1624,9 @@ $('rows').onchange=e=>{
  const r=book.entries.find(r=>r.id===ck.closest('tr').dataset.id)
  if(r){ck.nextElementSibling.textContent=ck.checked?'Yes':'No';quick(r,{verified:ck.checked})}
 }
-$('query').oninput=()=>{folded.clear();render()}
-$('archived').onclick=()=>{archived=!archived;reset();scrollTo(0,0)}
-$('clear').onclick=reset
+$('query').oninput=()=>{searchFolded.clear();render()}
+$('archived').onclick=()=>{archived=!archived;clearSearch();scrollTo(0,0)}
+$('clear').onclick=clearSearch
 function closePreview(){if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null}$('fileBody').replaceChildren();$('download').removeAttribute('href')}
 $('viewer').onclose=closePreview;$('closePreview').onclick=()=>$('viewer').close()
 let viewId=0
@@ -1721,7 +1728,12 @@ async function save(toggle){
  next.files=await uploadFiles(files,$('save'))
  $('save').textContent='Saving…'
  await persist(id,oldRev,next,toggle)
- dirty=false;$('editor').close();archived=book.entries.find(r=>r.id===id).archived;reset();$('sync').textContent='Up to date';toast(toggle?(archived?'Moved to archive':'Entry restored'):'Saved to the shared journal')
+ dirty=false;$('editor').close()
+ const saved=book.entries.find(r=>r.id===id)
+ archived=saved.archived
+ if(!toggle||archived)viewFolds().delete(saved.group)
+ clearSearch()
+ $('sync').textContent='Up to date';toast(toggle?(archived?'Moved to archive':'Entry restored'):'Saved to the shared journal')
  }catch(err){warn('editError',err.status||err.name==='Error'?err.message:'Unable to save. Keep this window open and try again.');$('editError').scrollIntoView({block:'center'})}
  finally{for(const n of controls)n.disabled=false;busy=false;$('save').textContent='Save changes';showFiles()}
 }
