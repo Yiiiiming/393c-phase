@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8sbv2wDhcqWLnVOxTwX1oMAzhnBSqk51KaRAjYyOav8='; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fJu9bYqh+bLqFroWZIuBp37+dPu5HjgXZcu/aMhwMww='; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Graphon · Research journal</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23135449'/%3E%3Cpath d='M5 5h10v10H5zM17 17h10v10H17z' fill='%23eff5e5'/%3E%3Cpath d='M17 5h10v10H17zM5 17h10v10H5z' fill='%2379b8a9'/%3E%3C/svg%3E">
 <style>:root{--bg:#f7f9f7;--paper:#fff;--ink:#142e2b;--accent:#15594d;--line:#dce4e0;--muted:#546963;--lite:#ecf3ef;--serif:Georgia,'Times New Roman',serif;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);font-size:16px;background:var(--bg)}
@@ -189,12 +189,155 @@ th .mover{margin-left:-2px;justify-content:flex-start;white-space:nowrap;font-si
  .noteTools{gap:6px}
  #saveNote{padding:0 9px}
 }
+
+/* Research code, grouped by the same five questions as the papers. */
+#codeArea{margin-top:36px;--code-pad:20px}
+#codeArea .codeHeading{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-bottom:14px}
+#codeArea #codeTotals{font-size:.89rem;line-height:1.4;color:var(--muted);font-variant-numeric:tabular-nums}
+#codeGroups{border:1px solid var(--line);border-radius:12px;background:var(--paper);box-shadow:0 3px 12px #17352c04;overflow:hidden}
+#codeGroups:empty{display:none}
+#codeGroups .codeGroup{margin:0}
+#codeGroups .codeGroup+.codeGroup{border-top:1px solid var(--line)}
+#codeGroups summary{display:grid;grid-template-columns:10px auto minmax(0,1fr) auto;align-items:center;gap:15px;min-height:58px;padding:14px var(--code-pad);list-style:none;color:#124f42;line-height:1.4}
+#codeGroups summary::-webkit-details-marker{display:none}
+#codeGroups summary::before{content:"";width:7px;height:7px;border:solid #42715f;border-width:0 1.75px 1.75px 0;transform:rotate(-45deg)}
+#codeGroups [open]>summary::before{transform:translateY(-2px) rotate(45deg)}
+#codeGroups summary:focus-visible{outline-offset:-3px}
+#codeGroups summary:hover,#codeGroups [open]>summary{background:#edf4f0}
+#codeGroups .ordinal{align-self:center}
+#codeGroups summary strong{font-size:1.015rem;letter-spacing:-.012em;font-weight:620;overflow-wrap:anywhere}
+#codeGroups .codeCount{font-size:.82rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+#codeGroups .codeActions{display:flex;align-items:center;gap:10px 18px;padding:15px var(--code-pad);flex-wrap:wrap}
+#codeGroups .codeActions p{flex:1 1 18rem;line-height:1.5;overflow-wrap:anywhere;font-size:.895rem}
+#codeGroups .codeActions button{min-height:37px;font-size:.875rem}
+#codeGroups .codeList{padding:0;margin:0;list-style:none;max-height:min(29rem,58vh);overflow:auto;scroll-padding-block:8px;scrollbar-color:#a3bcb0 transparent}
+#codeGroups .codeList li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:18px;padding:5px var(--code-pad);border-top:1px solid #e5ece8}
+#codeGroups .codeList li:hover{background:#f8fbf9}
+#codeGroups .codeList small{color:var(--muted);font-size:.8rem;font-weight:400;line-height:1.45}
+#codeGroups .codeList li>small{font-variant-numeric:tabular-nums;white-space:nowrap}
+#codeGroups .codeOpen{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;text-align:left;justify-items:start;overflow-wrap:anywhere;padding:6px 0;min-height:40px;color:var(--accent)}
+#codeGroups .codeOpen span{font:550 .89rem/1.45 ui-monospace,'SFMono-Regular',Consolas,monospace}
+#codeGroups .codeOpen:hover span{text-decoration:underline;text-underline-offset:3px}
+#codeGroups .codeRemove{border-radius:5px;min-height:34px;padding:0 6px;margin-right:-6px;font-size:.83rem;font-weight:500;color:var(--muted)}
+#codeGroups .codeRemove:hover{background:#fff0eb;color:#963825}
+@media(max-width:760px){
+ #codeArea{margin-top:28px;--code-pad:13px}
+ #codeArea .codeHeading{margin-bottom:11px}
+ #codeGroups summary{gap:8px;min-height:54px;padding-block:13px}
+ #codeGroups summary strong{font-size:.965rem}
+ #codeGroups .codeActions{padding-block:11px;gap:8px 15px}
+ #codeGroups .codeActions p{flex-basis:100%}
+ #codeGroups .codeActions button,#codeGroups .codeRemove{min-height:40px}
+ #codeGroups .codeList li{column-gap:10px}
+ #codeGroups .codeOpen span{font-size:.84rem}
+}
+@media(max-width:510px){
+ #codeGroups .codeList li{grid-template-columns:minmax(0,1fr) auto;row-gap:0}
+ #codeGroups .codeOpen{grid-row:1/3}
+ #codeGroups .codeList li>small,#codeGroups .codeRemove{justify-self:end}
+}
+#codeArea .codeHeading{flex-wrap:wrap;align-items:center}
+#codeArea #codeFind{width:min(224px,100%);font-size:.86rem;padding:9px 12px;background:#fff;border:1px solid var(--line);border-radius:9px}
+#codeArea #codeAll{min-height:37px;font-size:.87rem}
+#codeStatus{color:var(--muted);font-size:.875rem}
+@media(max-width:650px){#codeArea .codeHeading .spacer{display:none}#codeArea #codeFind{order:2;flex:1 0 100%;width:100%}#codeArea #codeAll{margin-left:auto}}
+
+/* Four paper columns and the shared correspondence drawer. */
+@media(min-width:761px){
+ #columns th.col-credit{width:23%}
+ #columns th.col-docs{width:22%}
+ #columns th.col-verified{width:clamp(104px,12%,144px)}
+}
+@media(max-width:760px){
+ tr.entry{grid-template-columns:25px minmax(0,1fr) 35px;grid-template-areas:'grip name edit' 'people people people' 'docs docs docs' 'status status status'}
+}
+#openChat{color:var(--accent);background:var(--lite);border-color:#c8dfd2;gap:7px}
+#openChat:hover,#openChat[aria-expanded=true]{background:#dfede6;border-color:#abcbb9}
+#openChat svg{width:18px;height:18px}
+#notePanel .sheetTop{min-width:0}
+#notePanel .chatBar,#notePanel .chatTabs,#notePanel .mailWho,#notePanel .mailTools{display:flex;align-items:center;flex-wrap:wrap}
+#notePanel .chatBar{justify-content:space-between;margin:15px 0 12px;gap:8px}
+#notePanel .chatTabs{gap:2px;background:var(--lite);padding:3px;border-radius:9px}
+#notePanel .chatTabs button{border-radius:7px;min-height:32px;font-size:.87rem;font-weight:550;padding:4px 12px;color:var(--muted)}
+#notePanel .chatTabs button:hover{color:var(--ink)}
+#notePanel .chatTabs button[aria-pressed=true]{background:var(--paper);color:var(--accent);box-shadow:0 1px 3px #123e3720}
+#compose{min-height:38px;padding:0 14px;font-size:.9rem}
+#chatSearch{display:block;padding:9px 12px;font-size:.93rem;background:#fafcfb}
+#chatSearch:focus{background:var(--paper)}
+#notePanel .sheetScroll{background:var(--bg);min-width:0;scroll-padding:14px}
+#chatSubject{border:0;border-radius:0;border-bottom:1px solid var(--line);box-shadow:none;padding:4px 0 9px;margin:0 0 10px;font-weight:600;letter-spacing:-.012em}
+#chatSubject:focus{border-color:#599682}
+#notePanel #noteText{min-height:112px}
+#notePanel #noteForm[hidden]~#noteList{margin-top:0}
+#notePanel #noteList{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#noteList .messageCard{--pad:16px;--tint:#fefefd;--edge:#dbe3dd;--author:var(--accent);--badge:#e1ede7;border:1px solid var(--edge);background:var(--tint);border-radius:11px;box-shadow:0 2px 4px #183a3107;overflow-wrap:anywhere}
+#noteList .messageCard[data-author=EH]{--tint:#f0f7f2;--edge:#d3e4d9;--badge:#d9ebdf;--author:#165745}
+#noteList .messageCard[data-author=LS]{--tint:#fff9ec;--edge:#ebdfc4;--badge:#f2e7cb;--author:#785323}
+#noteList .messageCard.expanded{box-shadow:0 3px 10px #213a310c}
+#noteList .mailHead{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;width:100%;padding:14px var(--pad);border-radius:10px;text-align:left;white-space:normal;overflow-wrap:anywhere;line-height:1.45;font-weight:400}
+#noteList .mailHead:hover{background:#183a3106}
+#noteList .mailHead:hover .mailSubject{color:var(--author)}
+#noteList .mailWho{gap:5px 8px;color:var(--muted);font-size:.8rem}
+#noteList .mailWho b{font-size:.8rem;font-weight:650;padding:2px 7px;border-radius:5px;color:var(--author);background:var(--badge)}
+#noteList .mailWho time{margin-left:auto;font-size:.78rem;font-variant-numeric:tabular-nums}
+#noteList .mailWho::after{content:"";width:6px;height:6px;margin:0 2px 3px 4px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+#noteList .expanded .mailWho::after{transform:rotate(225deg);margin-bottom:-3px}
+#noteList .mailSubject{font-size:1rem;font-weight:620;letter-spacing:-.012em;color:var(--ink)}
+#noteList .mailSnippet{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#40574e;font-size:.91rem;line-height:1.5}
+#noteList .mailStats{font-size:.8rem;color:var(--author);font-weight:550}
+#noteList .mailStats:empty,#noteList .mailSnippet:empty,#noteList .expanded .mailSnippet,#noteList .messageCard:not(.expanded) .mailBody{display:none}
+#noteList .mailBody{margin:0 var(--pad);padding:13px 0 10px;border-top:1px solid var(--edge);line-height:1.5}
+#noteList .mailBody .noteText{margin-top:0}
+#noteList .mailBody .noteFile{background:#ffffffbc;border-color:var(--edge)}
+#noteList .mailBody .noteFile:hover{background:var(--paper);border-color:#99bbab}
+#noteList .mailTools{gap:5px;margin-top:8px}
+#noteList .mailTools:empty{display:none}
+#noteList .mailTools button{padding:0 6px;font-size:.84rem;min-height:32px}
+#noteList .mailTools button:first-child{margin-left:-6px}
+#noteList .mailReply{padding-top:13px;margin-top:9px;border-top:1px solid var(--edge)}
+#noteList .mailReply .noteMeta{margin-bottom:7px}
+#noteList .mailReply .noteText{font-size:.92rem}
+@media(max-width:600px){
+ .bar .tools{gap:5px}
+ .bar .tools .quiet,.bar #openChat{padding-inline:9px;font-size:.83rem;gap:5px;min-height:38px}
+ .bar .tools svg,.bar #openChat svg{width:16px;height:16px}
+ #notePanel .chatBar{margin:10px 0}
+ #notePanel .chatTabs button{min-height:34px;font-size:.83rem;padding:4px 9px}
+ #compose{min-height:40px;font-size:.86rem;padding-inline:11px}
+ #chatSearch{font-size:1rem}
+ #noteList .messageCard{--pad:13px}
+ #noteList .mailHead{padding-block:12px}
+ #noteList .mailTools button{min-height:37px}
+}
+@media(max-width:405px){
+ .bar{padding-inline:12px;gap:5px}
+ .bar .brand{font-size:1.16rem;gap:6px}
+ .bar .brand svg{width:23px;height:23px}
+ .bar .tools .quiet,.bar #openChat{padding-inline:7px}
+ #notePanel .chatTabs button{padding-inline:7px}
+}
+@media(max-width:350px){
+ .bar .brand svg{display:none}
+ #notePanel{--gutter:11px}
+ #notePanel .chatTabs button{font-size:.8rem;padding-inline:6px}
+ #compose{padding-inline:8px}
+}
+@media(max-height:460px){
+ #notePanel .sheetTop{padding-block:7px;max-height:54dvh;overflow:auto}
+ #notePanel .chatBar{margin:5px 0}
+}
+#noteList .mailReply{padding:13px var(--pad) 10px;margin:0;background:#ffffff78}
+#noteList .mailTools button[data-reply]{color:var(--accent);font-weight:600}
+#noteList .mailReply+.mailReply{margin-top:0}
+#noteList .resetScope{white-space:normal;text-align:left;line-height:1.4}
+#noteList .mailBody .noteText{user-select:text}
+#noteLabel{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <header><div class="bar"><div class="brand"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><g fill="currentColor"><rect x="1" y="1" width="13" height="13" rx="2"/><rect x="17" y="17" width="13" height="13" rx="2"/></g><g fill="#7cb5a4"><rect x="17" y="1" width="13" height="13" rx="2"/><rect x="1" y="17" width="13" height="13" rx="2"/></g></svg>Graphon<span class="divider"></span><span class="brandname">Research journal</span></div>
 <div class="tools" id="publicTools"><span data-icon="lock"></span> Private workspace</div>
-<div class="tools" hidden id="userTools"><span class="sync" id="sync" role="status"></span><button id="refresh" class="iconOnly" title="Refresh" aria-label="Refresh" data-icon="refresh"></button><button id="lock" class="quiet"><span data-icon="lock"></span>Lock</button></div>
+<div class="tools" hidden id="userTools"><span class="sync" id="sync" role="status"></span><button id="refresh" class="iconOnly" title="Refresh" aria-label="Refresh" data-icon="refresh"></button><button id="openChat" class="quiet" aria-haspopup="dialog"><span data-icon="note"></span>Chat</button><button id="lock" class="quiet"><span data-icon="lock"></span>Lock</button></div>
 </div></header>
 <main id="lobby">
 <div class="paper">
@@ -227,6 +370,13 @@ th .mover{margin-left:-2px;justify-content:flex-start;white-space:nowrap;font-si
 <table aria-label="Research entries by group"><thead><tr id="columns"></tr></thead><tbody id="rows"></tbody></table>
 <div hidden id="empty"><div data-icon="search"></div><h3>No matching entries</h3><button class="link" id="clear">Clear filters</button></div>
 </div>
+<section id="codeArea" aria-labelledby="codeTitle" hidden>
+<div class="codeHeading"><h2 id="codeTitle">Code</h2><span id="codeTotals"></span><span class="spacer"></span>
+<input type="search" id="codeFind" aria-label="Search code files" placeholder="Find a file or folder" autocomplete="off">
+<button type="button" class="quiet" id="codeAll">Download all</button></div>
+<input type="file" id="addCode" multiple hidden>
+<div id="codeGroups"></div><p id="codeStatus" role="status" hidden></p>
+</section>
 <footer><span data-icon="shield"></span>Encrypted shared journal<span class="spacer"></span><button class="link" id="archived">View archive</button></footer>
 </main>
 <dialog id="editor" aria-labelledby="edTitle">
@@ -243,26 +393,28 @@ th .mover{margin-left:-2px;justify-content:flex-start;white-space:nowrap;font-si
 </div>
 <div class="dialogfoot"><button id="archive" class="link" type="button">Archive</button><span class="spacer"></span><button type="button" id="cancel" class="quiet">Cancel</button><button class="primary" id="save">Save changes</button></div>
 </form></dialog>
-<dialog id="notePanel" aria-labelledby="notesHeading" aria-describedby="noteEntry">
+<dialog id="notePanel" aria-labelledby="notesHeading">
 <div class="sheetTop">
-<div class="sheetHead"><h2 id="notesHeading">Notes <span id="noteCount"></span></h2><button class="iconOnly" type="button" id="closeNotes" aria-label="Close notes" data-icon="x"></button></div>
-<div id="noteEntry"></div>
+<div class="sheetHead"><h2 id="notesHeading">Chat <span id="noteCount"></span></h2><button class="iconOnly" type="button" id="closeNotes" aria-label="Close chat" data-icon="x"></button></div>
+<div class="chatBar"><div class="chatTabs" aria-label="Show messages"><button data-inbox="all" aria-pressed="true">All</button><button data-inbox="messages" aria-pressed="false">Messages</button><button data-inbox="email" aria-pressed="false">Emails</button></div><button id="compose" class="primary"><span data-icon="plus"></span>New</button></div>
+<input type="search" id="chatSearch" placeholder="Search messages" aria-label="Search messages" autocomplete="off">
 </div>
 <div class="sheetScroll" id="noteScroll">
-<form id="noteForm" autocomplete="off">
+<form hidden id="noteForm" autocomplete="off">
 <div id="noteComposer">
-<label for="noteText" id="noteLabel">New note</label>
-<textarea id="noteText" rows="3" maxlength="20000" placeholder="Write a note or drop files here…"></textarea>
+<label for="noteText" id="noteLabel">New message</label>
+<input type="text" id="chatSubject" maxlength="180" placeholder="Subject (optional)" aria-label="Subject">
+<textarea id="noteText" rows="3" maxlength="20000" placeholder="Write a message or drop files here…"></textarea>
 <div id="notePending"></div>
 <div class="noteTools">
 <label class="attachNote" for="notePick"><span data-icon="clip"></span>Attach files<input id="notePick" type="file" multiple></label>
 <span class="spacer"></span><button type="button" id="noteCancel" class="link" hidden>Cancel</button>
-<button type="submit" class="primary" id="saveNote">Add note</button>
+<button type="submit" class="primary" id="saveNote">Post</button>
 </div>
 </div>
-<div class="noteHint"><span>Up to 20 MB per file</span><span id="noteStatus" role="status"></span></div>
+<div class="noteHint"><span>Shared here only · 20 MB per file</span><span id="noteStatus" role="status"></span></div>
 <p id="noteError" role="alert" hidden></p>
-<button id="noteCopy" class="link" type="button" hidden>Save as a new note</button>
+<button id="noteCopy" class="link" type="button" hidden>Post as a new message</button>
 </form>
 <div id="noteList"></div>
 </div>
@@ -457,7 +609,7 @@ function moveJournalGroup(order, groupId, beforeGroupId = null) {
   return next
 }
 
-const fields={title:'Content',credit:'Written by',docs:'Documents',verified:'Verified?',notes:'Notes'}
+const fields={title:'Content',credit:'Written by',docs:'Documents',verified:'Verified?'}
 const folded=new Set()
 let dragging=null,dragFrame=0,ghost=null,clickFence=0
 async function layoutFor(session){
@@ -502,11 +654,10 @@ function row(r){
  const chosen=tags(r),verified=confirmed(r)
  const badges=contributors.map(c=>'<button class="choice '+(c==='AI'?'ai':'human')+'" data-person="'+c+'" aria-pressed="'+chosen.includes(c)+'" title="'+(c==='Human'?'Human contributor, name unspecified':'Toggle '+c+' contribution')+'">'+c+'</button>').join('')
  const cells={
- title:'<button class="name" data-edit>'+esc(r.title)+'</button>',
+ title:'<button class="name" data-edit>'+esc(r.title)+'</button>'+($('query').value.toLowerCase().includes('has:email')?'<button class="link" data-mail>View emails</button>':''),
  credit:'<div class="people">'+badges+'</div>',
  docs:'<div class="docs">'+fileButtons(r)+'</div>',
- verified:'<label class="done"><input type="checkbox" aria-label="Verified: '+esc(r.title)+'" data-done '+(verified?' checked':'')+'><span>'+(verified?'Yes':'No')+'</span></label>',
- notes:noteButton(r)
+ verified:'<label class="done"><input type="checkbox" aria-label="Verified: '+esc(r.title)+'" data-done '+(verified?' checked':'')+'><span>'+(verified?'Yes':'No')+'</span></label>'
  }
  return '<tr class="entry" data-id="'+esc(r.id)+'" data-group="'+esc(r.group)+'"><td class="gripCell">'+(archived?'':mover('row',r.id,r.title))+'</td>'+
  book.columnOrder.map(k=>'<td class="col-'+k+'" data-col="'+k+'">'+cells[k]+'</td>').join('')+
@@ -538,6 +689,7 @@ function render(){
  $('fold').textContent=all?'Expand all':'Collapse all'
  $('fold').setAttribute('aria-label',all?'Expand all groups':'Collapse all groups')
  if($('notePanel').open)renderNotes()
+ renderCode()
 }
 $('fold').onclick=()=>{
  const all=book.groupOrder.every(k=>folded.has(k))
@@ -706,11 +858,11 @@ function notesFor(r){
 function notePatch(r,before,next){
  const list=r.journalNotes||[]
  const id=before?.id||next?.id
- if(!id||(next&&before&&before.id!==next.id))throw Error('Invalid note.')
+ if(!id||(next&&before&&before.id!==next.id))throw Error('Invalid message.')
  const current=notesFor(r).find(n=>n.id===id)||null
  if(next&&JSON.stringify(current)===JSON.stringify(next))return {}
  if(JSON.stringify(current)!==JSON.stringify(before)){
-  throw Object.assign(Error('This note has changed. Your draft is still here. Review the latest version below.'),{conflict:true})
+  throw Object.assign(Error('This message has changed. Your draft is still here. Review the latest version below.'),{conflict:true})
  }
  if(id==='original'){
   return {notes:next?.text||'',noteFiles:next?.files||[],noteBy:next?.by||'',
@@ -722,97 +874,135 @@ function notePatch(r,before,next){
 // END NOTE MODEL
 
 function matchesEntry(r,g,terms){
- const notes=notesFor(r)
+ const notes=notesFor(r).concat((typeof book!=='undefined'&&book?.chat||[]).filter(m=>m.entryIds?.includes(r.id)))
  const emails=terms.includes('has:email')
  const searchNotes=emails?notes.filter(n=>n.source==='Email'):notes
  if(emails&&!searchNotes.length)return false
  const haystack=[r.title,g.title,...tags(r),...r.files.map(f=>f.name),
-  ...searchNotes.flatMap(n=>[n.text,n.by,n.source,n.sent,...n.files.map(f=>f.name)])].join(' ').toLowerCase()
+  ...searchNotes.flatMap(n=>[n.subject,n.text,n.by,n.source,n.sent,...n.files.map(f=>f.name)])].join(' ').toLowerCase()
  return terms.every(t=>t==='has:email'||haystack.includes(t))
 }
-function noteButton(r){
- const n=notesFor(r).length
- const label=(n?n+' note'+(n===1?'':'s'):'Add a note')+' · '+esc(r.title)
- return '<button type="button" data-notes class="noteButton'+(n?' hasNotes':'')+'" aria-haspopup="dialog" aria-label="'+label+'" title="'+label+'">'+icon(n?'note':'plus')+'<span>'+(n||'Add')+'</span></button>'
-}
-let noteEntryId=null,noteOriginal=null,noteFiles=[],draftId=null
-const currentNoteEntry=()=>book.entries.find(r=>r.id===noteEntryId)
 function noteDate(v){
  if(!v)return ''
  if(/^\d{4}-\d{2}-\d{2}$/.test(v))return dateLabel(v)
  return new Date(v).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})
 }
-function noteItem(n,i){
- const label=(n.by||(n.id==='original'?'Entry note':'Note'))+(n.source?' · '+n.source:'')
- const when=noteDate(n.sent||n.updated)
- const updated=n.editedBy?'Edited by '+n.editedBy+(n.sent?' · '+noteDate(n.updated):''):''
- const links=n.files.map((f,j)=>'<button class="noteFile" data-note-file="'+j+'" aria-label="Open '+esc(f.name)+'">'+icon('file')+'<span>'+esc(f.name)+'</span><small>'+size(f.size)+'</small></button>').join('')
- return '<article class="noteItem" data-note-index="'+i+'"><div class="noteMeta"><strong>'+esc(label)+'</strong><time>'+esc(when)+'</time><span class="spacer"></span>'+
-  '<button class="noteEdit" data-note-edit aria-label="Edit note '+(i+1)+'">Edit</button><button class="noteDelete" data-note-delete aria-label="Delete note '+(i+1)+'">Delete</button></div>'+
-  (updated?'<div class="noteEdited">'+esc(updated)+'</div>':'')+
-  (n.text?'<div class="noteText" dir="auto">'+esc(n.text)+'</div>':'')+(links?'<div class="noteFiles">'+links+'</div>':'')+'</article>'
+
+let noteOriginal=null,noteFiles=[],draftId=null,replyTo=null,chatTab='all',chatScope=null
+const expandedMail=new Set()
+function msgTitle(m){
+ if(!m)return ''
+ return m.subject||m.text?.trim().split('\n')[0].slice(0,96)||m.files?.[0]?.name||'Message'
+}
+const msgWhen=m=>Date.parse(m.sent||m.updated)||0
+const findMessage=id=>(book.chat||[]).find(m=>m.id===id)
+function threadList(messages,tab,query,scope){
+ const threads=new Map()
+ for(const m of messages)if(!m.parent)threads.set(m.id,{m,replies:[],time:msgWhen(m)})
+ for(const m of messages){
+  const row=threads.get(m.parent)
+  if(row){row.replies.push(m);row.time=Math.max(row.time,msgWhen(m))}
+ }
+ const terms=query.trim().toLowerCase().split(/\s+/)
+ const rows=[...threads.values()].filter(({m,replies})=>{
+  if(scope&&!m.entryIds?.includes(scope))return false
+  if(tab==='email'&&m.source!=='Email'||tab==='messages'&&m.source==='Email'&&!replies.length)return false
+  if(!query)return true
+  const words=[m,...replies].flatMap(x=>[x.subject,x.by,x.sent,x.text,...x.files.map(f=>f.name)]).join(' ').toLowerCase()
+  return terms.every(t=>words.includes(t))
+ })
+ for(const t of rows)t.replies.sort((a,b)=>msgWhen(a)-msgWhen(b))
+ return rows.sort((a,b)=>b.time-a.time)
+}
+function bodyOf(m,isTop,hasReplies=false){
+ const links=m.files.map((f,j)=>'<button class="noteFile" data-note-file="'+j+'" aria-label="Open '+esc(f.name)+'">'+icon('file')+'<span>'+esc(f.name)+'</span><small>'+size(f.size)+'</small></button>').join('')
+ const canEdit=!m.source&&auth.actor===m.by
+ return '<div class="'+(isTop?'mailBody':'mailReply')+'" data-message="'+esc(m.id)+'">'+
+  (isTop?'':'<div class="noteMeta"><strong>'+esc(m.by)+'</strong><time>'+esc(noteDate(m.sent))+'</time></div>')+
+  (m.editedBy?'<small class="noteEdited">Edited '+esc(noteDate(m.updated))+'</small>':'')+
+  (m.text?'<div class="noteText" dir="auto">'+esc(m.text)+'</div>':'')+(links?'<div class="noteFiles">'+links+'</div>':'')+
+  '<div class="mailTools">'+(isTop?'<button class="noteEdit" data-reply>Reply in chat</button>':'')+
+  (canEdit?'<button class="noteEdit" data-edit-message>Edit</button>'+(!hasReplies?'<button class="noteDelete" data-delete-message>Delete</button>':''):'')+'</div></div>'
+}
+function messageCard({m,replies}){
+ const open=expandedMail.has(m.id),last=replies.at(-1),metrics=[]
+ if(m.files.length)metrics.push(m.files.length+' file'+(m.files.length>1?'s':''))
+ if(last)metrics.push(replies.length+(replies.length===1?' reply':' replies')+' · '+last.by)
+ const preview=last?last.by+' · '+(last.text||last.files[0]?.name):m.subject?m.text:m.text?.split('\n').slice(1).join(' ')
+ return '<article class="messageCard'+(open?' expanded':'')+'" data-author="'+esc(m.by)+'" data-thread="'+esc(m.id)+'">'+
+ '<button class="mailHead" aria-expanded="'+open+'"><span class="mailWho"><b>'+esc(m.by)+'</b><span>'+(m.source==='Email'?'Email excerpt':'Message')+'</span><time>'+esc(noteDate(m.sent||m.updated))+'</time></span>'+
+ '<strong class="mailSubject" dir="auto">'+esc(msgTitle(m))+'</strong>'+
+ (preview?'<span class="mailSnippet" dir="auto">'+esc(preview.slice(0,250))+'</span>':'')+
+ (metrics.length?'<span class="mailStats">'+esc(metrics.join(' · '))+'</span>':'')+'</button>'+
+ (open?bodyOf(m,true,!!last)+replies.map(x=>bodyOf(x,false)).join(''):'')+'</article>'
 }
 function renderNotes(){
- const r=currentNoteEntry()
- if(!r)return
- const notes=notesFor(r)
- $('noteEntry').textContent=r.title
- $('noteCount').textContent=notes.length
- $('noteList').innerHTML=notes.map(noteItem).join('')||'<p class="notesEmpty">No notes yet.</p>'
+ const list=threadList(book.chat||[],chatTab,$('chatSearch').value,chatScope)
+ $('noteCount').textContent=list.length
+ document.querySelectorAll('[data-inbox]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.inbox===chatTab))
+ const title=chatScope&&book.entries.find(x=>x.id===chatScope)?.title
+ $('noteList').innerHTML=(title?'<button class="link resetScope" data-all-mail>'+esc(title)+' ×</button>':'')+
+  (list.map(messageCard).join('')||'<p class="notesEmpty">'+($('chatSearch').value?'No matching messages.':chatTab==='email'?'No email excerpts yet.':'No messages yet. Choose New to post a message.')+'</p>')
 }
 function changedNote(){
- return $('noteText').value!==(noteOriginal?.text||'')||
-  JSON.stringify(noteFiles.map(f=>f.id))!==JSON.stringify((noteOriginal?.files||[]).map(f=>f.id))
+ return !$('noteForm').hidden&&($('chatSubject').value!==(noteOriginal?.subject||'')||
+  $('noteText').value!==(noteOriginal?.text||'')||JSON.stringify(noteFiles.map(f=>f.id))!==JSON.stringify((noteOriginal?.files||[]).map(f=>f.id)))
 }
 function updateNoteControls(){
  const nonempty=!!($('noteText').value.trim()||noteFiles.length)
  $('saveNote').disabled=busy||!nonempty||!changedNote()
- $('noteCancel').hidden=!noteOriginal&&!changedNote()
  $('noteCopy').disabled=busy||!nonempty
 }
 function updateNoteFiles(){
  $('notePending').innerHTML=attachmentRows(noteFiles)
  updateNoteControls()
 }
-function startNote(n=null){
- noteOriginal=n
- draftId=n?.id||uid()
- noteFiles=(n?.files||[]).slice()
- $('noteLabel').textContent=n?'Edit note':'New note'
- $('noteText').value=n?.text||''
- $('noteText').maxLength=n?.id==='original'?7000:20000
- $('notePick').value=''
- $('saveNote').textContent=n?'Save changes':'Add note'
- $('noteCopy').hidden=true
- $('noteStatus').textContent=''
- $('noteComposer').classList.remove('over')
- warn('noteError')
+function stopCompose(){
+ $('noteForm').reset();$('noteForm').hidden=true;$('notePending').replaceChildren()
+ $('noteCopy').hidden=true;$('noteStatus').textContent='';$('noteComposer').classList.remove('over')
+ warn('noteError');noteOriginal=null;noteFiles=[];draftId=null;replyTo=null
+}
+function startNote(m=null,parent=null){
+ stopCompose()
+ $('noteForm').hidden=false
+ noteOriginal=m;replyTo=parent||m?.parent||null
+ draftId=m?.id||uid();noteFiles=(m?.files||[]).slice()
+ $('noteLabel').textContent=m?'Edit message':parent?'Reply to '+msgTitle(findMessage(parent)):'New message · '+auth.actor
+ $('chatSubject').hidden=!!replyTo
+ $('chatSubject').value=m?.subject||''
+ $('noteText').value=m?.text||''
+ $('saveNote').textContent=m?'Save changes':parent?'Post reply':'Post'
  updateNoteFiles()
  $('noteScroll').scrollTop=0
+ $(replyTo||m?'noteText':'chatSubject').focus()
 }
-function showNotes(r){
- noteEntryId=r.id
- startNote()
+function showChat(scope=null){
+ chatTab=scope?'email':'all';chatScope=scope
+ expandedMail.clear();$('chatSearch').value='';stopCompose()
  renderNotes()
- $('notePanel').showModal()
- $('noteScroll').scrollTop=0
+ $('notePanel').showModal();$('noteScroll').scrollTop=0
 }
-function mayDiscard(){return !changedNote()||confirm('Discard your unsaved note changes?')}
+function mayDiscard(){return !changedNote()||confirm('Discard this draft?')}
 function closeNotes(){
  if(busy||!mayDiscard())return
- $('notePanel').close()
- noteEntryId=null;noteFiles=[];noteOriginal=null;draftId=null
- $('noteForm').reset();$('noteList').replaceChildren();$('notePending').replaceChildren()
+ $('notePanel').close();stopCompose();$('noteList').replaceChildren()
 }
+$('openChat').onclick=()=>{if(!busy)showChat()}
+$('compose').onclick=()=>{if(!busy&&mayDiscard())startNote()}
 $('closeNotes').onclick=closeNotes
 $('notePanel').oncancel=e=>{e.preventDefault();closeNotes()}
 $('notePanel').onclick=e=>{
  if(e.target===$('notePanel')&&e.clientX<$('notePanel').getBoundingClientRect().left)closeNotes()
 }
-$('noteCancel').onclick=()=>{if(!busy&&mayDiscard())startNote()}
-$('noteText').oninput=()=>{$('noteStatus').textContent='';updateNoteControls()}
+$('chatSearch').oninput=()=>{renderNotes();$('noteScroll').scrollTop=0}
+document.querySelectorAll('[data-inbox]').forEach(b=>b.onclick=()=>{
+ chatScope=null;chatTab=b.dataset.inbox;renderNotes();$('noteScroll').scrollTop=0
+})
+$('noteCancel').onclick=()=>{if(!busy&&mayDiscard())stopCompose()}
+$('chatSubject').oninput=$('noteText').oninput=()=>{$('noteStatus').textContent='';updateNoteControls()}
 function addNoteFiles(list){
  if(busy||!list?.length)return
+ if($('noteForm').hidden)startNote()
  $('noteStatus').textContent=''
  queueFiles(noteFiles,list,'noteError')
  updateNoteFiles()
@@ -830,7 +1020,7 @@ $('notePanel').ondrop=e=>{
 }
 $('notePanel').onpaste=e=>{
  if(!e.clipboardData?.files.length)return
- if(e.target!==$('noteText')||!e.clipboardData.getData('text/plain'))e.preventDefault()
+ if((e.target!==$('chatSubject')&&e.target!==$('noteText'))||!e.clipboardData.getData('text/plain'))e.preventDefault()
  addNoteFiles(e.clipboardData.files);$('noteScroll').scrollTop=0
 }
 $('notePending').onclick=e=>{
@@ -842,56 +1032,299 @@ $('notePending').onclick=e=>{
 $('noteList').onclick=e=>{
  const b=e.target.closest('button')
  if(!b||busy)return
- const n=notesFor(currentNoteEntry())[+b.closest('article').dataset.noteIndex]
- if(!n)return
- if(b.hasAttribute('data-note-file'))return preview(n.files[+b.dataset.noteFile])
- if(b.hasAttribute('data-note-edit')){
-  if(mayDiscard()){startNote(n);$('noteText').focus()}
- }else if(b.hasAttribute('data-note-delete')){
-  if(noteOriginal?.id===n.id&&changedNote()){
-   warn('noteError','Save or cancel your changes before deleting this note.');$('noteScroll').scrollTop=0;return
+ if(b.hasAttribute('data-all-mail')){chatScope=null;renderNotes();return}
+ const thread=b.closest('[data-thread]')?.dataset.thread
+ if(!thread)return
+ if(b.classList.contains('mailHead')){
+  const prev=b.getBoundingClientRect().top
+  if(expandedMail.has(thread))expandedMail.delete(thread);else expandedMail.add(thread)
+  renderNotes()
+  const next=[...$('noteList').querySelectorAll('[data-thread]')].find(x=>x.dataset.thread===thread)?.querySelector('.mailHead')
+  if(next){next.focus({preventScroll:true});$('noteScroll').scrollTop+=next.getBoundingClientRect().top-prev}
+  return
+ }
+ const m=findMessage(b.closest('[data-message]')?.dataset.message)
+ if(!m)return
+ if(b.hasAttribute('data-note-file'))return preview(m.files[+b.dataset.noteFile])
+ if(b.hasAttribute('data-reply')){if(mayDiscard())startNote(null,thread);return}
+ if(m.source||m.by!==auth.actor)return
+ if(b.hasAttribute('data-edit-message')){if(mayDiscard())startNote(m);return}
+ if(b.hasAttribute('data-delete-message')&&mayDiscard()&&confirm('Delete this message and its attachments from the chat?'))saveNote(m,true)
+}
+function updateChat(list,before,next,actor){
+ if((before&&(before.source||before.by!==actor))||(next&&(next.source||next.by!==actor)))throw Error('Only the author can edit a message.')
+ if(next?.parent&&!list.some(x=>x.id===next.parent&&!x.parent))throw Error('The conversation was removed. Post as a new message instead.')
+ if(!next&&list.some(m=>m.parent===before.id))throw Error('A message with replies cannot be removed.')
+ const r={journalNotes:list}
+ return notePatch(r,before,next).journalNotes||list
+}
+async function commitChat(before,next){
+ for(let a=0;a<3;a++){
+  const chat=updateChat(book.chat||[],before,next,auth.actor)
+  try{await writeBook({...book,chat},version);return}
+  catch(e){
+   if(e.status!==409||a===2)throw e
+   const fresh=await getBook();book=fresh.data;version=fresh.v
   }
-  if(confirm('Delete this shared note and remove its attachments from the journal?'))saveNote(n,true)
  }
 }
 $('noteForm').onsubmit=e=>{e.preventDefault();saveNote(noteOriginal)}
-$('noteCopy').onclick=()=>{draftId=uid();saveNote(null)}
+$('noteCopy').onclick=()=>{draftId=uid();replyTo=null;saveNote(null)}
 async function saveNote(before,remove=false){
  if(busy||(!remove&&!$('noteText').value.trim()&&!noteFiles.length))return
  busy=true
- const panel=$('notePanel'),controls=[...panel.querySelectorAll('input,textarea,button')]
+ const controls=[...$('notePanel').querySelectorAll('input,textarea,button')]
  controls.forEach(el=>el.disabled=true)
- warn('noteError');$('noteStatus').textContent=''
- const button=$('saveNote')
- const originalLabel=button.textContent
+ warn('noteError')
+ const button=$('saveNote'),label=button.textContent
  try{
   let next=null
   if(!remove){
-   const attached=await uploadFiles(noteFiles,button)
-   next={...before,id:before?.id||draftId,text:$('noteText').value.trim(),files:attached,
-    by:before?before.by:auth.actor,updated:new Date().toISOString()}
+   const files=await uploadFiles(noteFiles,button),now=new Date().toISOString()
+   next={id:draftId,by:auth.actor,parent:replyTo,subject:$('chatSubject').value.trim(),text:$('noteText').value.trim(),
+    sent:before?.sent||now,updated:now,files}
    if(before)next.editedBy=auth.actor
   }
-  button.textContent=remove?'Deleting…':'Saving…'
-  await changeEntry(noteEntryId,current=>{
-   if(!current)throw Error('This entry is no longer available.')
-   return entryUpdate(current,notePatch(current,before,next))
-  })
-  if(!remove||before.id===noteOriginal?.id)startNote()
-  $('noteStatus').textContent=remove?'Note deleted':'Note saved'
+  button.textContent=remove?'Deleting…':'Posting…'
+  await commitChat(before,next)
+  if(next)expandedMail.add(next.parent||next.id)
+  stopCompose()
+  chatTab='all';chatScope=null;$('chatSearch').value='';$('noteScroll').scrollTop=0
   $('sync').textContent='Up to date'
  }catch(err){
-  button.textContent=originalLabel
-  if(err.conflict&&before&&!remove)$('noteCopy').hidden=false
-  warn('noteError',err.conflict&&remove?'This note has changed. Check the latest version below.':
-   err.status||err.name==='Error'?err.message:'Could not save. Your draft is still here.')
+  button.textContent=label
+  if(remove&&$('noteForm').hidden)startNote()
+  if(!remove&&(err.conflict||replyTo))$('noteCopy').hidden=false
+  warn('noteError',err.status||err.name==='Error'?err.message:'Could not save. Please try again.')
   $('noteScroll').scrollTop=0
  }finally{
-  busy=false
-  controls.forEach(el=>el.disabled=false)
-  button.textContent=noteOriginal?'Save changes':'Add note'
+  busy=false;controls.forEach(el=>el.disabled=false)
   updateNoteFiles();render()
  }
+}
+
+// Deterministic ZIP32 with uncompressed, UTF-8 named files.
+function sourceZIP(items){
+ if(!Array.isArray(items)||items.length>=65535)throw Error('Invalid ZIP file count.')
+ const encoder=new TextEncoder(),tree=new Map(),local=[],central=[]
+ const table=new Uint32Array(256)
+ for(let i=0;i<256;i++){
+  let n=i
+  for(let j=0;j<8;j++)n=(n>>>1)^((n&1)?0xedb88320:0)
+  table[i]=n
+ }
+ function filename(path){
+  if(typeof path!=='string'||!path||path.length>65535)throw Error('Invalid ZIP path.')
+  const bytes=encoder.encode(path)
+  if(bytes.length>65535)throw Error('ZIP path is too long.')
+  // Treat case and compatibility equivalents as the same extraction target.
+  const parts=path.split('/')
+  let dir=tree
+  for(let i=0;i<parts.length;i++){
+   const key=parts[i].normalize('NFKC').toLowerCase(),last=i===parts.length-1
+   if(!key||key.trim()!==key||key.endsWith('.')||/[\\/:*?"<>|\x00-\x1f\x7f-\x9f\ud800-\udfff]/u.test(key)||
+      /^(con|prn|aux|nul|com[0-9]|lpt[0-9]) *(?:\.|$)/.test(key))throw Error('Unsafe ZIP path.')
+   if(dir.has(key)&&(last||dir.get(key)===null))throw Error('Conflicting ZIP paths.')
+   if(!dir.has(key))dir.set(key,last?null:new Map())
+   dir=dir.get(key)
+  }
+  return bytes
+ }
+ let offset=0,indexSize=0
+ for(const {path,data} of items){
+  if(!(data instanceof Uint8Array))throw Error('ZIP data must be bytes.')
+  const name=filename(path),size=data.byteLength
+  indexSize+=46+name.length
+  if(offset+30+name.length+size+indexSize+22>=0xffffffff)throw Error('Archive exceeds the ZIP32 size limit.')
+  let crc=0xffffffff
+  for(let i=0;i<size;i++)crc=(crc>>>8)^table[(crc^data[i])&255]
+  const file=new DataView(new ArrayBuffer(30)),record=new DataView(new ArrayBuffer(46))
+  file.setUint32(0,0x04034b50,true)
+  file.setUint16(4,20,true)
+  file.setUint16(6,0x800,true)
+  file.setUint16(12,33,true) // 1980-01-01, the first DOS date.
+  file.setUint32(14,~crc,true)
+  file.setUint32(18,size,true)
+  file.setUint32(22,size,true)
+  file.setUint16(26,name.length,true)
+  record.setUint32(0,0x02014b50,true)
+  record.setUint16(4,20,true)
+  new Uint8Array(record.buffer).set(new Uint8Array(file.buffer,4),6)
+  record.setUint32(42,offset,true)
+  local.push(file,name,data)
+  central.push(record,name)
+  offset+=30+name.length+size
+ }
+ const end=new DataView(new ArrayBuffer(22))
+ end.setUint32(0,0x06054b50,true)
+ end.setUint16(8,items.length,true)
+ end.setUint16(10,items.length,true)
+ end.setUint32(12,indexSize,true)
+ end.setUint32(16,offset,true)
+ return new Blob([...local,...central,end],{type:'application/zip'})
+}
+
+// The index lives in the encrypted journal. Source bundles are decrypted on demand.
+const codeOpen=new Set()
+let targetCodeGroup='',codeBusy=false
+function codeFiles(g,data=book){return data.codeModules?.[g]||[]}
+function codePath(f){return f.path||f.name}
+function codeLabel(n){return n.toLocaleString('en-US')+(n===1?' file':' files')}
+async function readPayload(id){
+ const r=await call('file/'+id)
+ return await openBox(await r.arrayBuffer(),id)
+}
+async function fileBytes(f,packs=new Map()){
+ if(!f.pack)return readPayload(f.id)
+ if(!packs.has(f.pack))packs.set(f.pack,readPayload(f.pack))
+ const data=await packs.get(f.pack)
+ if(!Number.isSafeInteger(f.offset)||!Number.isSafeInteger(f.size)||f.offset<0||f.size<=0||f.offset+f.size>data.byteLength)throw Error('Invalid file index.')
+ return data.slice(f.offset,f.offset+f.size)
+}
+function codeRow(f,index){
+ const path=codePath(f),pos=path.lastIndexOf('/')
+ return '<li data-file-idx="'+index+'"><button class="codeOpen" title="'+esc(path)+'"><span>'+esc(path.slice(pos+1))+'</span>'+
+  (pos>=0?'<small>'+esc(path.slice(0,pos))+'</small>':'')+'</button><small>'+size(f.size)+'</small>'+
+  '<button class="codeRemove" aria-label="Remove '+esc(path)+'">Remove</button></li>'
+}
+function codeBody(g,items){
+ return '<div class="codeActions"><p>'+esc(groupInfo(g)?.question)+'</p>'+
+  '<button class="quiet" data-zip '+(!codeFiles(g).length?'disabled':'')+'>Download ZIP</button>'+
+  '<button class="link" data-upload>Add files</button></div>'+
+  (items.length?'<ul class="codeList">'+items.map(([f,i])=>codeRow(f,i)).join('')+'</ul>':'')
+}
+function renderCode(){
+ const area=$('codeArea')
+ area.hidden=archived||!!$('query').value.trim()
+ if(area.hidden)return
+ const query=$('codeFind').value.trim().toLowerCase(),terms=query.split(/\s+/)
+ const groups=$('codeGroups')
+ let html='',total=0,found=0
+ for(const group of book.groupOrder){
+  const title=groupInfo(group).title,files=codeFiles(group)
+  total+=files.length
+  const items=files.map((f,i)=>[f,i]).filter(([f])=>{
+   const label=[title,codePath(f),...(f.also||[])].join(' ').toLowerCase()
+   return terms.every(t=>label.includes(t))
+  })
+  if(query&&!items.length)continue
+  found+=items.length
+  const open=query||codeOpen.has(group)
+  html+='<details class="codeGroup" data-code="'+esc(group)+'"'+(open?' open':'')+'><summary><span class="ordinal">'+displayGroup(group)+'</span><strong>'+esc(title)+'</strong><span class="codeCount">'+codeLabel(items.length)+'</span></summary>'+
+   '<div class="codeContents">'+(open?codeBody(group,items):'')+'</div></details>'
+ }
+ $('codeTotals').textContent=query?found+' of '+codeLabel(total):codeLabel(total)
+ $('codeAll').disabled=!total||codeBusy
+ groups.innerHTML=html||'<p class="intro">No matching files.</p>'
+}
+$('codeFind').oninput=renderCode
+$('codeGroups').addEventListener('toggle',e=>{
+ const box=e.target,g=box.dataset.code
+ if(!g||!box.isConnected)return
+ if(!$('codeFind').value.trim()){
+  if(box.open)codeOpen.add(g);else codeOpen.delete(g)
+ }
+ const content=box.querySelector('.codeContents')
+ if(box.open&&!content.childElementCount)content.innerHTML=codeBody(g,codeFiles(g).map((f,i)=>[f,i]))
+},true)
+async function getSourceZip(items){
+ const packs=new Map(),sources=[]
+ for(const item of items){
+  if(!auth)throw Error('Locked.')
+  const data=new Uint8Array(await fileBytes(item.file,packs))
+  if(data.length!==item.file.size)throw Error('Unexpected file size.')
+  sources.push({path:item.path,data})
+  for(const alias of item.file.also||[])sources.push({path:item.prefix+alias,data})
+ }
+ return sourceZIP(sources)
+}
+async function exportCode(g){
+ if(codeBusy||busy)return
+ const groups=g?[g]:book.groupOrder
+ const items=groups.flatMap(id=>{
+  const prefix=g?'':'module-'+displayGroup(id)+'/'
+  return codeFiles(id).map(file=>({prefix,path:prefix+codePath(file),file}))
+ })
+ if(!items.length)return
+ codeBusy=true;$('codeAll').disabled=true
+ warn('codeStatus','Preparing '+codeLabel(items.length)+'…')
+ try{
+  const zip=await getSourceZip(items)
+  if(!auth)return
+  const a=document.createElement('a'),url=URL.createObjectURL(zip)
+  a.href=url;a.download='research-code'+(g?'-'+displayGroup(g):'')+'.zip'
+  document.body.append(a);a.click();a.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),60000)
+  warn('codeStatus')
+ }catch{if(auth)warn('codeStatus','Could not prepare the ZIP. Try again or download a single file.')}
+ finally{codeBusy=false;if(auth)$('codeAll').disabled=false}
+}
+function editFiles(list,add,remove){
+ if(remove){
+  const i=list.findIndex(f=>codePath(f)===codePath(remove))
+  if(i<0||JSON.stringify(list[i])!==JSON.stringify(remove))throw Error('That file changed. Please refresh before removing it.')
+  return list.filter((_,j)=>j!==i)
+ }
+ const paths=new Set(list.flatMap(f=>[codePath(f),...(f.also||[])]).map(path=>path.split('/')[0].normalize('NFKC').toLowerCase()))
+ for(const f of add){
+  if(!f.name||/[\\\/:\x00-\x1f]/.test(f.name)||/^[. ]|[. ]$/.test(f.name))throw Error('Rename the file before uploading it.')
+  try{sourceZIP([{path:f.name,data:new Uint8Array()}])}catch{throw Error('Rename the file before uploading it.')}
+  const path=f.name.normalize('NFKC').toLowerCase()
+  if(paths.has(path))throw Error('The folder already contains '+f.name+'. Rename your file or remove the old one first.')
+  paths.add(path)
+ }
+ return [...add,...list]
+}
+async function updateCode(g,files,remove){
+ if(busy||codeBusy||!book.groupOrder.includes(g))return
+ if(remove&&!confirm('Remove '+codePath(remove)+' from the shared code folder?'))return
+ const pending=[]
+ warn('codeStatus')
+ if(!remove){
+  queueFiles(pending,files,'codeStatus')
+  if(!pending.length||files.length!==pending.length)return
+ }
+ busy=true
+ const button=$('codeAll')
+ button.disabled=true;$('sync').textContent='Saving…'
+ try{
+  editFiles(codeFiles(g),pending,remove)
+  const next=await uploadFiles(pending,button)
+  for(let a=0;a<3;a++){
+   const list=editFiles(codeFiles(g),next,remove)
+   const data={...book,codeModules:{...book.codeModules,[g]:list}}
+   try{await writeBook(data,version);break}
+   catch(e){
+    if(e.status!==409||a===2)throw e
+    const fresh=await getBook()
+    book=fresh.data;version=fresh.v
+   }
+  }
+  $('codeFind').value='';codeOpen.add(g)
+  $('sync').textContent='Up to date';toast(remove?'File removed':codeLabel(next.length)+' added')
+ }catch(e){
+  $('sync').textContent='Check changes'
+  const message=e.name==='Error'?e.message:'Code was not saved. Try again.'
+  warn('codeStatus',message);toast(message)
+ }finally{
+  busy=false;button.textContent='Download all';render()
+ }
+}
+$('codeAll').onclick=()=>exportCode(null)
+$('addCode').onchange=e=>{
+ const files=Array.from(e.target.files)
+ e.target.value=''
+ if(files.length)updateCode(targetCodeGroup,files,null)
+}
+$('codeGroups').onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b||busy||codeBusy)return
+ const g=b.closest('details').dataset.code
+ if(b.hasAttribute('data-zip'))return exportCode(g)
+ if(b.hasAttribute('data-upload')){targetCodeGroup=g;$('addCode').click();return}
+ const f=codeFiles(g)[Number(b.closest('li').dataset.fileIdx)]
+ if(b.classList.contains('codeRemove'))return updateCode(g,[],f)
+ preview({...f,name:codePath(f).split('/').pop()})
 }
 
 function reset(){$('query').value='';folded.clear();render()}
@@ -900,7 +1333,7 @@ $('rows').onclick=e=>{
  if(groupControl(btn))return
  const r=book.entries.find(r=>r.id===btn.closest('tr').dataset.id)
  if(!r)return
- if(btn.hasAttribute('data-notes'))return showNotes(r)
+ if(btn.hasAttribute('data-mail'))return showChat(r.id)
  if(btn.hasAttribute('data-file'))return preview(r.files[+btn.dataset.file])
  if(btn.dataset.person){
   const chosen=tags(r),c=btn.dataset.person
@@ -926,9 +1359,9 @@ async function preview(f){
  $('fileName').textContent=f.name;$('fileBody').textContent='Opening encrypted file…';$('download').hidden=true
  $('viewer').showModal()
  try{
- const r=await call('file/'+f.id),raw=await openBox(await r.arrayBuffer(),f.id)
+ const raw=await fileBytes(f)
  if(!auth||!$('viewer').open||viewId!==id)return
- const fmt=ext(f.name), image=['png','jpeg','jpg','webp','gif'].includes(fmt),plain=['tex','txt','lean','md','csv','log','json'].includes(fmt)
+ const fmt=ext(f.name), image=['png','jpeg','jpg','webp','gif'].includes(fmt),plain=['tex','txt','lean','md','csv','log','json','jsonl','c','m','cc','hpp','h','cpp','toml','rs','py','sh','jl','ipynb','r','sage','js','ts','swift','yaml','yml','wl','pl','ini','tsv','rb','cu'].includes(fmt)||f.name==='lean-toolchain'
  const isPdf=fmt==='pdf'&&decode(raw.slice(0,5))==='%PDF-'
  const mime=isPdf?'application/pdf':image?'image/'+(fmt==='jpg'?'jpeg':fmt):'application/octet-stream'
  previewUrl=URL.createObjectURL(new Blob([raw],{type:mime}));$('download').href=previewUrl;$('download').download=f.name;$('download').hidden=false
@@ -1082,6 +1515,7 @@ async function sync(manual=false){
 $('refresh').onclick=()=>sync(true)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&auth){if(Date.now()-lastTouch>30*60*1000&&!busy)lock();else sync()}})
 setInterval(()=>sync(),35000)
+setInterval(()=>{if(auth&&$('notePanel').open)sync()},10000)
 })()
 </script>
 </body></html>
