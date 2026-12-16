@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9VILzgtFvEowNvlAcnY2uD0Q0fRerdyoAXuxgJvPduI=' 'sha256-5GaU1lHkCCzcE5NYqqDcouIQlrKdW/nDY21VF+DyUr4='; frame-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yASv3q9Ps79ksJca1PaDTwhUsVeVTq+qpQsjVFi8q8Q=' 'sha256-5GaU1lHkCCzcE5NYqqDcouIQlrKdW/nDY21VF+DyUr4='; frame-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Graphon · Research journal</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23135449'/%3E%3Cpath d='M5 5h10v10H5zM17 17h10v10H17z' fill='%23eff5e5'/%3E%3Cpath d='M17 5h10v10H17zM5 17h10v10H5z' fill='%2379b8a9'/%3E%3C/svg%3E">
 <style>:root{--bg:#f7f9f7;--paper:#fff;--ink:#142e2b;--accent:#15594d;--line:#dce4e0;--muted:#546963;--lite:#ecf3ef;--serif:Georgia,'Times New Roman',serif;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);font-size:16px;background:var(--bg)}
@@ -675,10 +675,13 @@ $('login').onsubmit=async e=>{
  busy=true;$('unlock').disabled=true;$('unlock').textContent='Unlocking…'
  try{
  await signIn($('password').value)
- for(const group of book.groupOrder)journalFolded.add(group)
+ const section=new URLSearchParams(location.search).get('section')
+ const selected=book.groupOrder.find(id=>displayGroup(id)===section)
+ for(const group of book.groupOrder)if(group!==selected)journalFolded.add(group)
  $('password').value='';$('login').reset()
  $('lobby').hidden=$('publicTools').hidden=true;$('desk').hidden=$('userTools').hidden=false
  $('sync').textContent='Up to date';lastTouch=Date.now();render()
+ if(selected)$('rows').querySelector('.sectionRow[data-group="'+CSS.escape(selected)+'"]')?.scrollIntoView({block:'center'})
  if(new URLSearchParams(location.search).get('tool')==='calculator')openCalc()
  }catch(err){warn('error',err.status?err.message:'Could not unlock the journal. Check your connection and try again.');$('password').select()}
  finally{busy=false;$('unlock').disabled=false;$('unlock').textContent='Unlock journal'}
@@ -752,11 +755,26 @@ async function layoutFor(session){
  if(!session.layout){
   const raw=Uint8Array.from(atob(session.layoutEnvelope),c=>c.charCodeAt(0))
   session.layout=JSON.parse(decode(await openBox(raw,'layout',session.key)))
+  // Extend the decoded layout only. The calculator uses the original envelope.
+  if(!session.layout.some(g=>g.id==='g6'))
+   session.layout.push({id:'g6',title:'Miscellaneous',question:'',entries:[]})
  }
  return session.layout
 }
 async function withLayout(data,session){
  const layout=await layoutFor(session)
+ // Migrate the existing attachment's entry from the five-section journal.
+ // The next normal save records the section order and any later manual moves.
+ if(!data.groupOrder?.includes('g6')){
+  for(const entry of data.entries){
+   if(entry.group!=='g5'&&entry.group!=='g1')continue
+   const fingerprint=hex(await crypto.subtle.digest('SHA-256',text(entry.id)))
+   if(fingerprint==='4643fcfb82318727310a151b9d363e81d2b82b5aaa602cd56c77f7f5caaf77ed'){
+    entry.group='g6'
+    break
+   }
+  }
+ }
  const ordered=(stored,keys)=>[...new Set([...(stored||[]).filter(k=>keys.includes(k)),...keys])]
  data.groupOrder=ordered(data.groupOrder,layout.map(g=>g.id))
  data.columnOrder=ordered(data.columnOrder,Object.keys(fields))
