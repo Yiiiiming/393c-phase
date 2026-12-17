@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yASv3q9Ps79ksJca1PaDTwhUsVeVTq+qpQsjVFi8q8Q=' 'sha256-5GaU1lHkCCzcE5NYqqDcouIQlrKdW/nDY21VF+DyUr4='; frame-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tSHuClbvrvjSAO9lx6Z+sqLSxJtJkHjr/JGd0UJ5ZL4=' 'sha256-5GaU1lHkCCzcE5NYqqDcouIQlrKdW/nDY21VF+DyUr4='; frame-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Graphon · Research journal</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23135449'/%3E%3Cpath d='M5 5h10v10H5zM17 17h10v10H17z' fill='%23eff5e5'/%3E%3Cpath d='M17 5h10v10H17zM5 17h10v10H5z' fill='%2379b8a9'/%3E%3C/svg%3E">
 <style>:root{--bg:#f7f9f7;--paper:#fff;--ink:#142e2b;--accent:#15594d;--line:#dce4e0;--muted:#546963;--lite:#ecf3ef;--serif:Georgia,'Times New Roman',serif;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);font-size:16px;background:var(--bg)}
@@ -427,7 +427,7 @@ body:has(#calculator[open]){overflow:hidden}
 <div class="seal" data-icon="lock"></div><h1>Research journal</h1>
 <p class="intro">Enter your password to read and edit the shared journal.</p>
 <label for="password">Password</label>
-<div class="password"><input type="password" required id="password" autocomplete="off" maxlength="128" placeholder="Enter password"><button class="iconOnly" type="button" id="show" aria-label="Show password" data-icon="eye"></button></div>
+<div class="password"><input type="password" required id="password" autocomplete="current-password" maxlength="128" placeholder="Enter password"><button class="iconOnly" type="button" id="show" aria-label="Show password" data-icon="eye"></button></div>
 <button class="primary" id="unlock">Unlock journal</button>
 <p id="error" role="alert" hidden></p>
 <div class="security"><span data-icon="shield"></span>Entries and files are encrypted</div>
@@ -633,12 +633,12 @@ retryAccess.onclick=()=>{showPause('Checking journal access…',true);checkAcces
 setInterval(()=>{if(!document.hidden)checkAccess()},45000)
 checkAccess()
 async function call(endpoint,{method='GET',body,base,session=auth}={}){
- const headers={'X-Journal-Proof':session.proof}
+ const headers=session?{'X-Journal-Proof':session.proof}:{}
  if(base)headers['X-Journal-Base']=base
  const res=await fetch(api+endpoint,{method,body,headers,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(90000)})
  if(!res.ok){
  if(res.status===423){availabilitySerial++;showPause(pauseText);throw Object.assign(new Error(pauseText),{status:423})}
- const err=new Error(({401:'Incorrect password. Please try again.',429:'Too many attempts. Try again in five minutes.',409:'The journal changed. Please try saving again.',413:'The upload exceeds the size limit.',404:'The requested item is unavailable.'})[res.status]||'Cannot connect to the journal. Please try again.');err.status=res.status;throw err
+ const err=new Error(({401:'Incorrect password. Please try again.',429:'Too many attempts. Try again in five minutes.',440:'Your session expired. Please unlock the journal again.',426:'Please refresh this page to use the new sign-in.',409:auth?'The journal changed. Please try saving again.':'Please try unlocking the journal again.',413:'The upload exceeds the size limit.',404:'The requested item is unavailable.'})[res.status]||'Cannot connect to the journal. Please try again.');err.status=res.status;throw err
  }
  return res
 }
@@ -659,21 +659,97 @@ async function getBook(session=auth){
  if(data.schema!==1||!Array.isArray(data.entries))throw Error('Please reload this page.')
  return {v,data:await withLayout(data,session)}
 }
+// With password-only sign-in submit one proof per active salt. Include one
+// legacy candidate while any password still needs its first upgrade.
+const saltOK=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s)
+const from64=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0))
+async function passwordKeys(start,salt,iterations){
+ if(!saltOK(salt)||iterations!==1000000)throw Error('Unsupported credential')
+ const raw=Uint8Array.from(salt.match(/../g),x=>parseInt(x,16))
+ const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:raw,iterations},start,256))
+ let root
+ try{root=await crypto.subtle.importKey('raw',bits,'HKDF',false,['deriveBits','deriveKey'])}
+ finally{bits.fill(0)}
+ const context=purpose=>({name:'HKDF',hash:'SHA-256',salt:raw,info:text('graphon-journal/v3/'+purpose)})
+ const proof=hex(await crypto.subtle.deriveBits(context('login-proof'),root,256))
+ const wrap=await crypto.subtle.deriveKey(context('key-wrap'),root,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+ return {proof,wrap}
+}
+// Compatibility is limited to reading the original envelope. No new
+// credential uses this derivation, and the server stops advertising it.
+async function legacyKeys(start,params){
+ if(!params)return null
+ if(params.iterations!==420000||typeof params.salt!=='string'||params.salt.length>128)throw Error('Invalid legacy parameters')
+ const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:text(params.salt),iterations:params.iterations},start,512))
+ try{
+  const wrap=await crypto.subtle.importKey('raw',bits.subarray(32),'AES-GCM',false,['decrypt'])
+  return {proof:hex(bits.subarray(0,32)),wrap}
+ }finally{bits.fill(0)}
+}
+function wrapParams(salt,iv){
+ return {name:'AES-GCM',iv,additionalData:text('graphon-journal/v3/key/'+salt)}
+}
+async function upgradePassword(session,salt,{proof,wrap},key){
+ const iv=random(12),params=wrapParams(salt,iv)
+ const ciphertext=new Uint8Array(await crypto.subtle.encrypt(params,wrap,key))
+ const wrapped=btoa(String.fromCharCode(...iv,...ciphertext))
+ // Verify the exact transport encoding before the conditional write.
+ const encoded=from64(wrapped)
+ const check=new Uint8Array(await crypto.subtle.decrypt(wrapParams(salt,encoded.slice(0,12)),wrap,encoded.slice(12)))
+ try{
+  if(check.length!==key.length||check.some((b,i)=>b!==key[i]))throw Error('Key verification failed')
+ }finally{check.fill(0)}
+ const response=await call('upgrade',{method:'POST',session,body:JSON.stringify({salt,proof,wrapped})})
+ const result=await response.json()
+ if(!result.session?.startsWith('s3.'))throw Error('Incomplete upgrade')
+ session.proof=result.session
+}
+async function unlockPassword(start){
+ const p=await (await call('kdf',{session:null})).json()
+ if(p.version!==3||p.iterations!==1000000||!Array.isArray(p.salts)||p.salts.length>16||
+    !p.salts.every(saltOK)||new Set(p.salts).size!==p.salts.length||!p.salts.length)
+  throw Error('Invalid password parameters')
+ const [current,old]=await Promise.all([
+  Promise.all(p.salts.map(s=>passwordKeys(start,s,p.iterations))),legacyKeys(start,p.legacy)
+ ])
+ const body=JSON.stringify({revision:p.revision,proofs:current.map(k=>k.proof),legacy:old?.proof??null})
+ const result=await (await call('unlock',{method:'POST',session:null,body})).json()
+ const {actor,salt,layout,wrapped,version:v}=result
+ if(!p.salts.includes(salt)||![2,3].includes(v)||!result.session?.startsWith('s'+v+'.'))throw Error('Invalid session')
+ const credential=current[p.salts.indexOf(salt)]
+ const session={proof:result.session,layoutEnvelope:layout,actor}
+ const payload=from64(wrapped)
+ if(payload.length!==60)throw Error('Invalid key')
+ const key=new Uint8Array(v===2?await openBox(payload,'key',old.wrap):
+  await crypto.subtle.decrypt(wrapParams(salt,payload.slice(0,12)),credential.wrap,payload.slice(12)))
+ try{
+  session.key=await crypto.subtle.importKey('raw',key,'AES-GCM',false,['encrypt','decrypt'])
+  const journal=await getBook(session)
+  if(v===2)await upgradePassword(session,salt,credential,key)
+  return {session,journal}
+ }finally{key.fill(0)}
+}
 async function signIn(pw){
- const start=await crypto.subtle.importKey('raw',text(pw),'PBKDF2',false,['deriveBits'])
- const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:text('journal:password:v2:393c-phase'),iterations:420000},start,512)
- const session={proof:hex(bits.slice(0,32))}
- const r=await call('unlock',{method:'POST',session}),{actor,wrapped,layout}=await r.json()
- const wrap=await crypto.subtle.importKey('raw',bits.slice(32),'AES-GCM',false,['decrypt'])
- const key=await openBox(Uint8Array.from(atob(wrapped),x=>x.charCodeAt(0)),'key',wrap)
- session.layoutEnvelope=layout;session.actor=actor;session.key=await crypto.subtle.importKey('raw',key,'AES-GCM',false,['encrypt','decrypt'])
- const {v,data}=await getBook(session)
- auth=session;version=v;book=data
+ const input=text(pw)
+ let start
+ try{start=await crypto.subtle.importKey('raw',input,'PBKDF2',false,['deriveBits'])}
+ finally{input.fill(0)}
+ for(let attempt=0;attempt<2;attempt++){
+  try{
+   const {session,journal}=await unlockPassword(start)
+   auth=session;version=journal.v;book=journal.data
+   return
+  }catch(error){
+   // A second tab may have just migrated this password.
+   if(error.status!==409||attempt)throw error
+  }
+ }
 }
 $('login').onsubmit=async e=>{
  e.preventDefault();if(busy)return;warn('error')
  busy=true;$('unlock').disabled=true;$('unlock').textContent='Unlocking…'
  try{
+ const shortPassword=[...$('password').value].length<15
  await signIn($('password').value)
  const section=new URLSearchParams(location.search).get('section')
  const selected=book.groupOrder.find(id=>displayGroup(id)===section)
@@ -681,6 +757,7 @@ $('login').onsubmit=async e=>{
  $('password').value='';$('login').reset()
  $('lobby').hidden=$('publicTools').hidden=true;$('desk').hidden=$('userTools').hidden=false
  $('sync').textContent='Up to date';lastTouch=Date.now();render()
+ if(shortPassword)toast('This password is short. Ask the journal owner to replace it with a long, randomly generated password.')
  if(selected)$('rows').querySelector('.sectionRow[data-group="'+CSS.escape(selected)+'"]')?.scrollIntoView({block:'center'})
  if(new URLSearchParams(location.search).get('tool')==='calculator')openCalc()
  }catch(err){warn('error',err.status?err.message:'Could not unlock the journal. Check your connection and try again.');$('password').select()}
