@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-igz+q7WNuSYZePgBeYnXhFNxrfky4PdFFdf6V8yhPio=' 'sha256-5GaU1lHkCCzcE5NYqqDcouIQlrKdW/nDY21VF+DyUr4='; frame-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+9vxkyGY5TsU5lgAv+eGSwZn8oBBL49GNp5fDK28Iuc=' 'sha256-5GaU1lHkCCzcE5NYqqDcouIQlrKdW/nDY21VF+DyUr4='; frame-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Graphon · Research journal</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23135449'/%3E%3Cpath d='M5 5h10v10H5zM17 17h10v10H17z' fill='%23eff5e5'/%3E%3Cpath d='M17 5h10v10H17zM5 17h10v10H5z' fill='%2379b8a9'/%3E%3C/svg%3E">
 <style>:root{--bg:#f7f9f7;--paper:#fff;--ink:#142e2b;--accent:#15594d;--line:#dce4e0;--muted:#546963;--lite:#ecf3ef;--serif:Georgia,'Times New Roman',serif;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);font-size:16px;background:var(--bg)}
@@ -190,7 +190,7 @@ th .mover{margin-left:-2px;justify-content:flex-start;white-space:nowrap;font-si
  #saveNote{padding:0 9px}
 }
 
-/* Research code, grouped by the same five questions as the papers. */
+/* Research code, organized by journal area and section. */
 #codeArea{margin-top:36px;--code-pad:20px}
 #codeArea .codeHeading{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-bottom:14px}
 #codeArea #codeTotals{font-size:.89rem;line-height:1.4;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -410,6 +410,37 @@ body:has(#calculator[open]){overflow:hidden}
  .sectionBody:has(.calcOpen) .foldBtn{grid-column:3;grid-row:1}
  .calcOpen{grid-column:1;grid-row:2;justify-self:start;margin:7px 0 0 24px;padding:7px 11px;}
  #calcSection{display:none}
+}
+/* The same three areas organize the journal, archive and source files. */
+.areaRow td,.areaRow,#codeGroups .codeAreaHead>summary{background:#e4efe9;border-color:#cbddd4}
+.areaRow .ordinal,.subRow .ordinal,#codeGroups .ordinal{min-width:1.7rem;text-align:center}
+.areaRow .ordinal,#codeGroups .codeAreaHead>summary>.ordinal{font:normal 1.06rem/1.55 var(--serif);letter-spacing:.045em;color:#2a6657}
+.areaRow .sectionText strong,#codeGroups .codeAreaHead>summary>strong{font-size:1.125rem;letter-spacing:-.018em;color:#0c4a3e;font-weight:650}
+.areaRow .rowCount{background:#cfe3d9;color:#2f5b4f}
+.subRow,.subRow td{background:#f6faf8;border-color:#dfeae4}
+.subRow .sectionName{padding-left:32px}
+.subRow .ordinal{font-size:1.07rem;color:#4c7d70;line-height:1.37}
+.subRow .sectionText strong{font-weight:570;font-size:1rem}
+.subRow .rowCount{font-size:.77rem;background:#e6efe9;color:#49695b}
+.sectionText{min-width:0;overflow-wrap:anywhere}
+.sectionText .question{max-width:86ch}
+#codeGroups .codeChild>summary{padding-left:calc(var(--code-pad) + 32px);background:#f6faf8;border-top:1px solid #dfeae4}
+#codeGroups .codeChild+.codeChild{border:0}
+#codeGroups .codeGroup>summary:hover{background:#dcebe3}
+#codeGroups .codeChild>summary>strong{font-weight:570}
+#codeGroups .codeChild>summary>.ordinal{font-size:1.06rem}
+#rows .moveInto td{background:#d4eee2}
+@media(max-width:760px){
+ .areaRow td,.subRow td{background:transparent}
+ .sectionRow td:nth-child(2){min-width:0}
+ .areaRow .sectionText strong,#codeGroups .codeAreaHead>summary>strong{font-size:1.01rem}
+ .areaRow .ordinal,.subRow .ordinal,#codeGroups .ordinal{min-width:1.32rem;font-size:.95rem}
+ .subRow .sectionName{padding-left:12px}
+ .subRow .sectionText strong{font-size:.94rem}
+ .sectionBody:has(.calcOpen) .calcOpen{margin-left:40px}
+ #codeGroups .codeChild>summary{padding-left:calc(var(--code-pad) + 12px)}
+ .sectionText .question{font-size:.84rem}
+ .sectionRow .iconOnly{flex-shrink:0}
 }
 </style>
 </head>
@@ -752,8 +783,7 @@ $('login').onsubmit=async e=>{
  const shortPassword=[...$('password').value].length<15
  await signIn($('password').value)
  const section=new URLSearchParams(location.search).get('section')
- const selected=book.groupOrder.find(id=>displayGroup(id)===section)
- for(const group of book.groupOrder)if(group!==selected)journalFolded.add(group)
+ const selected=startFolds(section)
  $('password').value='';$('login').reset()
  $('lobby').hidden=$('publicTools').hidden=true;$('desk').hidden=$('userTools').hidden=false
  $('sync').textContent='Up to date';lastTouch=Date.now();render()
@@ -825,27 +855,36 @@ const fields={title:'Content',credit:'Written by',docs:'Documents',verified:'Ver
 const journalFolded=new Set(),archiveFolded=new Set(),searchFolded=new Set()
 const viewFolds=(inArchive=archived)=>inArchive?archiveFolded:journalFolded
 const activeFolds=()=>$('query').value.trim()?searchFolded:viewFolds()
-const allFolded=()=>archived?book.entries.every(r=>!r.archived||archiveFolded.has(r.group)):
- book.groupOrder.every(k=>journalFolded.has(k))
+const allFolded=()=>regionOrder(book.groupOrder).every(k=>
+ (archived&&!book.entries.some(r=>r.archived&&parentOf(r.group)===k))||viewFolds().has(k))
 let dragging=null,dragFrame=0,ghost=null,clickFence=0
 async function layoutFor(session){
  if(!session.layout){
   const raw=Uint8Array.from(atob(session.layoutEnvelope),c=>c.charCodeAt(0))
   session.layout=JSON.parse(decode(await openBox(raw,'layout',session.key)))
   // Extend the decoded layout only. The calculator uses the original envelope.
-  const fifth=session.layout.find(g=>g.id==='g5')
-  if(fifth){
-   // Use the calculator's envelope format, with a separate context for the title.
-   try{
-    const packet=from64('vdAH63qr345ms2i471ByqZlr9FZg/2Ja6S33XXTn9cY0Z9hnGBx21NTQzZX7sDSbmINi8RgKjYd6DZXndyij8IE=')
-    const context=text('journal:group-5:title:v1')
-    const material=await crypto.subtle.importKey('raw',raw,'HKDF',false,['deriveKey'])
-    const key=await crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:packet.slice(0,32),info:context},material,{name:'AES-GCM',length:256},false,['decrypt'])
-    fifth.title=decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:packet.slice(32,44),additionalData:context},key,packet.slice(44)))
-   }catch{ /* A rotated layout already supplies its own title. */ }
-  }
   if(!session.layout.some(g=>g.id==='g6'))
    session.layout.push({id:'g6',title:'Miscellaneous',question:'',entries:[]})
+  // Section labels are private. The envelope is shared with the calculator,
+  // with an independent HKDF context and a dedicated salt.
+  session.areaTitle='01–04'
+  session.cuspTitle=session.layout.find(g=>g.id==='g5')?.title||'05'
+  for(const k of ['g7','g8','g9'])if(!session.layout.some(g=>g.id===k))
+   session.layout.push({id:k,title:'05 · '+areaLabel(k),question:'',entries:[]})
+  try{
+   const packet=from64('vMiWV+iJ//gu3HO6Q4i7yTos6/uJH0fRAEVrAh1fHJiSTDSOntQ8FYWJJsWUx8PWbjARvL5HxLgwDiZVpt6L6AlTaZEMZPhQIuohGmYkZkQmejSGq8FDGbTR+dQIkGYWEi1swgVnUJMlx85DQ1w2sT1doGAKEkiYsQv4WDFeaAXygAEXhDQo2SNTzx+iGgiuxi7rzdFCRFsR0eiChf7NrdmkPzGD4DKmfTbjk20LDWXXVxj66shO3WcNQuhW4KgRbNxoOT1KNZANLS/np03M1SmzRW8Gd6FCnJBB3ZQ1mPY7T4EPOtYb0OhagkOn+Tcd5PVNPm9axWm9lYufVuebUFBG4csLP/tiR6LryfikCvzhjstCqs+Ax1V8eT198H64X/ZIYqQWZFcO7nkCE//OfS0QCa62ysfZedy9RT2206mflttq6sR3VloE/fakJGZM09dBLXzGkONnUSomv6vS4WBRZFD8Rf7eieeR+PsMORj7Dh10s4T/d/nTm1Y9oOfhP2lOmo3MsP2aqBJHdF2LT09TOkWtOqEqzYmZk215JweFvXtjEUevNR0XtiMGH4AfvNrAb9jioC9pYCDjTPiv6CfP0648F5OLg7XX5nsIbdyYl+Kvjc2sdkSLe+tqDJSLxX90QJclk2IeIr919UlzrAPd4IOuAeWa5SGC6MH40MTEDHu1m9oxkgFV++Ff8DvkwwBnjVp0nozmPnjKqmrqiOgJlx0V2KR+ecvjbBud6/+Z6e7Lm2sNs6crTp55TLFW7dvjlD3NaWFi/+GjIWkKACBVS6Sf7B7gWdM23lOpjMe9V8dyZr46HPUtbgonFav4nA==')
+   const context=text('journal:areas:v1')
+   const material=await crypto.subtle.importKey('raw',raw,'HKDF',false,['deriveKey'])
+   const key=await crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:packet.slice(0,32),info:context},material,{name:'AES-GCM',length:256},false,['decrypt'])
+   const labels=JSON.parse(decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:packet.slice(32,44),additionalData:context},key,packet.slice(44))))
+   session.areaTitle=labels.areaTitle
+   session.cuspTitle=labels.cuspTitle
+   session.routing=labels.routing
+   for(const g of session.layout){
+    g.previousTitle=g.title
+    g.title=labels.names[g.id]||g.title
+   }
+  }catch{ /* Keep every group reachable after a layout rotation. */ }
  }
  return session.layout
 }
@@ -870,7 +909,7 @@ async function withLayout(data,session){
  for(const entry of data.entries){
   if(!data.groupOrder.includes(entry.group))entry.group=index.get(entry.id)||layout[0].id
  }
- return data
+ return unpackAreas(data,session)
 }
 const groupInfo=id=>auth.layout.find(g=>g.id===id)
 const displayGroup=id=>String(auth.layout.findIndex(g=>g.id===id)+1).padStart(2,'0')
@@ -884,14 +923,130 @@ function mover(kind,id,title,label=''){
 function renderHeader(){
  $('columns').innerHTML='<th class="gripCell" aria-label="Move entry"></th>'+book.columnOrder.map(k=>'<th scope="col" class="col-'+k+'" data-col="'+k+'">'+mover('column',k,fields[k],fields[k])+'</th>').join('')+'<th class="editCell" aria-label="Edit"></th>'
 }
+// Present two families of questions and a standalone area. Keep the six
+// original group IDs on disk so older open tabs can still see every entry.
+const branches={a:['g1','g2','g3','g4'],b:['g5','g7','g8','g9']}
+const parentOf=g=>branches.a.includes(g)?'a':branches.b.includes(g)?'b':g
+const areaNos={a:'I',b:'II',g6:'III'}
+const regionOrder=order=>[...new Set(order.map(parentOf))]
+const areaTitle=k=>k==='a'?auth.areaTitle:k==='b'?auth.cuspTitle:groupInfo(k).title
+const leafOrder=(k,order=book.groupOrder)=>order.filter(g=>parentOf(g)===k)
+const areaLabel=g=>areaNos[g]||(branches[parentOf(g)]?String(branches[parentOf(g)].indexOf(g)+1).padStart(2,'0'):displayGroup(g))
+const isArea=g=>parentOf(g)===g
+const nameOf=g=>branches[g]?areaTitle(g):groupInfo(g).title
+function revealGroup(folds,g){
+ folds.delete(parentOf(g))
+ folds.delete(g)
+}
+function startFolds(section){
+ journalFolded.clear()
+ for(const group of book.groupOrder)journalFolded.add(group)
+ if(!section)return null
+ // Old section 05 links cover the whole second area.
+ if(section==='05'){
+  journalFolded.add('a')
+  for(const g of branches.b)journalFolded.delete(g)
+  return 'b'
+ }
+ const selected=book.groupOrder.find(g=>displayGroup(g)===section||
+   (branches[parentOf(g)]&&(parentOf(g)==='a'?'01-':'05-')+areaLabel(g)===section))
+ if(selected){
+  for(const area of ['a','b'])if(area!==parentOf(selected))journalFolded.add(area)
+  revealGroup(journalFolded,selected)
+ }
+ return selected
+}
+function unpackAreas(data,session){
+ const original=data.groupOrder
+ const order=[...new Set([...(data.cuspOrder||[]).filter(g=>branches.b.includes(g)),...branches.b])]
+ data.groupOrder=regionOrder(original).flatMap(k=>k==='b'?order:leafOrder(k,original))
+ const decodeGroup=r=>{
+  if(r.group!=='g5')return r
+  const target=r.cuspSection||session.routing?.[r.id]||session.routing?.[r.title]
+  return order.includes(target)?{...r,group:target}:r
+ }
+ data.entries=data.entries.map(decodeGroup)
+ if(data.projectTrash)data.projectTrash=mapTrash(data.projectTrash,decodeGroup)
+ return data
+}
+function mapTrash(items,convert){
+ return items.map(item=>{
+  if(item.kind==='entry')return {...item,entry:convert(item.entry)}
+  if(item.kind==='code')return convert(item)
+  return item
+ })
+}
+function packAreas(data){
+ const order=data.groupOrder
+ const encodeGroup=r=>{
+  if(parentOf(r.group)==='b')return {...r,group:'g5',cuspSection:r.group}
+  if(!r.cuspSection)return r
+  const {cuspSection,...rest}=r
+  return rest
+ }
+ const disk={...data,groupOrder:regionOrder(order).flatMap(k=>k==='b'?['g5']:leafOrder(k,order)),
+  cuspOrder:leafOrder('b',order),entries:data.entries.map(encodeGroup)}
+ if(data.projectTrash)disk.projectTrash=mapTrash(data.projectTrash,encodeGroup)
+ return disk
+}
+function fullGroupName(id){
+ const parent=parentOf(id)
+ return (parent===id?'':areaTitle(parent)+' · ')+(groupInfo(id)?.title||'')
+}
+function groupOptions(){
+ return regionOrder(book.groupOrder).map(area=>{
+  const title=areaLabel(area)+' · '+esc(areaTitle(area))
+  if(!branches[area])return '<option value="'+esc(area)+'">'+title+'</option>'
+  return '<optgroup label="'+title+'">'+leafOrder(area).map(g=>
+   '<option value="'+esc(g)+'">'+areaNos[area]+'.'+areaLabel(g)+' · '+esc(groupInfo(g).title)+'</option>'
+  ).join('')+'</optgroup>'
+ }).join('')
+}
+function groupedOrder(kind,group){
+ if(kind==='area')return regionOrder(book.groupOrder)
+ return leafOrder(parentOf(group))
+}
+function moveSection(kind,id,before,order){
+ const area=parentOf(id)
+ const major=kind==='area'
+ const regions=regionOrder(order)
+ const list=major?regions:leafOrder(area,order)
+ const updated=moveJournalGroup(list,id,before)
+ if(updated===list)return order
+ return (major?updated:regions).flatMap(k=>!major&&k===area?updated:leafOrder(k,order))
+}
+function searchableGroup(g){
+ return [areaTitle(parentOf(g.id)),g.title,g.previousTitle,g.question].filter(Boolean).join(' ')
+}
 function groupHeading(id,count,closed,searching){
- const g=groupInfo(id)
- const name=esc(g.title)
- return '<tr class="sectionRow" data-group="'+esc(id)+'"><td class="gripCell">'+(!archived&&!searching?mover('group',id,g.title):'')+'</td><td colspan="'+(book.columnOrder.length+1)+'"><div class="sectionBody">'+
- '<button class="sectionName" data-toggle aria-expanded="'+!closed+'"><span class="ordinal">'+displayGroup(id)+'</span><span class="sectionText"><strong>'+name+' <span class="rowCount">'+count+'</span></strong><span class="question">'+esc(g.question)+'</span></span></button>'+
+ const top=isArea(id),name=esc(nameOf(id)),kind=top?'area':'group'
+ const question=branches[id]?'':groupInfo(id).question
+ return '<tr class="sectionRow '+(top?'areaRow':'subRow')+'" data-group="'+esc(id)+'"><td class="gripCell">'+(!archived&&!searching?mover(kind,id,top?nameOf(id):areaTitle(parentOf(id))+' · '+nameOf(id)):'')+'</td><td colspan="'+(book.columnOrder.length+1)+'"><div class="sectionBody">'+
+ '<button class="sectionName" data-toggle aria-expanded="'+!closed+'"><span class="ordinal">'+areaLabel(id)+'</span><span class="sectionText"><strong>'+name+' <span class="rowCount">'+count+'</span></strong>'+
+ (question?'<span class="question">'+esc(question)+'</span>':'')+'</span></button>'+
  calcButton(id)+
- (!archived?'<button class="iconOnly groupAdd" data-add title="Add entry to this group" aria-label="New entry in '+name+'">'+icon('plus')+'</button>':'')+
- '<button class="iconOnly foldBtn" data-toggle aria-label="'+(closed?'Expand ':'Collapse ')+name+'" aria-expanded="'+!closed+'"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 5 5-5"/></svg></button></div></td></tr>'
+ (!archived?'<button class="iconOnly groupAdd" data-add title="Add entry" aria-label="New entry in '+(top?'':esc(areaTitle(parentOf(id)))+' · ')+name+'">'+icon('plus')+'</button>':'')+
+ '<button class="iconOnly foldBtn" data-toggle aria-label="'+(closed?'Expand ':'Collapse ')+(top?'':esc(areaTitle(parentOf(id)))+' · ')+name+'" aria-expanded="'+!closed+'"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 5 5-5"/></svg></button></div></td></tr>'
+}
+function renderGroups(scope,query,terms,folded){
+ let html='',visible=0
+ for(const area of regionOrder(book.groupOrder)){
+  const groups=leafOrder(area).map(group=>({
+   group,matches:scope.filter(r=>r.group===group&&(!query||matchesEntry(r,groupInfo(group),terms)))
+  })).filter(x=>x.matches.length||(!query&&!archived))
+  if(!groups.length)continue
+  visible++
+  if(branches[area]){
+   html+=groupHeading(area,groups.reduce((n,x)=>n+x.matches.length,0),folded.has(area),!!query)
+   if(folded.has(area))continue
+  }
+  for(const {group,matches} of groups){
+   const closed=folded.has(group)
+   html+=groupHeading(group,matches.length,closed,!!query)
+   if(!closed)html+=matches.map(row).join('')||'<tr class="emptyGroup" data-group="'+esc(group)+'"><td colspan="'+(book.columnOrder.length+2)+'">Drop an entry here or use + to add one.</td></tr>'
+  }
+ }
+ return {html,visible}
 }
 function row(r){
  const chosen=tags(r),verified=confirmed(r)
@@ -902,7 +1057,7 @@ function row(r){
  docs:'<div class="docs">'+fileButtons(r)+'</div>',
  verified:'<label class="done"><input type="checkbox" aria-label="Verified: '+esc(r.title)+'" data-done '+(verified?' checked':'')+'><span>'+(verified?'Yes':'No')+'</span></label>'
  }
- return '<tr class="entry" data-id="'+esc(r.id)+'" data-group="'+esc(r.group)+'"><td class="gripCell">'+(archived?'':mover('row',r.id,r.title))+'</td>'+
+ return '<tr class="entry" data-id="'+esc(r.id)+'" data-group="'+esc(r.group)+'"><td class="gripCell">'+(archived||$('query').value.trim()?'':mover('row',r.id,r.title))+'</td>'+
  book.columnOrder.map(k=>'<td class="col-'+k+'" data-col="'+k+'">'+cells[k]+'</td>').join('')+
  '<td class="editCell"><button class="iconOnly edit" data-edit title="Edit entry" aria-label="Edit '+esc(r.title)+'">'+icon('edit')+'</button></td></tr>'
 }
@@ -916,16 +1071,7 @@ function render(){
  const folded=activeFolds()
  const terms=query.split(/\s+/)
  
- let html='',visible=0
- for(const group of book.groupOrder){
-  const g=groupInfo(group)
-  const matches=scope.filter(r=>r.group===group&&(!query||matchesEntry(r,g,terms)))
-  if(!matches.length&&(query||archived))continue
-  const closed=folded.has(group)
-  visible++
-  html+=groupHeading(group,matches.length,closed,!!query)
-  if(!closed)html+=matches.map(row).join('')||'<tr class="emptyGroup" data-group="'+esc(group)+'"><td colspan="'+(book.columnOrder.length+2)+'">Drop an entry here or use + to add one.</td></tr>'
- }
+ const {html,visible}=renderGroups(scope,query,terms,folded)
  $('rows').innerHTML=html
  $('empty').hidden=!!visible
  const all=allFolded()
@@ -939,7 +1085,7 @@ function render(){
 $('fold').onclick=()=>{
  const all=allFolded(),folded=viewFolds()
  folded.clear()
- if(!all)for(const k of book.groupOrder)folded.add(k)
+ if(!all)for(const k of [...book.groupOrder,...regionOrder(book.groupOrder)])folded.add(k)
  render()
 }
 function groupControl(btn){
@@ -948,9 +1094,12 @@ function groupControl(btn){
  if(btn.hasAttribute('data-toggle')){
   const folded=activeFolds()
   if(folded.has(id))folded.delete(id);else folded.add(id)
-  render();return true
+  const selector=btn.classList.contains('foldBtn')?'.foldBtn':'.sectionName'
+  render()
+  $('rows').querySelector('tr[data-group="'+CSS.escape(id)+'"] '+selector)?.focus({preventScroll:true})
+  return true
  }
- if(btn.hasAttribute('data-add')){edit(null,id);return true}
+ if(btn.hasAttribute('data-add')){edit(null,branches[id]?leafOrder(id)[0]:id);return true}
  return !!btn.dataset.move
 }
 function retainSources(current,credit){
@@ -960,7 +1109,7 @@ function retainSources(current,credit){
 }
 function getOrder(kind,group){
  if(kind==='column')return book.columnOrder
- if(kind==='group')return book.groupOrder
+ if(kind==='group'||kind==='area')return groupedOrder(kind,group)
  return members(book.entries,group).map(r=>r.id)
 }
 function clearDragMarks(){
@@ -984,13 +1133,15 @@ function moveTarget(x,y){
  if(!target)return
  const rect=target.getBoundingClientRect()
  const group=target.dataset.group
- const id=horizontal?target.dataset.col:d.kind==='group'?group:target.dataset.id
+ if(d.kind==='row'&&branches[group])return
+ if(d.kind==='group'&&(branches[group]||parentOf(group)!==parentOf(d.id)))return
+ const id=horizontal?target.dataset.col:d.kind==='area'?parentOf(group):d.kind==='group'?group:target.dataset.id
  const order=getOrder(d.kind,group)
  const after=horizontal?x>rect.left+rect.width/2:y>rect.top+rect.height/2
  if(horizontal){
   document.querySelectorAll('[data-col="'+id+'"]').forEach(n=>n.classList.add(after?'moveRight':'moveLeft'))
- }else if(d.kind==='group'){
-  const groupRows=[...$('rows').children].filter(tr=>tr.dataset.group===group)
+ }else if(d.kind==='group'||d.kind==='area'){
+  const groupRows=[...$('rows').children].filter(tr=>d.kind==='area'?parentOf(tr.dataset.group)===id:tr.dataset.group===id)
   const bottom=groupRows[groupRows.length-1]
   const below=target!==groupRows[0]||after
   ;(below?bottom:groupRows[0]).classList.add(below?'moveBottom':'moveTop')
@@ -1073,15 +1224,15 @@ async function commitMove(kind,id,{group,before},refocus=false){
   changed.entries=entries.map(r=>r.id===id&&r.group!==source.group?entryUpdate(source,{group}):r)
  }else{
   const key=kind==='column'?'columnOrder':'groupOrder'
-  changed[key]=moveJournalGroup(book[key],id,before)
+  changed[key]=kind==='column'?moveJournalGroup(book[key],id,before):moveSection(kind,id,before,book[key])
   if(changed[key]===book[key])return
  }
  busy=true;$('sync').textContent='Saving…';table.classList.add('saving')
  try{
   await writeBook(changed,version)
-  if(kind==='row')activeFolds().delete(group)
+  if(kind==='row')revealGroup(activeFolds(),group)
   $('sync').textContent='Up to date'
-  toast(kind==='row'?'Entry moved':kind==='group'?'Group order saved':'Column order saved')
+  toast(kind==='row'?'Entry moved':kind==='column'?'Column order saved':'Group order saved')
  }catch(e){
   $('sync').textContent='Refresh needed'
   if(e.status===409){
@@ -1200,7 +1351,7 @@ function matchesEntry(r,g,terms){
  const emails=terms.includes('has:email')
  const searchNotes=emails?notes.filter(n=>n.source==='Email'):notes
  if(emails&&!searchNotes.length)return false
- const haystack=[r.title,g.title,...tags(r),...r.files.map(f=>f.name),
+ const haystack=[r.title,searchableGroup(g),...tags(r),...r.files.map(f=>f.name),
   ...searchNotes.flatMap(n=>[n.subject,n.text,n.by,n.source,n.sent,...n.files.map(f=>f.name)])].join(' ').toLowerCase()
  return terms.every(t=>t==='has:email'||haystack.includes(t))
 }
@@ -1544,18 +1695,25 @@ function renderCode(){
  const query=$('codeFind').value.trim().toLowerCase(),terms=query.split(/\s+/)
  const groups=$('codeGroups')
  let html='',total=0,found=0
- for(const group of book.groupOrder){
-  const title=groupInfo(group).title,files=codeFiles(group)
-  total+=files.length
-  const items=files.map((f,i)=>[f,i]).filter(([f])=>{
-   const label=[title,codePath(f),...(f.also||[])].join(' ').toLowerCase()
-   return terms.every(t=>label.includes(t))
-  })
-  if(query&&!items.length)continue
-  found+=items.length
-  const open=query||codeOpen.has(group)
-  html+='<details class="codeGroup" data-code="'+esc(group)+'"'+(open?' open':'')+'><summary><span class="ordinal">'+displayGroup(group)+'</span><strong>'+esc(title)+'</strong><span class="codeCount">'+codeLabel(items.length)+'</span></summary>'+
-   '<div class="codeContents">'+(open?codeBody(group,items):'')+'</div></details>'
+ for(const region of regionOrder(book.groupOrder)){
+  let body='',n=0
+  for(const group of leafOrder(region)){
+   const g=groupInfo(group),files=codeFiles(group)
+   total+=files.length
+   const items=files.map((f,i)=>[f,i]).filter(([f])=>{
+    const label=[searchableGroup(g),codePath(f),...(f.also||[])].join(' ').toLowerCase()
+    return terms.every(t=>label.includes(t))
+   })
+   if(query&&!items.length)continue
+   n+=items.length
+   const open=query||codeOpen.has(group)
+   body+='<details class="codeGroup '+(branches[region]?'codeChild':'codeAreaHead')+'" data-code="'+esc(group)+'"'+(open?' open':'')+'><summary><span class="ordinal">'+areaLabel(group)+'</span><strong>'+esc(g.title)+'</strong><span class="codeCount">'+codeLabel(items.length)+'</span></summary>'+
+    '<div class="codeContents">'+(open?codeBody(group,items):'')+'</div></details>'
+  }
+  if(!body)continue
+  found+=n
+  if(!branches[region]){html+=body;continue}
+  html+='<details class="codeGroup codeAreaHead" data-code="'+region+'"'+(query||codeOpen.has(region)?' open':'')+'><summary><span class="ordinal">'+areaLabel(region)+'</span><strong>'+esc(areaTitle(region))+'</strong><span class="codeCount">'+codeLabel(n)+'</span></summary>'+body+'</details>'
  }
  $('codeTotals').textContent=query?found+' of '+codeLabel(total):codeLabel(total)
  $('codeAll').disabled=!total||codeBusy
@@ -1568,6 +1726,7 @@ $('codeGroups').addEventListener('toggle',e=>{
  if(!$('codeFind').value.trim()){
   if(box.open)codeOpen.add(g);else codeOpen.delete(g)
  }
+ if(branches[g])return
  const content=box.querySelector('.codeContents')
  if(box.open&&!content.childElementCount)content.innerHTML=codeBody(g,codeFiles(g).map((f,i)=>[f,i]))
 },true)
@@ -1644,7 +1803,7 @@ async function updateCode(g,files,remove){
     book=fresh.data;version=fresh.v
    }
   }
-  $('codeFind').value='';codeOpen.add(g)
+  $('codeFind').value='';codeOpen.add(parentOf(g)).add(g)
   $('sync').textContent='Up to date';toast(codeLabel(next.length)+' added')
  }catch(e){
   $('sync').textContent='Check changes'
@@ -1745,7 +1904,7 @@ function trashDetails(record){
   return {title:msgTitle(m),type:kind+' · '+m.by+extra,search:record.messages.flatMap(v=>[v.text,...v.files.map(f=>f.name)]).join(' ')}
  }
  if(record.kind==='entry')return {title:record.entry.title,type:record.entry.archived?'Archived entry':'Entry',search:record.entry.files.map(f=>f.name).join(' ')}
- if(record.kind==='code')return {title:codePath(record.file),type:'Code · '+groupInfo(record.group).title,search:(record.file.also||[]).join(' ')}
+ if(record.kind==='code')return {title:codePath(record.file),type:'Code · '+fullGroupName(record.group),search:(record.file.also||[]).join(' ')}
  return {title:record.file.name,type:'Attachment · '+record.ownerTitle,search:''}
 }
 let lastRemoved=null,confirmTask=null,trashRows=[]
@@ -1791,8 +1950,8 @@ async function restoreItem(record){
  if(fromTrash){$('trashList').inert=true;warn('trashStatus','Restoring…')}
  try{
   await commitSharedChange(data=>record.messages?restoreChat(data,record):restoreProjectItem(data,record))
-  if(record.kind==='code')codeOpen.add(record.group)
-  if(record.kind==='entry'&&!!record.entry.archived===archived)activeFolds().delete(record.entry.group)
+  if(record.kind==='code')codeOpen.add(parentOf(record.group)).add(record.group)
+  if(record.kind==='entry'&&!!record.entry.archived===archived)revealGroup(activeFolds(),record.entry.group)
   if(fromTrash)warn('trashStatus','Restored to its original location.')
   if($('notePanel').open)trashNotice('Restored.')
   $('sync').textContent='Up to date'
@@ -1942,13 +2101,13 @@ $('editForm').oninput=()=>dirty=true
 function edit(r,group){
  editing=r?.id||null;oldRev=r?.rev||0;files=(r?.files||[]).slice();dirty=false
  $('editForm').reset();$('edTitle').textContent=r?'Edit entry':'New entry'
- $('group').innerHTML=book.groupOrder.map(id=>'<option value="'+esc(id)+'">'+displayGroup(id)+' · '+esc(groupInfo(id).title)+'</option>').join('')
+ $('group').innerHTML=groupOptions()
  $('group').value=r?.group||group||book.groupOrder[0]
  $('title').value=r?.title||'';$('notes').value=r?.notes||'';$('verified').checked=r?confirmed(r):false
  document.querySelectorAll('#people input').forEach(i=>i.checked=!!r&&tags(r).includes(i.value))
  $('deleteEntry').hidden=!r;$('archive').hidden=!r;$('archive').textContent=r?.archived?'Restore':'Archive'
  $('past').hidden=!r?.updated;$('past').open=false
- $('changes').innerHTML=(r?.updated?[r,...(r.history||[])]:[]).map(x=>'<div>'+esc(x.by||'Initial record')+(x.updated?' · '+esc(new Date(x.updated).toLocaleString()):'')+' · '+esc(x.title)+(x.group?' · '+esc(groupInfo(x.group)?.title||''):'')+' · '+esc(tags(x).join(' + ')||'Unassigned')+' · '+(confirmed(x)?'Verified':'Not verified')+'</div>').join('')
+ $('changes').innerHTML=(r?.updated?[r,...(r.history||[])]:[]).map(x=>'<div>'+esc(x.by||'Initial record')+(x.updated?' · '+esc(new Date(x.updated).toLocaleString()):'')+' · '+esc(x.title)+(x.group?' · '+esc(fullGroupName(x.group)):'')+' · '+esc(tags(x).join(' + ')||'Unassigned')+' · '+(confirmed(x)?'Verified':'Not verified')+'</div>').join('')
  warn('editError');showFiles();$('editor').showModal();$('editor').scrollTop=0
 }
 function cancel(){if(busy)return;if(!dirty||confirm('Discard unsaved changes?'))$('editor').close()}
@@ -1989,7 +2148,7 @@ async function save(toggle){
  dirty=false;$('editor').close()
  const saved=book.entries.find(r=>r.id===id)
  archived=saved.archived
- if(!toggle||archived)viewFolds().delete(saved.group)
+ revealGroup(viewFolds(),saved.group)
  clearSearch()
  $('sync').textContent='Up to date';toast(toggle?(archived?'Moved to archive':'Entry restored'):'Saved to the shared journal')
  }catch(err){warn('editError',err.status||err.name==='Error'?err.message:'Unable to save. Keep this window open and try again.');$('editError').scrollIntoView({block:'center'})}
@@ -2008,7 +2167,7 @@ function entryUpdate(current,patch,id=current.id,toggle=false){
  return entry
 }
 async function writeBook(changed,v){
- const body=await seal(text(JSON.stringify(changed)),'book')
+ const body=await seal(text(JSON.stringify(packAreas(changed))),'book')
  if(body.byteLength>3*1024*1024)throw Error('This journal has reached its capacity.')
  const result=await (await call('book',{method:'PUT',body,base:v})).json()
  book=changed;version=result.version
