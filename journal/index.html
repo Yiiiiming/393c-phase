@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-c/UyE0vZJ4Z945dvNFOuNaGvy1oYqeb7Dy4fB7V4zBQ=' 'sha256-5GaU1lHkCCzcE5NYqqDcouIQlrKdW/nDY21VF+DyUr4='; frame-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8PON75t4iu5mWwG1CAtbux8XAnka+27v1khooIZh0QI=' 'sha256-UIE6qimzCIjSjVjvBqXS2sMnPKRz++Lb4/pOYg/Nr9k=' 'sha256-5GaU1lHkCCzcE5NYqqDcouIQlrKdW/nDY21VF+DyUr4='; frame-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Graphon · Research journal</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23135449'/%3E%3Cpath d='M5 5h10v10H5zM17 17h10v10H17z' fill='%23eff5e5'/%3E%3Cpath d='M17 5h10v10H17zM5 17h10v10H5z' fill='%2379b8a9'/%3E%3C/svg%3E">
 <style>:root{--bg:#f7f9f7;--paper:#fff;--ink:#142e2b;--accent:#15594d;--line:#dce4e0;--muted:#546963;--lite:#ecf3ef;--serif:Georgia,'Times New Roman',serif;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);font-size:16px;background:var(--bg)}
@@ -798,8 +798,9 @@ $('login').onsubmit=async e=>{
  $('sync').textContent='Up to date';lastTouch=Date.now();render()
  if(shortPassword)toast('This password is short. Ask the journal owner to replace it with a long, randomly generated password.')
  if(selected)$('rows').querySelector('.sectionRow[data-group="'+CSS.escape(selected)+'"]')?.scrollIntoView({block:'center'})
- const calculator=new URLSearchParams(location.search).get('tool')==='calculator'
- if(calculator)openCalc()
+ const tool=new URLSearchParams(location.search).get('tool')
+ const calculator=tool==='calculator'||tool==='cusps'
+ if(calculator)openCalc(tool==='cusps'?'g8':'g3')
  // Direct links target this visit only. Back and reload return to the outline.
  if(section||calculator){
   const url=new URL(location.href)
@@ -1110,7 +1111,7 @@ $('fold').onclick=()=>{
 }
 function groupControl(btn){
  const id=btn.closest('tr').dataset.group
- if(btn.hasAttribute('data-calculator')&&id==='g3'){openCalc();return true}
+ if(btn.hasAttribute('data-calculator')&&isCalcGroup(id)){openCalc(id);return true}
  if(btn.hasAttribute('data-toggle')){
   const folded=activeFolds()
   if(folded.has(id))folded.delete(id);else folded.add(id)
@@ -1268,10 +1269,11 @@ async function commitMove(kind,id,{group,before},refocus=false){
 // The calculator opens inside a separate, opaque origin. Only the journal talks to the API.
 const calcDialog=$('calculator'), calcStage=$('calcStage'), calcMessage=$('calcMessage')
 const calcGlyph='<svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3.3" y="1.8" width="13.4" height="16.4" rx="2.4"/><path d="M6.6 5.8h6.8M7 9.7h.1m2.85 0h.1m2.85 0h.1M7 13.9h.1m2.85 0h.1m2.85 0h.1"/></svg>'
+function isCalcGroup(id){return id==='g3'||id==='g8'}
 function calcButton(id){
- return id==='g3'&&!archived?'<button type="button" data-calculator class="calcOpen" aria-haspopup="dialog" aria-controls="calculator">'+calcGlyph+'Calculator</button>':''
+ return isCalcGroup(id)&&!archived?'<button type="button" data-calculator class="calcOpen" aria-haspopup="dialog" aria-controls="calculator">'+calcGlyph+'Calculator</button>':''
 }
-let calcRun=null
+let calcRun=null,calcGroup='g3'
 function disposeCalc(){
  const previous=calcRun
  calcRun=null
@@ -1287,32 +1289,35 @@ function calcError(run){
  $('calcStatus').textContent='The calculator could not load. Check your connection or reload the journal and try again.'
  $('calcRetry').hidden=false
 }
-async function openCalc(){
- if(!auth||pause.open||!groupInfo('g3'))return
+async function openCalc(id='g3'){
+ if(!auth||pause.open||!isCalcGroup(id)||!groupInfo(id))return
+ calcGroup=id
+ const second=id==='g8'
  disposeCalc()
  const run=calcRun={controller:new AbortController()}
  const session=auth
- $('calcNumber').textContent=displayGroup('g3')
- $('calcSection').textContent=groupInfo('g3').title
+ $('calcNumber').textContent=areaNos[parentOf(id)]+'.'+areaLabel(id)
+ $('calcSection').textContent=groupInfo(id).title
  $('calcStatus').textContent='Opening the calculator…'
  calcMessage.hidden=false
  $('calcRetry').hidden=true
  if(!calcDialog.open)calcDialog.showModal()
  run.timer=setTimeout(()=>calcError(run),45000)
  try{
-  const response=await fetch('./phase-668a25658e79d295.bin',{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:run.controller.signal})
+  const response=await fetch(second?'./phase-b65ea6b980232def.txt':'./phase-668a25658e79d295.bin',{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:run.controller.signal})
   if(!response.ok)throw Error()
-  const packet=new Uint8Array(await response.arrayBuffer())
-  if(hex(await crypto.subtle.digest('SHA-256',packet))!=='668a25658e79d295b257e3493568d1bde98324d839aacd5b949d8d5d826f599a')throw Error()
+  const packet=second?from64((await response.text()).trim()):new Uint8Array(await response.arrayBuffer())
+  const expected=second?'b65ea6b980232def750b874cc5b2ad0c7f50f6df77a773a7bd2d53bbbc44c7a0':'668a25658e79d295b257e3493568d1bde98324d839aacd5b949d8d5d826f599a'
+  if(hex(await crypto.subtle.digest('SHA-256',packet))!==expected)throw Error()
   const material=await crypto.subtle.importKey('raw',Uint8Array.from(atob(session.layoutEnvelope),ch=>ch.charCodeAt(0)),'HKDF',false,['deriveKey'])
-  const context=text('journal:group-3:calculator:v1')
+  const context=text(second?'journal:group-8:calculator:v1':'journal:group-3:calculator:v1')
   const key=await crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:packet.slice(0,32),info:context},material,{name:'AES-GCM',length:256},false,['decrypt'])
   const compressed=await crypto.subtle.decrypt({name:'AES-GCM',iv:packet.slice(32,44),additionalData:context},key,packet.slice(44))
   const bytes=await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   if(!calcDialog.open||calcRun!==run||auth!==session)return
   const frame=run.frame=document.createElement('iframe')
   frame.setAttribute('sandbox','allow-scripts allow-downloads')
-  frame.title='Tripodal phase calculator'
+  frame.title=second?'First cusp phase calculator':'Tripodal phase calculator'
   frame.referrerPolicy='no-referrer'
   frame.style.visibility='hidden'
   run.url=URL.createObjectURL(new Blob([bytes],{type:'text/html;charset=utf-8'}))
@@ -1335,7 +1340,7 @@ window.addEventListener('message',event=>{
  if(event.data==='phase-calculator/activity')lastTouch=Date.now()
  if(event.data==='phase-calculator/close')calcDialog.close()
 })
-$('calcRetry').onclick=openCalc
+$('calcRetry').onclick=()=>openCalc(calcGroup)
 $('calcClose').onclick=()=>calcDialog.close()
 calcDialog.addEventListener('close',()=>{if(!calcDialog.open)disposeCalc()})
 window.addEventListener('pagehide',disposeCalc)
