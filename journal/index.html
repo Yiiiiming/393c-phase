@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8PON75t4iu5mWwG1CAtbux8XAnka+27v1khooIZh0QI=' 'sha256-UIE6qimzCIjSjVjvBqXS2sMnPKRz++Lb4/pOYg/Nr9k=' 'sha256-5GaU1lHkCCzcE5NYqqDcouIQlrKdW/nDY21VF+DyUr4='; frame-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JzmlwnjgAgwxXqRmiLCLLn7yWMt6dU9TR3FImLypoQU=' 'sha256-UIE6qimzCIjSjVjvBqXS2sMnPKRz++Lb4/pOYg/Nr9k=' 'sha256-5GaU1lHkCCzcE5NYqqDcouIQlrKdW/nDY21VF+DyUr4='; frame-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Graphon · Research journal</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23135449'/%3E%3Cpath d='M5 5h10v10H5zM17 17h10v10H17z' fill='%23eff5e5'/%3E%3Cpath d='M17 5h10v10H17zM5 17h10v10H5z' fill='%2379b8a9'/%3E%3C/svg%3E">
 <style>:root{--bg:#f7f9f7;--paper:#fff;--ink:#142e2b;--accent:#15594d;--line:#dce4e0;--muted:#546963;--lite:#ecf3ef;--serif:Georgia,'Times New Roman',serif;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);font-size:16px;background:var(--bg)}
@@ -33,7 +33,7 @@ td .name{font-weight:550}
 .saving{opacity:.7;pointer-events:none}
 .dialogbody label small{color:var(--muted);font-weight:400}
 @media(min-width:761px){th:nth-child(1){width:40%}th:nth-child(2){width:19%}th:nth-child(4){width:12%}td{padding-top:16px;padding-bottom:16px}}
-@media(max-width:760px){.filters{flex-direction:row;align-items:center;flex-wrap:nowrap}.search{flex:1;min-width:0}.filters input{font-size:.9rem}#copy{font-size:.83rem;min-height:42px}.people:before,.docs:before{font-size:.8rem;color:var(--muted);width:79px}.people:before{content:'Written by'}.docs:before{content:'Documents'}.done:before{content:'Verified?';font-size:.8rem;color:var(--muted);width:76px}.dialogbody .done:before{content:none}.done{white-space:nowrap}}
+@media(max-width:760px){.filters{flex-direction:row;align-items:center;flex-wrap:nowrap}.search{flex:1;min-width:0}.filters input{font-size:.9rem}.people:before,.docs:before{font-size:.8rem;color:var(--muted);width:79px}.people:before{content:'Written by'}.docs:before{content:'Documents'}.done:before{content:'Verified?';font-size:.8rem;color:var(--muted);width:76px}.dialogbody .done:before{content:none}.done{white-space:nowrap}}
 
 /* Grouped entries and drag controls. */
 .filters #new{margin-left:auto}
@@ -42,10 +42,7 @@ td .name{font-weight:550}
  .filters button{padding-inline:9px;gap:5px}
  .filters #new svg{width:16px;height:16px}
 }
-@media(max-width:390px){
- .filters .copyLabel{display:none}
- .filters #copy{min-width:40px}
-}
+
 @media(max-width:340px){.filters #new span{display:none}}
 #columns th{width:auto;padding:10px 12px;background:#fff}
 #columns .gripCell,.tablewrap .gripCell:first-child{width:42px;padding:0 0 0 8px}
@@ -100,8 +97,8 @@ th .mover{margin-left:-2px;justify-content:flex-start;white-space:nowrap;font-si
  .filters{flex-wrap:wrap;gap:8px}
  .filters .search{flex:1 0 100%}
  .filters #new{margin-left:0}
- .filters #copy{margin-left:auto}
- #new,#copy,#fold{font-size:.87rem;min-height:42px}
+
+ #new,#fold{font-size:.87rem;min-height:42px}
  .sectionRow{display:flex;align-items:center;background:#edf4f0;border-top:1px solid #d5e3db}
  .sectionRow td{display:block;padding:13px 6px 13px 0;flex:1;background:transparent;border:0}
  .tablewrap .gripCell:first-child{width:34px;flex:none;padding:0}
@@ -422,7 +419,7 @@ body:has(#calculator[open]){overflow:hidden}
  .calcOpen{grid-column:1;grid-row:2;justify-self:start;margin:7px 0 0 24px;padding:7px 11px;}
  #calcSection{display:none}
 }
-/* The same three areas organize the journal, archive and source files. */
+/* The same chapters organize the journal, archive and source files. */
 .areaRow td,.areaRow,#codeGroups .codeAreaHead>summary{background:#e4efe9;border-color:#cbddd4}
 .areaRow .ordinal,.subRow .ordinal,#codeGroups .ordinal{min-width:1.7rem;text-align:center}
 .areaRow .ordinal,#codeGroups .codeAreaHead>summary>.ordinal{font:normal 1.06rem/1.55 var(--serif);letter-spacing:.045em;color:#2a6657}
@@ -453,6 +450,15 @@ body:has(#calculator[open]){overflow:hidden}
  .sectionText .question{font-size:.84rem}
  .sectionRow .iconOnly{flex-shrink:0}
 }
+#createKind{display:flex;gap:4px;margin:18px 25px 0;padding:4px;border-radius:11px;background:var(--lite)}
+#createKind button{flex:1;min-width:0;border:1px solid transparent;border-radius:8px;color:var(--muted);min-height:38px;background:transparent;font-size:.92rem;font-weight:600;padding:6px 4px}
+#createKind button:hover{color:var(--accent);background:#ffffff85}
+#createKind button[aria-pressed=true]{background:var(--paper);color:var(--accent);border-color:var(--line);box-shadow:0 1px 3px #163a3014}
+#parentField{margin-bottom:18px}
+#editError{margin:0 25px 16px;color:#982b2b}
+@media(max-width:760px){#createKind{margin:14px 16px 0}#editError{margin-inline:16px}}
+@media(max-width:420px){#createKind{margin-inline:10px;gap:2px}#createKind button{font-size:.82rem;padding-inline:1px}#createKind #makeSubchapter{flex:1.4}}
+
 </style>
 </head>
 <body>
@@ -480,9 +486,9 @@ body:has(#calculator[open]){overflow:hidden}
 <main id="desk" aria-label="Research journal" hidden>
 <div class="filters">
 <div class="search"><span data-icon="search"></span><input type="search" id="query" autocomplete="off" placeholder="Search the journal" aria-label="Search the journal"></div>
-<button id="new" class="primary"><span data-icon="plus"></span>New entry</button>
+<button id="new" class="primary" aria-haspopup="dialog"><span data-icon="plus"></span>New</button>
 <button class="quiet" id="fold" aria-label="Collapse all groups">Collapse all</button>
-<button class="quiet" id="copy" aria-label="Copy link" title="Copy link"><span data-icon="link"></span><span class="copyLabel">Copy link</span></button>
+
 </div>
 <div class="tablewrap">
 <table aria-label="Research entries by group"><thead><tr id="columns"></tr></thead><tbody id="rows"></tbody></table>
@@ -500,15 +506,27 @@ body:has(#calculator[open]){overflow:hidden}
 <dialog id="editor" aria-labelledby="edTitle">
 <form id="editForm">
 <div class="dialoghead"><h2 id="edTitle">New entry</h2><button class="iconOnly" type="button" id="close" aria-label="Close" data-icon="x"></button></div>
-<div class="dialogbody">
+<div id="createKind" role="group" aria-label="What to create" hidden>
+<button type="button" id="makeEntry" aria-pressed="true">Entry</button>
+<button type="button" id="makeChapter" aria-pressed="false">Chapter</button>
+<button type="button" id="makeSubchapter" aria-pressed="false">Subchapter</button>
+</div>
+<div class="dialogbody" id="chapterFields" hidden>
+<div id="parentField" hidden><label for="chapterParent">Parent chapter</label><div class="selectwrap"><select id="chapterParent" disabled></select></div></div>
+<label id="chapterLabel" for="chapterName">Chapter title</label>
+<input id="chapterName" maxlength="100" autocomplete="off" disabled>
+</div>
+
+<div class="dialogbody" id="entryFields">
 <label for="title">Content</label><input id="title" required maxlength="190" placeholder="Title of the document, result or idea">
 <label for="group">Group</label><div class="selectwrap"><select id="group" required></select></div>
 <fieldset><legend>Written by <small>Select all that apply</small></legend><div id="people"></div></fieldset>
 <label for="notes">Entry note <small>(optional)</small></label><textarea rows="3" id="notes" maxlength="7000" placeholder="Add details or a question for review…"></textarea>
 <label for="pick">Documents</label><label class="drop" id="drop" for="pick"><span data-icon="upload"></span><span><strong>Choose files</strong> or drop them here<br><small>PDF, TeX, Lean, text, images, data and more · 20 MB per file</small></span><input type="file" id="pick" multiple></label>
-<div id="attachments"></div><p hidden id="editError" role="alert"></p>
+<div id="attachments"></div>
 <label class="done"><input type="checkbox" id="verified"> Verified</label><details id="past" hidden><summary>Change history</summary><div id="changes"></div></details>
 </div>
+<p hidden id="editError" role="alert"></p>
 <div class="dialogfoot"><button id="deleteEntry" class="iconOnly" type="button" data-icon="trash" title="Move entry to Trash" aria-label="Delete entry"></button><button id="archive" class="link" type="button">Archive</button><span class="spacer"></span><button type="button" id="cancel" class="quiet">Cancel</button><button class="primary" id="save">Save changes</button></div>
 </form></dialog>
 <dialog id="notePanel" aria-labelledby="notesHeading">
@@ -811,12 +829,7 @@ $('login').onsubmit=async e=>{
  }catch(err){warn('error',err.status?err.message:'Could not unlock the journal. Check your connection and try again.');$('password').select()}
  finally{busy=false;$('unlock').disabled=false;$('unlock').textContent='Unlock journal'}
 }
-$('copy').onclick=async()=>{
- try{
-  await navigator.clipboard.writeText(location.origin+location.pathname)
-  toast('Journal link copied.')
- }catch{toast('Could not copy the link. Copy it from the address bar.')}
-}
+
 function tags(r){
  const labels=new Set((r.credit||[]).map(q=>q.startsWith('AI')?'AI':q))
  return contributors.filter(v=>labels.has(v))
@@ -902,6 +915,10 @@ async function layoutFor(session){
     g.previousTitle=g.title
     g.title=labels.names[g.id]||g.title
    }
+   // The standalone proof uses the same encrypted label convention as the other areas.
+   const labelPacket=from64('Zks2wBorqJ2qqkY+VZIzSou+D1LbAeWNxBp81fom67xkF5f5vNeIKsZ32UgRiazmckuFtL389r7wKeBRQ+408+rWZ2UcWph6vPEp0KMEzg1bD+Xu8AOfFjnPdZK0wqGCRMiDWxSIbAblyOzMFd5rRgO3vm68dED+vPwzuRi4yCLvRmf3TTtd7yAF'),info=text('journal:areas:proof:v1')
+   const labelKey=await crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:labelPacket.slice(0,32),info},material,{name:'AES-GCM',length:256},false,['decrypt'])
+   session.proofArea=JSON.parse(decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:labelPacket.slice(32,44),additionalData:info},labelKey,labelPacket.slice(44))))
   }catch{ /* Keep every group reachable after a layout rotation. */ }
  }
  return session.layout
@@ -929,8 +946,8 @@ async function withLayout(data,session){
  }
  return unpackAreas(data,session)
 }
-const groupInfo=id=>auth.layout.find(g=>g.id===id)
-const displayGroup=id=>String(auth.layout.findIndex(g=>g.id===id)+1).padStart(2,'0')
+const groupInfo=id=>auth.layout.find(g=>g.id===id)||book?.chapters?.find(g=>g.id===id)
+const displayGroup=id=>{const n=auth.layout.findIndex(g=>g.id===id);return n<0?(id==='g10'?'10':id):String(n+1).padStart(2,'0')}
 const members=(entries,group)=>entries.filter(r=>!r.archived&&r.group===group)
 const grip='<svg viewBox="0 0 16 20" width="16" height="20" fill="currentColor" aria-hidden="true">'+[4,10,16].map(y=>'<circle cx="5" cy="'+y+'" r="1.45"/><circle cx="11" cy="'+y+'" r="1.45"/>').join('')+'</svg>'
 function mover(kind,id,title,label=''){
@@ -941,15 +958,28 @@ function mover(kind,id,title,label=''){
 function renderHeader(){
  $('columns').innerHTML='<th class="gripCell" aria-label="Move entry"></th>'+book.columnOrder.map(k=>'<th scope="col" class="col-'+k+'" data-col="'+k+'">'+mover('column',k,fields[k],fields[k])+'</th>').join('')+'<th class="editCell" aria-label="Edit"></th>'
 }
-// Present two families of questions and a standalone area. Keep the six
-// original group IDs on disk so older open tabs can still see every entry.
+// A and B are the original containers. Standalone chapters can also hold entries
+// directly, including after a subchapter has been added. IDs stay fixed on reorder.
 const branches={a:['g1','g2','g3','g4'],b:['g5','g7','g8','g9']}
-const parentOf=g=>branches.a.includes(g)?'a':branches.b.includes(g)?'b':g
-const areaNos={a:'I',b:'II',g6:'III'}
+const parentOf=g=>branches.a.includes(g)?'a':branches.b.includes(g)?'b':g?.split('_')[0]
 const regionOrder=order=>[...new Set(order.map(parentOf))]
 const areaTitle=k=>k==='a'?auth.areaTitle:k==='b'?auth.cuspTitle:groupInfo(k).title
 const leafOrder=(k,order=book.groupOrder)=>order.filter(g=>parentOf(g)===k)
-const areaLabel=g=>areaNos[g]||(branches[parentOf(g)]?String(branches[parentOf(g)].indexOf(g)+1).padStart(2,'0'):displayGroup(g))
+const subOrder=(k,order=book.groupOrder)=>leafOrder(k,order).filter(g=>g!==k)
+function roman(n){
+ let result=''
+ for(const [amount,symbol] of [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]){
+  while(n>=amount){result+=symbol;n-=amount}
+ }
+ return result
+}
+function areaLabel(g){
+ const root=parentOf(g)
+ if(root===g)return roman(regionOrder(book.groupOrder).indexOf(g)+1)
+ const list=book?subOrder(root):branches[root]||[]
+ return String(list.indexOf(g)+1).padStart(2,'0')
+}
+
 const isArea=g=>parentOf(g)===g
 const nameOf=g=>branches[g]?areaTitle(g):groupInfo(g).title
 function revealGroup(folds,g){
@@ -960,16 +990,17 @@ function startFolds(section){
  journalFolded.clear()
  for(const group of book.groupOrder)journalFolded.add(group)
  if(!section)return null
+ if(section==='III'||section==='IV')section=section==='III'?'10':'06'
  // Old section 05 links cover the whole second area.
  if(section==='05'){
   journalFolded.add('a')
-  for(const g of branches.b)journalFolded.delete(g)
+  for(const g of leafOrder('b'))journalFolded.delete(g)
   return 'b'
  }
  const selected=book.groupOrder.find(g=>displayGroup(g)===section||
-   (branches[parentOf(g)]&&(parentOf(g)==='a'?'01-':'05-')+areaLabel(g)===section))
+   (branches[parentOf(g)]?.includes(g)&&(parentOf(g)==='a'?'01-':'05-')+String(branches[parentOf(g)].indexOf(g)+1).padStart(2,'0')===section))
  if(selected){
-  for(const area of ['a','b'])if(area!==parentOf(selected))journalFolded.add(area)
+  for(const area of regionOrder(book.groupOrder))if(area!==parentOf(selected))journalFolded.add(area)
   revealGroup(journalFolded,selected)
  }
  return selected
@@ -977,8 +1008,21 @@ function startFolds(section){
 function unpackAreas(data,session){
  const original=data.groupOrder
  const order=[...new Set([...(data.cuspOrder||[]).filter(g=>branches.b.includes(g)),...branches.b])]
- data.groupOrder=regionOrder(original).flatMap(k=>k==='b'?order:leafOrder(k,original))
+ const base=regionOrder(original).flatMap(k=>k==='b'?order:leafOrder(k,original))
+ // The migration targets just the uploaded proof, never other miscellaneous entries.
+ const defs=data.chapters||(data.chapters=[])
+ const proof=session.proofArea
+ const migrate=proof&&!defs.some(d=>d.id==='g10')
+ if(migrate)defs.push({id:'g10',title:proof.title})
+ if(defs.some(d=>d.id==='g10'))base.splice(base.indexOf('g6'),0,'g10')
+ const known=new Set([...base,...defs.map(d=>d.id)])
+ const list=[...new Set([...(data.chapterOrder||[]).filter(g=>known.has(g)),...known])]
+ data.groupOrder=regionOrder(list).flatMap(root=>[
+  ...(list.includes(root)?[root]:[]),...subOrder(root,list)
+ ])
  const decodeGroup=r=>{
+  if(migrate&&r.group==='g6'&&r.id===proof.entry)return {...r,group:'g10'}
+  if(r.group==='g6'&&r.chapterGroup&&known.has(r.chapterGroup))return {...r,group:r.chapterGroup}
   if(r.group!=='g5')return r
   const target=r.cuspSection||session.routing?.[r.id]||session.routing?.[r.title]
   return order.includes(target)?{...r,group:target}:r
@@ -987,6 +1031,7 @@ function unpackAreas(data,session){
  if(data.projectTrash)data.projectTrash=mapTrash(data.projectTrash,decodeGroup)
  return data
 }
+
 function mapTrash(items,convert){
  return items.map(item=>{
   if(item.kind==='entry')return {...item,entry:convert(item.entry)}
@@ -995,43 +1040,54 @@ function mapTrash(items,convert){
  })
 }
 function packAreas(data){
- const order=data.groupOrder
+ // Preserve the original six groups on disk. Older clients see new items in
+ // miscellaneous. New clients recover the chapter and order from the same book.
+ const extra=new Set((data.chapters||[]).map(d=>d.id))
+ const order=data.groupOrder.filter(k=>!extra.has(k))
  const encodeGroup=r=>{
-  if(parentOf(r.group)==='b')return {...r,group:'g5',cuspSection:r.group}
-  if(!r.cuspSection)return r
-  const {cuspSection,...rest}=r
+  const {chapterGroup,cuspSection,...rest}=r
+  if(extra.has(r.group))return {...rest,group:'g6',chapterGroup:r.group}
+  if(parentOf(r.group)==='b')return {...rest,group:'g5',cuspSection:r.group}
   return rest
  }
- const disk={...data,groupOrder:regionOrder(order).flatMap(k=>k==='b'?['g5']:leafOrder(k,order)),
+ const disk={...data,chapterOrder:[...data.groupOrder],
+  groupOrder:regionOrder(order).flatMap(k=>k==='b'?['g5']:leafOrder(k,order)),
   cuspOrder:leafOrder('b',order),entries:data.entries.map(encodeGroup)}
  if(data.projectTrash)disk.projectTrash=mapTrash(data.projectTrash,encodeGroup)
  return disk
 }
+
 function fullGroupName(id){
  const parent=parentOf(id)
  return (parent===id?'':areaTitle(parent)+' · ')+(groupInfo(id)?.title||'')
 }
+function chapterOptions(){
+ return regionOrder(book.groupOrder).map(a=>'<option value="'+esc(a)+'">'+areaLabel(a)+' · '+esc(areaTitle(a))+'</option>').join('')
+}
 function groupOptions(){
  return regionOrder(book.groupOrder).map(area=>{
   const title=areaLabel(area)+' · '+esc(areaTitle(area))
-  if(!branches[area])return '<option value="'+esc(area)+'">'+title+'</option>'
-  return '<optgroup label="'+title+'">'+leafOrder(area).map(g=>
-   '<option value="'+esc(g)+'">'+areaNos[area]+'.'+areaLabel(g)+' · '+esc(groupInfo(g).title)+'</option>'
+  const direct=branches[area]?'':'<option value="'+esc(area)+'">'+title+'</option>'
+  const children=subOrder(area)
+  if(!children.length)return direct
+  return '<optgroup label="'+title+'">'+direct+children.map(g=>
+   '<option value="'+esc(g)+'">'+areaLabel(area)+'.'+areaLabel(g)+' · '+esc(groupInfo(g).title)+'</option>'
   ).join('')+'</optgroup>'
  }).join('')
 }
+
 function groupedOrder(kind,group){
  if(kind==='area')return regionOrder(book.groupOrder)
- return leafOrder(parentOf(group))
+ return subOrder(parentOf(group))
 }
 function moveSection(kind,id,before,order){
  const area=parentOf(id)
  const major=kind==='area'
  const regions=regionOrder(order)
- const list=major?regions:leafOrder(area,order)
+ const list=major?regions:subOrder(area,order)
  const updated=moveJournalGroup(list,id,before)
  if(updated===list)return order
- return (major?updated:regions).flatMap(k=>!major&&k===area?updated:leafOrder(k,order))
+ return (major?updated:regions).flatMap(k=>!major&&k===area?(order.includes(k)?[k,...updated]:updated):leafOrder(k,order))
 }
 function searchableGroup(g){
  return [areaTitle(parentOf(g.id)),g.title,g.previousTitle,g.question].filter(Boolean).join(' ')
@@ -1043,7 +1099,7 @@ function groupHeading(id,count,closed,searching){
  '<button class="sectionName" data-toggle aria-expanded="'+!closed+'"><span class="ordinal">'+areaLabel(id)+'</span><span class="sectionText"><strong>'+name+' <span class="rowCount">'+count+'</span></strong>'+
  (question?'<span class="question">'+esc(question)+'</span>':'')+'</span></button>'+
  calcButton(id)+
- (!archived?'<button class="iconOnly groupAdd" data-add title="Add entry" aria-label="New entry in '+(top?'':esc(areaTitle(parentOf(id)))+' · ')+name+'">'+icon('plus')+'</button>':'')+
+ (!archived?'<button class="iconOnly groupAdd" data-add title="New" aria-haspopup="dialog" aria-label="New in '+(top?'':esc(areaTitle(parentOf(id)))+' · ')+name+'">'+icon('plus')+'</button>':'')+
  '<button class="iconOnly foldBtn" data-toggle aria-label="'+(closed?'Expand ':'Collapse ')+(top?'':esc(areaTitle(parentOf(id)))+' · ')+name+'" aria-expanded="'+!closed+'"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 5 5-5"/></svg></button></div></td></tr>'
 }
 function renderGroups(scope,query,terms,folded){
@@ -1054,16 +1110,19 @@ function renderGroups(scope,query,terms,folded){
   })).filter(x=>x.matches.length||(!query&&!archived))
   if(!groups.length)continue
   visible++
-  if(branches[area]){
-   html+=groupHeading(area,groups.reduce((n,x)=>n+x.matches.length,0),folded.has(area),!!query)
-   if(folded.has(area))continue
-  }
+  html+=groupHeading(area,groups.reduce((n,x)=>n+x.matches.length,0),folded.has(area),!!query)
+  if(folded.has(area))continue
   for(const {group,matches} of groups){
-   const closed=folded.has(group)
-   html+=groupHeading(group,matches.length,closed,!!query)
-   if(!closed)html+=matches.map(row).join('')||'<tr class="emptyGroup" data-group="'+esc(group)+'"><td colspan="'+(book.columnOrder.length+2)+'">Drop an entry here or use + to add one.</td></tr>'
+   if(group!==area){
+    const closed=folded.has(group)
+    html+=groupHeading(group,matches.length,closed,!!query)
+    if(closed)continue
+   }
+   if(matches.length)html+=matches.map(row).join('')
+   else if(group!==area||groups.length===1)html+='<tr class="emptyGroup" data-group="'+esc(group)+'"><td colspan="'+(book.columnOrder.length+2)+'">Drop an entry here or use + to add one.</td></tr>'
   }
  }
+
  return {html,visible}
 }
 function row(r){
@@ -1155,7 +1214,7 @@ function moveTarget(x,y){
  const rect=target.getBoundingClientRect()
  const group=target.dataset.group
  if(d.kind==='row'&&branches[group])return
- if(d.kind==='group'&&(branches[group]||parentOf(group)!==parentOf(d.id)))return
+ if(d.kind==='group'&&(isArea(group)||parentOf(group)!==parentOf(d.id)))return
  const id=horizontal?target.dataset.col:d.kind==='area'?parentOf(group):d.kind==='group'?group:target.dataset.id
  const order=getOrder(d.kind,group)
  const after=horizontal?x>rect.left+rect.width/2:y>rect.top+rect.height/2
@@ -1296,7 +1355,7 @@ async function openCalc(id='g3'){
  disposeCalc()
  const run=calcRun={controller:new AbortController()}
  const session=auth
- $('calcNumber').textContent=areaNos[parentOf(id)]+'.'+areaLabel(id)
+ $('calcNumber').textContent=areaLabel(parentOf(id))+'.'+areaLabel(id)
  $('calcSection').textContent=groupInfo(id).title
  $('calcStatus').textContent='Opening the calculator…'
  calcMessage.hidden=false
@@ -1722,6 +1781,8 @@ function renderCode(){
  let html='',total=0,found=0
  for(const region of regionOrder(book.groupOrder)){
   let body='',n=0
+  const nested=!!branches[region]||subOrder(region).length>0
+  const container=branches[region]?region:'parent-'+region
   for(const group of leafOrder(region)){
    const g=groupInfo(group),files=codeFiles(group)
    total+=files.length
@@ -1732,13 +1793,13 @@ function renderCode(){
    if(query&&!items.length)continue
    n+=items.length
    const open=query||codeOpen.has(group)
-   body+='<details class="codeGroup '+(branches[region]?'codeChild':'codeAreaHead')+'" data-code="'+esc(group)+'"'+(open?' open':'')+'><summary><span class="ordinal">'+areaLabel(group)+'</span><strong>'+esc(g.title)+'</strong><span class="codeCount">'+codeLabel(items.length)+'</span></summary>'+
+   body+='<details class="codeGroup '+(nested?'codeChild':'codeAreaHead')+'" data-code="'+esc(group)+'"'+(open?' open':'')+'><summary><span class="ordinal">'+(nested&&group===region?'':areaLabel(group))+'</span><strong>'+esc(nested&&group===region?'Chapter files':g.title)+'</strong><span class="codeCount">'+codeLabel(items.length)+'</span></summary>'+
     '<div class="codeContents">'+(open?codeBody(group,items):'')+'</div></details>'
   }
   if(!body)continue
   found+=n
-  if(!branches[region]){html+=body;continue}
-  html+='<details class="codeGroup codeAreaHead" data-code="'+region+'"'+(query||codeOpen.has(region)?' open':'')+'><summary><span class="ordinal">'+areaLabel(region)+'</span><strong>'+esc(areaTitle(region))+'</strong><span class="codeCount">'+codeLabel(n)+'</span></summary>'+body+'</details>'
+  if(!nested){html+=body;continue}
+  html+='<details class="codeGroup codeAreaHead" data-container data-code="'+container+'"'+(query||codeOpen.has(container)?' open':'')+'><summary><span class="ordinal">'+areaLabel(region)+'</span><strong>'+esc(areaTitle(region))+'</strong><span class="codeCount">'+codeLabel(n)+'</span></summary>'+body+'</details>'
  }
  $('codeTotals').textContent=query?found+' of '+codeLabel(total):codeLabel(total)
  $('codeAll').disabled=!total||codeBusy
@@ -1751,7 +1812,7 @@ $('codeGroups').addEventListener('toggle',e=>{
  if(!$('codeFind').value.trim()){
   if(box.open)codeOpen.add(g);else codeOpen.delete(g)
  }
- if(branches[g])return
+ if(box.hasAttribute('data-container'))return
  const content=box.querySelector('.codeContents')
  if(box.open&&!content.childElementCount)content.innerHTML=codeBody(g,codeFiles(g).map((f,i)=>[f,i]))
 },true)
@@ -2048,8 +2109,13 @@ function requestCodeRemoval(group,file){
 // Reset on navigation only. An ordinary render (sync, drag, checkbox) keeps manual folds.
 function showList(){
  $('query').value='';searchFolded.clear()
- if(!archived)startFolds()
+ const target=createdGroup;createdGroup=null
+ if(!archived){
+  startFolds()
+  if(target)revealGroup(journalFolded,target)
+ }
  render()
+ if(target)$('rows').querySelector('tr.sectionRow[data-group="'+CSS.escape(target)+'"] .sectionName')?.focus()
 }
 // A preview or confirmation can be stacked above another dialog.
 for(const panel of document.querySelectorAll('dialog:not(#pause)')){
@@ -2137,11 +2203,94 @@ $('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');more(
 
 $('editForm').oninput=()=>dirty=true
 
+let createKind='entry',createdGroup=null
+const kinds={entry:'Entry',chapter:'Chapter',subchapter:'Subchapter'}
+function syncKindFields(){
+ const entry=createKind==='entry',sub=createKind==='subchapter'
+ for(const key of ['title','group'])$(key).disabled=!entry
+ $('chapterName').disabled=entry
+ $('chapterName').required=!entry
+ $('chapterParent').disabled=!sub
+ $('chapterParent').required=sub
+}
+function setKind(kind){
+ if(busy||editing&&kind!=='entry')return
+ createKind=kind
+ for(const [key,name] of Object.entries(kinds))$('make'+name).setAttribute('aria-pressed',String(key===kind))
+ $('entryFields').hidden=kind!=='entry'
+ $('chapterFields').hidden=kind==='entry'
+ $('parentField').hidden=kind!=='subchapter'
+ $('chapterLabel').textContent=kinds[kind]+' title'
+ $('edTitle').textContent=editing?'Edit entry':'New '+kind
+ $('save').textContent=editing?'Save changes':'Create '+kind
+ syncKindFields()
+ warn('editError')
+}
+for(const [kind,name] of Object.entries(kinds))$('make'+name).onclick=()=>{
+ setKind(kind)
+ $(kind==='entry'?'title':'chapterName').focus()
+}
+$('group').onchange=()=>{$('chapterParent').value=parentOf($('group').value)}
+function insertChapter(id,parent,title){
+ const order=book.groupOrder.slice(),roots=regionOrder(order)
+ if(parent!==null&&!roots.includes(parent))throw Error('Select a parent chapter.')
+ const siblings=parent===null?roots:subOrder(parent,order)
+ const normalize=s=>s.trim().normalize('NFKC').replace(/\s+/g,' ').toLowerCase()
+ if(siblings.some(key=>normalize(nameOf(key))===normalize(title)))
+  throw Error('This '+(parent===null?'chapter':'subchapter')+' title is already in use.')
+ const pos=parent===null?order.length:order.indexOf(leafOrder(parent,order).at(-1))+1
+ order.splice(pos,0,id)
+ return {...book,chapters:[...(book.chapters||[]),{id,title}],groupOrder:order}
+}
+async function saveChapter(){
+ if(busy||editing||createKind==='entry')return
+ const title=$('chapterName').value.trim()
+ const parent=createKind==='subchapter'?$('chapterParent').value:null
+ if(!title||title.length>100){
+  warn('editError','Enter a title of up to 100 characters.');$('chapterName').focus();return
+ }
+ const id=(parent===null?'n':parent+'_')+uid()
+ const draft=!!($('title').value.trim()||$('notes').value.trim()||files.length||$('verified').checked||document.querySelectorAll('#people input:checked').length)
+ const controls=Array.from($('editForm').querySelectorAll('button,input,textarea,select'))
+ warn('editError');busy=true
+ for(const n of controls)n.disabled=true
+ $('save').textContent='Saving…'
+ try{
+  for(let attempt=0;attempt<3;attempt++){
+   const changed=insertChapter(id,parent,title)
+   try{await writeBook(changed,version);break}
+   catch(err){if(err.status!==409||attempt===2)throw err}
+   const latest=await getBook();book=latest.data;version=latest.v
+  }
+ }catch(err){
+  warn('editError',err.status||err.name==='Error'?err.message:'Unable to save. Please try again.')
+  return
+ }finally{
+  for(const n of controls)n.disabled=false
+  busy=false;syncKindFields();$('save').textContent='Create '+createKind
+ }
+ $('sync').textContent='Up to date';toast(kinds[createKind]+' created')
+ archived=false;createdGroup=id
+ if(draft){
+  $('group').innerHTML=groupOptions();$('group').value=id
+  $('chapterParent').innerHTML=chapterOptions();$('chapterParent').value=parentOf(id)
+  $('chapterName').value=''
+  setKind('entry');$('title').focus()
+ }else{
+  dirty=false;$('editor').close()
+ }
+}
+
 function edit(r,group){
  editing=r?.id||null;oldRev=r?.rev||0;files=(r?.files||[]).slice();dirty=false
  $('editForm').reset();$('edTitle').textContent=r?'Edit entry':'New entry'
  $('group').innerHTML=groupOptions()
  $('group').value=r?.group||group||book.groupOrder[0]
+ $('chapterName').value=''
+ $('createKind').hidden=!!r
+ $('chapterParent').innerHTML=chapterOptions()
+ $('chapterParent').value=parentOf($('group').value)
+ setKind('entry')
  $('title').value=r?.title||'';$('notes').value=r?.notes||'';$('verified').checked=r?confirmed(r):false
  document.querySelectorAll('#people input').forEach(i=>i.checked=!!r&&tags(r).includes(i.value))
  $('deleteEntry').hidden=!r;$('archive').hidden=!r;$('archive').textContent=r?.archived?'Restore':'Archive'
@@ -2152,7 +2301,7 @@ function edit(r,group){
 function cancel(){if(busy)return;if(!dirty||confirm('Discard unsaved changes?'))$('editor').close()}
 $('editor').oncancel=e=>{e.preventDefault();cancel()};$('cancel').onclick=$('close').onclick=cancel
 $('new').onclick=()=>{if(!busy)edit(null)}
-$('editForm').onsubmit=e=>{e.preventDefault();save(false)}
+$('editForm').onsubmit=e=>{e.preventDefault();return createKind==='entry'?save(false):saveChapter()}
 $('archive').onclick=()=>{if(!busy&&confirm(($('archive').textContent==='Restore'?'Restore this entry?':'Move this entry to the archive? You can restore it later.')))save(true)}
 async function uploadFiles(items,button){
  const pending=items.filter(f=>f.local)
@@ -2191,7 +2340,7 @@ async function save(toggle){
  if(archived){revealGroup(archiveFolded,saved.group);showList()}
  $('sync').textContent='Up to date';toast(toggle?(archived?'Moved to archive':'Entry restored'):'Saved to the shared journal')
  }catch(err){warn('editError',err.status||err.name==='Error'?err.message:'Unable to save. Keep this window open and try again.');$('editError').scrollIntoView({block:'center'})}
- finally{for(const n of controls)n.disabled=false;busy=false;$('save').textContent='Save changes';showFiles()}
+ finally{for(const n of controls)n.disabled=false;busy=false;syncKindFields();$('save').textContent=editing?'Save changes':'Create entry';showFiles()}
 }
 function entryUpdate(current,patch,id=current.id,toggle=false){
  const entry={...current,...patch,id,rev:(current?.rev||0)+1,updated:new Date().toISOString(),by:auth.actor,archived:toggle?!current.archived:!!current?.archived}
