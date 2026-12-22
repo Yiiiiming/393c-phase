@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PoUB16UAeDgQmuO1/urUiWBz3ORo97MNMO0CF/tKkUk=' 'sha256-UIE6qimzCIjSjVjvBqXS2sMnPKRz++Lb4/pOYg/Nr9k=' 'sha256-5GaU1lHkCCzcE5NYqqDcouIQlrKdW/nDY21VF+DyUr4='; frame-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TFf1fAwUKI0572pbBiejkeVsS81MQKxarl/f0rvhHxA=' 'sha256-MowVrfNySwt3DQnAJrQoycC+Kxgp+w6eKs8WC4fyiCc=' 'sha256-5GaU1lHkCCzcE5NYqqDcouIQlrKdW/nDY21VF+DyUr4='; frame-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Graphon · Research journal</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23135449'/%3E%3Cpath d='M5 5h10v10H5zM17 17h10v10H17z' fill='%23eff5e5'/%3E%3Cpath d='M17 5h10v10H17zM5 17h10v10H5z' fill='%2379b8a9'/%3E%3C/svg%3E">
 <style>:root{--bg:#f7f9f7;--paper:#fff;--ink:#142e2b;--accent:#15594d;--line:#dce4e0;--muted:#546963;--lite:#ecf3ef;--serif:Georgia,'Times New Roman',serif;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);font-size:16px;background:var(--bg)}
@@ -1455,10 +1455,10 @@ async function openCalc(id='g3'){
  if(!calcDialog.open)calcDialog.showModal()
  run.timer=setTimeout(()=>calcError(run),45000)
  try{
-  const response=await fetch(second?'./phase-b65ea6b980232def.txt':'./phase-668a25658e79d295.bin',{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:run.controller.signal})
+  const response=await fetch(second?'./phase-9ce23075760ea49c.txt':'./phase-668a25658e79d295.bin',{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:run.controller.signal})
   if(!response.ok)throw Error()
   const packet=second?from64((await response.text()).trim()):new Uint8Array(await response.arrayBuffer())
-  const expected=second?'b65ea6b980232def750b874cc5b2ad0c7f50f6df77a773a7bd2d53bbbc44c7a0':'668a25658e79d295b257e3493568d1bde98324d839aacd5b949d8d5d826f599a'
+  const expected=second?'9ce23075760ea49ca10699e0005fed4bf4ae5099bd49e56b9f2672726e0c87cc':'668a25658e79d295b257e3493568d1bde98324d839aacd5b949d8d5d826f599a'
   if(hex(await crypto.subtle.digest('SHA-256',packet))!==expected)throw Error()
   const material=await crypto.subtle.importKey('raw',Uint8Array.from(atob(session.layoutEnvelope),ch=>ch.charCodeAt(0)),'HKDF',false,['deriveKey'])
   const context=text(second?'journal:group-8:calculator:v1':'journal:group-3:calculator:v1')
