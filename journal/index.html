@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+9vxkyGY5TsU5lgAv+eGSwZn8oBBL49GNp5fDK28Iuc=' 'sha256-5GaU1lHkCCzcE5NYqqDcouIQlrKdW/nDY21VF+DyUr4='; frame-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r4LwGLsTKx0UyOBMWLb8gYRxVn3wzew+82LyVCmDhfI=' 'sha256-5GaU1lHkCCzcE5NYqqDcouIQlrKdW/nDY21VF+DyUr4='; frame-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Graphon · Research journal</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23135449'/%3E%3Cpath d='M5 5h10v10H5zM17 17h10v10H17z' fill='%23eff5e5'/%3E%3Cpath d='M17 5h10v10H17zM5 17h10v10H5z' fill='%2379b8a9'/%3E%3C/svg%3E">
 <style>:root{--bg:#f7f9f7;--paper:#fff;--ink:#142e2b;--accent:#15594d;--line:#dce4e0;--muted:#546963;--lite:#ecf3ef;--serif:Georgia,'Times New Roman',serif;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);font-size:16px;background:var(--bg)}
@@ -472,7 +472,7 @@ body:has(#calculator[open]){overflow:hidden}
 <button id="new" class="primary"><span data-icon="plus"></span>New entry</button>
 </section>
 <div class="filters">
-<div class="search"><span data-icon="search"></span><input type="search" id="query" placeholder="Search the journal" aria-label="Search the journal"></div>
+<div class="search"><span data-icon="search"></span><input type="search" id="query" autocomplete="off" placeholder="Search the journal" aria-label="Search the journal"></div>
 <button class="quiet" id="fold" aria-label="Collapse all groups">Collapse all</button>
 <button class="quiet" id="copy"><span data-icon="link"></span>Copy link</button>
 </div>
@@ -783,13 +783,22 @@ $('login').onsubmit=async e=>{
  const shortPassword=[...$('password').value].length<15
  await signIn($('password').value)
  const section=new URLSearchParams(location.search).get('section')
+ $('query').value=''
  const selected=startFolds(section)
  $('password').value='';$('login').reset()
  $('lobby').hidden=$('publicTools').hidden=true;$('desk').hidden=$('userTools').hidden=false
  $('sync').textContent='Up to date';lastTouch=Date.now();render()
  if(shortPassword)toast('This password is short. Ask the journal owner to replace it with a long, randomly generated password.')
  if(selected)$('rows').querySelector('.sectionRow[data-group="'+CSS.escape(selected)+'"]')?.scrollIntoView({block:'center'})
- if(new URLSearchParams(location.search).get('tool')==='calculator')openCalc()
+ const calculator=new URLSearchParams(location.search).get('tool')==='calculator'
+ if(calculator)openCalc()
+ // Direct links target this visit only. Back and reload return to the outline.
+ if(section||calculator){
+  const url=new URL(location.href)
+  url.searchParams.delete('section')
+  if(calculator)url.searchParams.delete('tool')
+  history.replaceState(history.state,'',url)
+ }
  }catch(err){warn('error',err.status?err.message:'Could not unlock the journal. Check your connection and try again.');$('password').select()}
  finally{busy=false;$('unlock').disabled=false;$('unlock').textContent='Unlock journal'}
 }
@@ -1951,7 +1960,7 @@ async function restoreItem(record){
  try{
   await commitSharedChange(data=>record.messages?restoreChat(data,record):restoreProjectItem(data,record))
   if(record.kind==='code')codeOpen.add(parentOf(record.group)).add(record.group)
-  if(record.kind==='entry'&&!!record.entry.archived===archived)revealGroup(activeFolds(),record.entry.group)
+  if(archived&&record.kind==='entry'&&record.entry.archived)revealGroup(activeFolds(),record.entry.group)
   if(fromTrash)warn('trashStatus','Restored to its original location.')
   if($('notePanel').open)trashNotice('Restored.')
   $('sync').textContent='Up to date'
@@ -2020,7 +2029,18 @@ function requestCodeRemoval(group,file){
  })
 }
 
-function clearSearch(){$('query').value='';searchFolded.clear();render()}
+// Reset on navigation only. An ordinary render (sync, drag, checkbox) keeps manual folds.
+function showList(){
+ $('query').value='';searchFolded.clear()
+ if(!archived)startFolds()
+ render()
+}
+// A preview or confirmation can be stacked above another dialog.
+for(const panel of document.querySelectorAll('dialog:not(#pause)')){
+ panel.addEventListener('close',()=>{
+  if(book&&!archived&&!document.querySelector('dialog[open]:not(#pause)'))showList()
+ })
+}
 $('rows').onclick=e=>{
  const btn=e.target.closest('button');if(!btn||busy)return
  if(groupControl(btn))return
@@ -2041,9 +2061,12 @@ $('rows').onchange=e=>{
  const r=book.entries.find(r=>r.id===ck.closest('tr').dataset.id)
  if(r){ck.nextElementSibling.textContent=ck.checked?'Yes':'No';quick(r,{verified:ck.checked})}
 }
-$('query').oninput=()=>{searchFolded.clear();render()}
-$('archived').onclick=()=>{archived=!archived;clearSearch();scrollTo(0,0)}
-$('clear').onclick=clearSearch
+$('query').oninput=()=>{
+ if(!$('query').value.trim())return showList()
+ searchFolded.clear();render()
+}
+$('archived').onclick=()=>{archived=!archived;showList();scrollTo(0,0)}
+$('clear').onclick=showList
 function closePreview(){if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null}$('fileBody').replaceChildren();$('download').removeAttribute('href')}
 $('viewer').onclose=closePreview;$('closePreview').onclick=()=>$('viewer').close()
 let viewId=0
@@ -2147,9 +2170,9 @@ async function save(toggle){
  await persist(id,oldRev,next,toggle)
  dirty=false;$('editor').close()
  const saved=book.entries.find(r=>r.id===id)
- archived=saved.archived
- revealGroup(viewFolds(),saved.group)
- clearSearch()
+ archived=!!saved.archived
+ // On return to the journal the editor's close event restores the outline.
+ if(archived){revealGroup(archiveFolded,saved.group);showList()}
  $('sync').textContent='Up to date';toast(toggle?(archived?'Moved to archive':'Entry restored'):'Saved to the shared journal')
  }catch(err){warn('editError',err.status||err.name==='Error'?err.message:'Unable to save. Keep this window open and try again.');$('editError').scrollIntoView({block:'center'})}
  finally{for(const n of controls)n.disabled=false;busy=false;$('save').textContent='Save changes';showFiles()}
