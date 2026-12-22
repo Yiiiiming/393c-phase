@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5YD+qffhBCE+pP7po+ZVyZcXjxMKtyGdiPBg8hNEZJ0=' 'sha256-UIE6qimzCIjSjVjvBqXS2sMnPKRz++Lb4/pOYg/Nr9k=' 'sha256-5GaU1lHkCCzcE5NYqqDcouIQlrKdW/nDY21VF+DyUr4='; frame-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PoUB16UAeDgQmuO1/urUiWBz3ORo97MNMO0CF/tKkUk=' 'sha256-UIE6qimzCIjSjVjvBqXS2sMnPKRz++Lb4/pOYg/Nr9k=' 'sha256-5GaU1lHkCCzcE5NYqqDcouIQlrKdW/nDY21VF+DyUr4='; frame-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Graphon · Research journal</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23135449'/%3E%3Cpath d='M5 5h10v10H5zM17 17h10v10H17z' fill='%23eff5e5'/%3E%3Cpath d='M17 5h10v10H17zM5 17h10v10H5z' fill='%2379b8a9'/%3E%3C/svg%3E">
 <style>:root{--bg:#f7f9f7;--paper:#fff;--ink:#142e2b;--accent:#15594d;--line:#dce4e0;--muted:#546963;--lite:#ecf3ef;--serif:Georgia,'Times New Roman',serif;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);font-size:16px;background:var(--bg)}
@@ -360,6 +360,8 @@ th .mover{margin-left:-2px;justify-content:flex-start;white-space:nowrap;font-si
 .trashTop{padding:16px 24px 10px}
 #trashList{overflow:auto;overscroll-behavior:contain;padding:0 24px 14px}
 .trashRow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:15px 0}
+.trashActions{display:flex;gap:8px;align-items:center;justify-content:flex-end}
+@media(max-width:530px){.trashRow{grid-template-columns:minmax(0,1fr)}.trashActions{justify-content:flex-start}}
 .trashRow+.trashRow{border-top:1px solid var(--line)}
 .trashRow div{display:grid;line-height:1.45;gap:3px;overflow-wrap:anywhere}
 .trashRow small{color:var(--muted);font-size:.81rem}
@@ -494,7 +496,7 @@ body:has(#calculator[open]){overflow:hidden}
 </div>
 <div class="tablewrap">
 <table aria-label="Research entries by chapter and subchapter"><thead><tr id="columns"></tr></thead><tbody id="rows"></tbody></table>
-<div hidden id="empty"><div data-icon="search"></div><h3>No matching entries</h3><button class="link" id="clear">Clear filters</button></div>
+<div hidden id="empty"><div data-icon="search"></div><h3 id="emptyTitle">No matching entries</h3><button class="link" id="clear">Clear filters</button></div>
 </div>
 <section id="codeArea" aria-labelledby="codeTitle" hidden>
 <div class="codeHeading"><h2 id="codeTitle">Code</h2><span id="codeTotals"></span><span class="spacer"></span>
@@ -888,7 +890,82 @@ const fields={title:'Content',credit:'Written by',docs:'Documents',verified:'Ver
 const journalFolded=new Set(),archiveFolded=new Set(),searchFolded=new Set()
 const viewFolds=(inArchive=archived)=>inArchive?archiveFolded:journalFolded
 const activeFolds=()=>$('query').value.trim()?searchFolded:viewFolds()
-const allFolded=()=>regionOrder(book.groupOrder).every(k=>
+// Keep stable IDs in the layout for links and restoration. Only live headings
+// are selectable. Each trashed subtree owns its entries and code references.
+const isHeadingItem=r=>r.kind==='chapter'||r.kind==='subchapter'
+const inChapterTrash=(id,data=book)=>(data?.chapterTrash||[]).some(t=>t.target===id||t.target===parentOf(id))
+const liveRoots=(data=book)=>regionOrder(data.groupOrder).filter(id=>!inChapterTrash(id,data))
+const liveLeaves=(root,data=book)=>leafOrder(root,data.groupOrder).filter(id=>!inChapterTrash(id,data))
+const liveSubs=(root,data=book)=>liveLeaves(root,data).filter(id=>id!==root)
+const destinations=(data=book)=>data.groupOrder.filter(id=>!inChapterTrash(id,data))
+function entryFiles(entry){
+ return [...(entry.files||[]),...notesFor(entry).flatMap(note=>note.files||[])]
+}
+function headingSnapshot(data,target){
+ const top=isArea(target)
+ if(inChapterTrash(target,data)||!(top?liveRoots(data):destinations(data)).includes(target))
+  throw Error('This heading is no longer in the journal.')
+ const groups=(top?liveLeaves(target,data):[target]).map(id=>({id,title:nameOf(id)}))
+ const ids=new Set(groups.map(g=>g.id))
+ const entries=data.entries.flatMap((entry,index)=>ids.has(entry.group)?[{entry,index}]:[])
+ const modules=Object.fromEntries(groups.filter(g=>data.codeModules?.[g.id]).map(g=>[g.id,data.codeModules[g.id]]))
+ return {kind:top?'chapter':'subchapter',target,title:nameOf(target),
+  parentTitle:top?'':areaTitle(parentOf(target)),groups,entries,modules}
+}
+function headingSummary(r){
+ const count=(n,s,plural=s+'s')=>n+' '+(n===1?s:plural)
+ const files=r.entries.reduce((n,x)=>n+entryFiles(x.entry).length,0)+Object.values(r.modules).flat().length
+ const archivedCount=r.entries.filter(x=>x.entry.archived).length
+ const parts=r.kind==='chapter'?[count(r.groups.filter(g=>g.id!==r.target).length,'subchapter')]:[]
+ parts.push(count(r.entries.length,'entry','entries')+(archivedCount?' ('+archivedCount+' archived)':''),count(files,'file'))
+ return parts.join(' · ')
+}
+function moveHeading(data,snapshot,record){
+ const current=headingSnapshot(data,snapshot.target)
+ if(JSON.stringify(current)!==JSON.stringify(snapshot))throw Error('The contents changed. Reopen the editor and review them before moving to Trash.')
+ const ids=new Set(snapshot.groups.map(g=>g.id))
+ const codeModules={...data.codeModules}
+ for(const id of ids)delete codeModules[id]
+ return {...data,entries:data.entries.filter(r=>!ids.has(r.group)),codeModules,chapterTrash:[record,...(data.chapterTrash||[])]}
+}
+function restoreHeading(data,record){
+ const bin=data.chapterTrash||[],id=record.target
+ if(JSON.stringify(bin.find(r=>r.id===record.id))!==JSON.stringify(record))
+  throw Error('This item changed or has already been restored.')
+ const top=record.kind==='chapter',parent=parentOf(id)
+ if(!top&&inChapterTrash(parent,data))throw Error('Restore the parent chapter first.')
+ const peers=top?liveRoots(data):liveSubs(parent,data)
+ if(peers.some(key=>sameChapterName(nameOf(key),record.title)))
+  throw Error('A '+record.kind+' with this title already exists. Rename it before restoring.')
+ const entries=data.entries.slice(),codeModules={...data.codeModules}
+ const ids=new Set(entries.map(r=>r.id))
+ for(const {entry,index} of record.entries){
+  if(ids.has(entry.id))throw Error('An entry with this ID already exists. No changes were made.')
+  entries.splice(index,0,{...entry,rev:(entry.rev||0)+1})
+ }
+ for(const [key,list] of Object.entries(record.modules)){
+  if(codeModules[key]?.length)throw Error('Files at this location changed. No changes were made.')
+  codeModules[key]=list
+ }
+ return {...data,entries,codeModules,chapterTrash:bin.filter(r=>r.id!==record.id)}
+}
+function requestHeadingRemoval(){
+ const snapshot=headingSnapshot(book,renaming.id)
+ const kind=kinds[snapshot.kind]
+ const record={...snapshot,id:uid(),deletedBy:auth.actor,deletedAt:new Date().toISOString()}
+ const message=headingSummary(snapshot)+'. This '+snapshot.kind+' and its contents will move to the shared Trash together.'+
+  (dirty?' Unsaved title changes will be discarded.':'')
+ askTrash(snapshot.title,message,async()=>{
+  await commitSharedChange(data=>moveHeading(data,snapshot,record))
+  dirty=false;$('editor').close();toast(kind+' moved to Trash.')
+ })
+}
+function sameChapterName(a,b){
+ const normalize=s=>s.trim().normalize('NFKC').replace(/\s+/g,' ').toLowerCase()
+ return normalize(a)===normalize(b)
+}
+
+const allFolded=()=>liveRoots().every(k=>
  (archived&&!book.entries.some(r=>r.archived&&parentOf(r.group)===k))||viewFolds().has(k))
 let dragging=null,dragFrame=0,ghost=null,clickFence=0
 async function layoutFor(session){
@@ -981,8 +1058,8 @@ function roman(n){
 }
 function areaLabel(g){
  const root=parentOf(g)
- if(root===g)return roman(regionOrder(book.groupOrder).indexOf(g)+1)
- const list=book?subOrder(root):branches[root]||[]
+ if(root===g)return roman(liveRoots().indexOf(g)+1)
+ const list=book?liveSubs(root):branches[root]||[]
  return String(list.indexOf(g)+1).padStart(2,'0')
 }
 
@@ -998,15 +1075,15 @@ function startFolds(section){
  if(!section)return null
  if(section==='III'||section==='IV')section=section==='III'?'10':'06'
  // Old section 05 links cover the whole second area.
- if(section==='05'){
+ if(section==='05'&&!inChapterTrash('b')){
   journalFolded.add('a')
   for(const g of leafOrder('b'))journalFolded.delete(g)
   return 'b'
  }
- const selected=book.groupOrder.find(g=>displayGroup(g)===section||
+ const selected=destinations().find(g=>displayGroup(g)===section||
    (branches[parentOf(g)]?.includes(g)&&(parentOf(g)==='a'?'01-':'05-')+String(branches[parentOf(g)].indexOf(g)+1).padStart(2,'0')===section))
  if(selected){
-  for(const area of regionOrder(book.groupOrder))if(area!==parentOf(selected))journalFolded.add(area)
+  for(const area of liveRoots())if(area!==parentOf(selected))journalFolded.add(area)
   revealGroup(journalFolded,selected)
  }
  return selected
@@ -1068,13 +1145,13 @@ function fullGroupName(id){
  return (parent===id?'':areaTitle(parent)+' · ')+(groupInfo(id)?.title||'')
 }
 function chapterOptions(){
- return regionOrder(book.groupOrder).map(a=>'<option value="'+esc(a)+'">'+areaLabel(a)+' · '+esc(areaTitle(a))+'</option>').join('')
+ return liveRoots().map(a=>'<option value="'+esc(a)+'">'+areaLabel(a)+' · '+esc(areaTitle(a))+'</option>').join('')
 }
 function groupOptions(){
- return regionOrder(book.groupOrder).map(area=>{
+ return liveRoots().map(area=>{
   const title=areaLabel(area)+' · '+esc(areaTitle(area))
   const direct=branches[area]?'':'<option value="'+esc(area)+'">'+title+'</option>'
-  const children=subOrder(area)
+  const children=liveSubs(area)
   if(!children.length)return direct
   return '<optgroup label="'+title+'">'+direct+children.map(g=>
    '<option value="'+esc(g)+'">'+areaLabel(area)+'.'+areaLabel(g)+' · '+esc(groupInfo(g).title)+'</option>'
@@ -1083,8 +1160,8 @@ function groupOptions(){
 }
 
 function groupedOrder(kind,group){
- if(kind==='area')return regionOrder(book.groupOrder)
- return subOrder(parentOf(group))
+ if(kind==='area')return liveRoots()
+ return liveSubs(parentOf(group))
 }
 function moveSection(kind,id,before,order){
  const area=parentOf(id)
@@ -1111,14 +1188,15 @@ function groupHeading(id,count,closed,searching){
 }
 function renderGroups(scope,query,terms,folded){
  let html='',visible=0
- for(const area of regionOrder(book.groupOrder)){
-  const groups=leafOrder(area).map(group=>({
+ for(const area of liveRoots()){
+  const groups=liveLeaves(area).map(group=>({
    group,matches:scope.filter(r=>r.group===group&&(!query||matchesEntry(r,groupInfo(group),terms)))
   })).filter(x=>x.matches.length||(!query&&!archived))
-  if(!groups.length)continue
+  if(!groups.length&&(query||archived))continue
   visible++
   html+=groupHeading(area,groups.reduce((n,x)=>n+x.matches.length,0),folded.has(area),!!query)
   if(folded.has(area))continue
+  if(!groups.length)html+='<tr class="emptyGroup"><td colspan="'+(book.columnOrder.length+2)+'">Use + to create a subchapter.</td></tr>'
   for(const {group,matches} of groups){
    if(group!==area){
     const closed=folded.has(group)
@@ -1161,6 +1239,9 @@ function render(){
  const {html,visible}=renderGroups(scope,query,terms,folded)
  $('rows').innerHTML=html
  $('empty').hidden=!!visible
+ const noChapters=!liveRoots().length&&!archived&&!query
+ $('emptyTitle').textContent=noChapters?'Use New to create a chapter or restore one from Trash.':'No matching entries'
+ $('clear').hidden=noChapters
  const all=allFolded()
  $('fold').hidden=!!query||!visible
  $('fold').textContent=all?'Expand all':'Collapse all'
@@ -1172,7 +1253,7 @@ function render(){
 $('fold').onclick=()=>{
  const all=allFolded(),folded=viewFolds()
  folded.clear()
- if(!all)for(const k of [...book.groupOrder,...regionOrder(book.groupOrder)])folded.add(k)
+ if(!all)for(const k of [...book.groupOrder,...liveRoots()])folded.add(k)
  render()
 }
 function groupControl(btn){
@@ -1187,7 +1268,10 @@ function groupControl(btn){
   $('rows').querySelector('tr[data-group="'+CSS.escape(id)+'"] '+selector)?.focus({preventScroll:true})
   return true
  }
- if(btn.hasAttribute('data-add')){edit(null,branches[id]?leafOrder(id)[0]:id);return true}
+ if(btn.hasAttribute('data-add')){
+  const where=branches[id]?liveLeaves(id)[0]:id
+  edit(null,where,null,where?null:id);return true
+ }
  return !!btn.dataset.move
 }
 function retainSources(current,credit){
@@ -1305,7 +1389,7 @@ async function commitMove(kind,id,{group,before},refocus=false){
  if(busy)return
  let changed={...book}
  if(kind==='row'){
-  if(!book.groupOrder.includes(group))return
+  if(!destinations().includes(group))return
   const entries=moveJournalRow(book.entries,id,group,before)
   if(entries===book.entries)return
   const source=book.entries.find(r=>r.id===id)
@@ -1357,7 +1441,7 @@ function calcError(run){
  $('calcRetry').hidden=false
 }
 async function openCalc(id='g3'){
- if(!auth||pause.open||!isCalcGroup(id)||!groupInfo(id))return
+ if(!auth||pause.open||!isCalcGroup(id)||!groupInfo(id)||inChapterTrash(id))return
  calcGroup=id
  const second=id==='g8'
  disposeCalc()
@@ -1787,11 +1871,11 @@ function renderCode(){
  const query=$('codeFind').value.trim().toLowerCase(),terms=query.split(/\s+/)
  const groups=$('codeGroups')
  let html='',total=0,found=0
- for(const region of regionOrder(book.groupOrder)){
+ for(const region of liveRoots()){
   let body='',n=0
-  const nested=!!branches[region]||subOrder(region).length>0
+  const nested=!!branches[region]||liveSubs(region).length>0
   const container=branches[region]?region:'parent-'+region
-  for(const group of leafOrder(region)){
+  for(const group of liveLeaves(region)){
    const g=groupInfo(group),files=codeFiles(group)
    total+=files.length
    const items=files.map((f,i)=>[f,i]).filter(([f])=>{
@@ -1837,7 +1921,7 @@ async function getSourceZip(items){
 }
 async function exportCode(g){
  if(codeBusy||busy)return
- const groups=g?[g]:book.groupOrder
+ const groups=g?[g]:destinations()
  const items=groups.flatMap(id=>{
   const prefix=g?'':'module-'+displayGroup(id)+'/'
   return codeFiles(id).map(file=>({prefix,path:prefix+codePath(file),file}))
@@ -1873,7 +1957,7 @@ function editFiles(list,add,remove){
  return [...add,...list]
 }
 async function updateCode(g,files,remove){
- if(busy||codeBusy||!book.groupOrder.includes(g))return
+ if(busy||codeBusy||!destinations().includes(g))return
  if(remove)return requestCodeRemoval(g,remove)
  const pending=[]
  warn('codeStatus')
@@ -1888,6 +1972,7 @@ async function updateCode(g,files,remove){
   editFiles(codeFiles(g),pending,remove)
   const next=await uploadFiles(pending,button)
   for(let a=0;a<3;a++){
+   if(!destinations().includes(g))throw Error('Restore the chapter or subchapter before adding files.')
    const list=editFiles(codeFiles(g),next,remove)
    const data={...book,codeModules:{...book.codeModules,[g]:list}}
    try{await writeBook(data,version);break}
@@ -1966,6 +2051,8 @@ function trashProjectItem(data,item){
 function restoreProjectItem(data,item){
  const bin=data.projectTrash||[]
  if(JSON.stringify(bin.find(r=>r.id===item.id))!==JSON.stringify(item))throw Error('This item changed or was already restored.')
+ const target=item.kind==='entry'?item.entry.group:item.kind==='code'?item.group:null
+ if(target&&inChapterTrash(target,data))throw Error('Restore the containing chapter or subchapter first.')
  const result={...data,projectTrash:bin.filter(r=>r.id!==item.id)}
  if(item.kind==='entry'){
   const r=item.entry
@@ -1990,7 +2077,39 @@ function restoreProjectItem(data,item){
  }else throw Error('Unexpected item.')
  return result
 }
+function trashFile(record){
+ if(isHeadingItem(record))return null
+ const files=record.messages?record.messages.flatMap(m=>m.files||[]):record.kind==='entry'?entryFiles(record.entry):[record.file]
+ return files.length===1?files[0]:null
+}
+async function downloadTrashFile(record){
+ const f=trashFile(record)
+ if(!f||busy)return
+ busy=true
+ $('trashList').inert=true;warn('trashStatus','Preparing download…')
+ try{
+  const raw=await fileBytes(f)
+  if(!auth)return
+  if(f.size!=null&&raw.byteLength!==f.size)throw Error('Unexpected file size.')
+  const url=URL.createObjectURL(new Blob([raw],{type:'application/octet-stream'}))
+  const a=document.createElement('a')
+  try{
+   a.download=(f.name||f.path||'download').split(/[\\/]/).pop()||'download'
+   a.href=url;document.body.append(a);a.click()
+  }finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+  warn('trashStatus','Download started. The item is still in Trash.')
+ }catch{
+  if(auth)warn('trashStatus','Could not download the file. Please try again.')
+ }finally{busy=false;$('trashList').inert=false}
+}
+
 function trashDetails(record){
+ if(isHeadingItem(record)){
+  const title=(record.parentTitle?record.parentTitle+' · ':'')+record.title
+  const type=kinds[record.kind]+' · '+headingSummary(record)
+  const search=[...record.groups.map(g=>g.title),...record.entries.flatMap(x=>[x.entry.title,...entryFiles(x.entry).map(f=>f.name)]),...Object.values(record.modules).flat().map(codePath)].join(' ')
+  return {title,type,search}
+ }
  if(record.messages){
   const [m,...replies]=record.messages
   const kind=m.source==='Email'?'Email excerpt':m.parent?'Reply':'Message'
@@ -2010,7 +2129,7 @@ function trashNotice(message='',item=null){
 }
 function renderTrash(){
  const query=$('trashSearch').value.trim().toLowerCase()
- const records=[...(book.chatTrash||[]),...(book.projectTrash||[])].sort((a,b)=>Date.parse(b.deletedAt)-Date.parse(a.deletedAt))
+ const records=[...(book.chapterTrash||[]),...(book.chatTrash||[]),...(book.projectTrash||[])].sort((a,b)=>Date.parse(b.deletedAt)-Date.parse(a.deletedAt))
  trashRows=records.filter(r=>{
   if(!query)return true
   const {title,type,search}=trashDetails(r)
@@ -2018,9 +2137,11 @@ function renderTrash(){
  })
  $('trashCount').textContent=records.length
  $('trashList').innerHTML=trashRows.map((r,i)=>{
-  const {title,type}=trashDetails(r)
+  const {title,type}=trashDetails(r),file=trashFile(r)
   return '<article class="trashRow"><div><small>'+esc(type)+'</small><strong dir="auto">'+esc(title)+'</strong><small>'+esc(r.deletedBy)+' · '+esc(noteDate(r.deletedAt))+'</small></div>'+
-   '<button type="button" class="quiet" data-restore="'+i+'" aria-label="Restore '+esc(title)+'">Restore</button></article>'
+   '<span class="trashActions">'+
+   (file?'<button type="button" class="quiet" data-download="'+i+'" aria-label="Download '+esc(file.name||file.path)+'">Download</button>':'')+
+   '<button type="button" class="quiet" data-restore="'+i+'" aria-label="Restore '+esc(title)+'">Restore</button></span></article>'
  }).join('')||'<p class="notesEmpty">'+(query?'No matching items.':'Trash is empty.')+'</p>'
 }
 function showTrash(){
@@ -2034,8 +2155,10 @@ $('closeTrash').onclick=()=>{if(!busy)$('trashDialog').close()}
 $('trashDialog').oncancel=e=>{if(busy)e.preventDefault()}
 $('trashDialog').onclose=()=>{trashRows=[];$('trashList').replaceChildren();$('trashSearch').value=''}
 $('trashList').onclick=e=>{
+ const file=e.target.closest('[data-download]')
+ if(file)return downloadTrashFile(trashRows[+file.dataset.download])
  const b=e.target.closest('[data-restore]')
- if(b&&!busy)restoreItem(trashRows[+b.dataset.restore])
+ if(b&&!busy)return restoreItem(trashRows[+b.dataset.restore])
 }
 $('undoChat').onclick=()=>{if(lastRemoved&&!busy)restoreItem(lastRemoved)}
 async function restoreItem(record){
@@ -2043,7 +2166,7 @@ async function restoreItem(record){
  busy=true
  if(fromTrash){$('trashList').inert=true;warn('trashStatus','Restoring…')}
  try{
-  await commitSharedChange(data=>record.messages?restoreChat(data,record):restoreProjectItem(data,record))
+  await commitSharedChange(data=>isHeadingItem(record)?restoreHeading(data,record):record.messages?restoreChat(data,record):restoreProjectItem(data,record))
   if(record.kind==='code')codeOpen.add(parentOf(record.group)).add(record.group)
   if(archived&&record.kind==='entry'&&record.entry.archived)revealGroup(activeFolds(),record.entry.group)
   if(fromTrash)warn('trashStatus','Restored to its original location.')
@@ -2097,6 +2220,7 @@ function requestChatRemoval(m){
  })
 }
 $('deleteEntry').onclick=()=>{
+ if(renaming&&!busy)return requestHeadingRemoval()
  const index=book.entries.findIndex(r=>r.id===editing),entry=book.entries[index]
  if(!entry||busy)return
  const record={kind:'entry',id:uid(),entry,index,deletedBy:auth.actor,deletedAt:new Date().toISOString()}
@@ -2229,6 +2353,8 @@ function syncKindFields(){
  $('chapterName').required=!entry
  $('chapterParent').disabled=!sub
  $('chapterParent').required=sub
+ $('makeSubchapter').disabled=!liveRoots().length
+ $('makeEntry').disabled=!destinations().length
 }
 function setKind(kind){
  if(busy||editing&&kind!=='entry')return
@@ -2249,13 +2375,12 @@ for(const [kind,name] of Object.entries(kinds))$('make'+name).onclick=()=>{
 }
 $('group').onchange=()=>{$('chapterParent').value=parentOf($('group').value)}
 function changeChapter(id,parent,title){
- const order=book.groupOrder.slice(),roots=regionOrder(order)
+ const order=book.groupOrder.slice(),roots=liveRoots()
  if(parent!==null&&!roots.includes(parent))throw Error('Select a parent chapter.')
- const siblings=parent===null?roots:subOrder(parent,order)
- const normalize=s=>s.trim().normalize('NFKC').replace(/\s+/g,' ').toLowerCase()
+ const siblings=parent===null?roots:liveSubs(parent)
  if(renaming&&(!siblings.includes(id)||nameOf(id)!==renaming.original))
   throw Error('Another editor changed this title. Cancel and reopen it to review the new title.')
- if(siblings.some(key=>key!==id&&normalize(nameOf(key))===normalize(title)))
+ if(siblings.some(key=>key!==id&&sameChapterName(nameOf(key),title)))
   throw Error('This '+(parent===null?'chapter':'subchapter')+' title is already in use.')
  if(renaming){
   // Built-in headings are supplied by the read-only layout. Store their titles in the shared book.
@@ -2308,20 +2433,25 @@ async function saveChapter(){
  }
 }
 
-function edit(r,group,renameId=null){
+function edit(r,group,renameId=null,emptyParent=null){
  renaming=renameId?{id:renameId,original:nameOf(renameId)}:null
  editing=r?.id||null;oldRev=r?.rev||0;files=(r?.files||[]).slice();dirty=false
  $('editForm').reset();$('edTitle').textContent=r?'Edit entry':'New entry'
  $('group').innerHTML=groupOptions()
- $('group').value=r?.group||group||book.groupOrder[0]
+ $('group').value=r?.group||group||destinations()[0]||''
  $('chapterName').value=renaming?.original||''
  $('createKind').hidden=!!r||!!renaming
  $('chapterParent').innerHTML=chapterOptions()
- $('chapterParent').value=parentOf($('group').value)
- setKind(renaming?(isArea(renameId)?'chapter':'subchapter'):'entry')
+ $('chapterParent').value=emptyParent||parentOf($('group').value)||liveRoots()[0]||''
+ const initial=emptyParent?'subchapter':!liveRoots().length?'chapter':!destinations().length?'subchapter':'entry'
+ setKind(renaming?(isArea(renameId)?'chapter':'subchapter'):initial)
  $('title').value=r?.title||'';$('notes').value=r?.notes||'';$('verified').checked=r?confirmed(r):false
  document.querySelectorAll('#people input').forEach(i=>i.checked=!!r&&tags(r).includes(i.value))
- $('deleteEntry').hidden=!r;$('archive').hidden=!r;$('archive').textContent=r?.archived?'Restore':'Archive'
+ const deleteButton=$('deleteEntry'),what=renaming?createKind:'entry'
+ deleteButton.hidden=!r&&!renaming
+ deleteButton.title='Move '+what+' to Trash'
+ deleteButton.setAttribute('aria-label',deleteButton.title)
+ $('archive').hidden=!r;$('archive').textContent=r?.archived?'Restore':'Archive'
  $('past').hidden=!r?.updated;$('past').open=false
  $('changes').innerHTML=(r?.updated?[r,...(r.history||[])]:[]).map(x=>'<div>'+esc(x.by||'Initial record')+(x.updated?' · '+esc(new Date(x.updated).toLocaleString()):'')+' · '+esc(x.title)+(x.group?' · '+esc(fullGroupName(x.group)):'')+' · '+esc(tags(x).join(' + ')||'Unassigned')+' · '+(confirmed(x)?'Verified':'Not verified')+'</div>').join('')
  warn('editError');showFiles();$('editor').showModal();$('editor').scrollTop=0
@@ -2401,7 +2531,9 @@ async function changeEntry(id,update){
   const current=data.entries.find(x=>x.id===id)
   if(!current&&(data.projectTrash||[]).some(r=>r.kind==='entry'&&r.entry.id===id))
    throw Error('This entry is in Trash. Restore it before editing.')
+  if(!current&&data.chapterTrash?.some(t=>t.entries.some(x=>x.entry.id===id)))throw Error('This entry is in Trash. Restore its chapter or subchapter first.')
   const entry=update(current)
+  if(!destinations(data).includes(entry.group))throw Error('Restore the destination from Trash or select another chapter or subchapter.')
   const changed={...data,entries:current?data.entries.map(x=>x.id===id?entry:x):[entry,...data.entries]}
   try{
    await writeBook(keepDetached(changed,current,entry,'entry'),v);return
