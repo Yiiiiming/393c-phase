@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oyRZyT6/EqjyWJfp/HtWQJCVF6MDNYdXAH8qkfAjg1Y=' 'sha256-UIE6qimzCIjSjVjvBqXS2sMnPKRz++Lb4/pOYg/Nr9k=' 'sha256-5GaU1lHkCCzcE5NYqqDcouIQlrKdW/nDY21VF+DyUr4='; frame-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5YD+qffhBCE+pP7po+ZVyZcXjxMKtyGdiPBg8hNEZJ0=' 'sha256-UIE6qimzCIjSjVjvBqXS2sMnPKRz++Lb4/pOYg/Nr9k=' 'sha256-5GaU1lHkCCzcE5NYqqDcouIQlrKdW/nDY21VF+DyUr4='; frame-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Graphon · Research journal</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23135449'/%3E%3Cpath d='M5 5h10v10H5zM17 17h10v10H17z' fill='%23eff5e5'/%3E%3Cpath d='M17 5h10v10H17zM5 17h10v10H5z' fill='%2379b8a9'/%3E%3C/svg%3E">
 <style>:root{--bg:#f7f9f7;--paper:#fff;--ink:#142e2b;--accent:#15594d;--line:#dce4e0;--muted:#546963;--lite:#ecf3ef;--serif:Georgia,'Times New Roman',serif;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);font-size:16px;background:var(--bg)}
@@ -71,6 +71,7 @@ th .mover{margin-left:-2px;justify-content:flex-start;white-space:nowrap;font-si
 .question{display:block;margin-top:3px;color:#4d685e;font-size:.89rem;line-height:1.45;font-weight:400}
 [aria-expanded=false] .question{display:none}
 .foldBtn[aria-expanded=false] svg{transform:rotate(-90deg)}
+.renameHeading svg{width:16px;height:16px}
 .sectionRow .iconOnly:hover{background:#daeae1}
 .emptyGroup td{color:var(--muted);font-size:.9rem;padding:18px 52px}
 .choice{gap:6px;padding:5px 8px;font-size:.875rem;color:#52655c}
@@ -412,11 +413,12 @@ body:has(#calculator[open]){overflow:hidden}
  .calcOpen{margin-right:4px;padding:6px 8px;gap:5px}
 }
 @media(max-width:580px){
- .sectionBody:has(.calcOpen){display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:start}
+ .sectionBody:has(.calcOpen){display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:start}
  .sectionBody:has(.calcOpen) .sectionName{grid-column:1;grid-row:1}
- .sectionBody:has(.calcOpen) .groupAdd{grid-column:2;grid-row:1}
- .sectionBody:has(.calcOpen) .foldBtn{grid-column:3;grid-row:1}
- .calcOpen{grid-column:1;grid-row:2;justify-self:start;margin:7px 0 0 24px;padding:7px 11px;}
+ .sectionBody:has(.calcOpen) .renameHeading{grid-column:2;grid-row:1}
+ .sectionBody:has(.calcOpen) .groupAdd{grid-column:3;grid-row:1}
+ .sectionBody:has(.calcOpen) .foldBtn{grid-column:4;grid-row:1}
+ .calcOpen{grid-column:1/-1;grid-row:2;justify-self:start;margin:7px 0 0 24px;padding:7px 11px;}
  #calcSection{display:none}
 }
 /* The same chapters organize the journal, archive and source files. */
@@ -496,7 +498,7 @@ body:has(#calculator[open]){overflow:hidden}
 </div>
 <section id="codeArea" aria-labelledby="codeTitle" hidden>
 <div class="codeHeading"><h2 id="codeTitle">Code</h2><span id="codeTotals"></span><span class="spacer"></span>
-<input type="search" id="codeFind" aria-label="Search code files" placeholder="Find a file or folder" autocomplete="off">
+<input type="search" id="codeFind" aria-label="Search code by file, folder, chapter or subchapter" placeholder="Find files or chapters" autocomplete="off">
 <button type="button" class="quiet" id="codeAll">Download all</button></div>
 <input type="file" id="addCode" multiple hidden>
 <div id="codeGroups"></div><p id="codeStatus" role="status" hidden></p>
@@ -851,7 +853,7 @@ function fileButtons(r){
 function moveJournalRow(entries, id, toGroup, beforeId = null) {
   if (![id, toGroup].every(s => typeof s === 'string' && s.trim()) ||
       (beforeId !== null && !(typeof beforeId === 'string' && beforeId.trim())))
-    throw Error('Invalid entry or group.')
+    throw Error('Invalid entry, chapter or subchapter.')
   const row = entries.find(r => r.id === id)
   if (!row || row.archived || new Set(entries.map(r => r.id)).size !== entries.length)
     throw Error('The entry has changed. Refresh the journal and try again.')
@@ -946,7 +948,11 @@ async function withLayout(data,session){
  }
  return unpackAreas(data,session)
 }
-const groupInfo=id=>auth.layout.find(g=>g.id===id)||book?.chapters?.find(g=>g.id===id)
+function groupInfo(id){
+ const g=auth.layout.find(item=>item.id===id)||book?.chapters?.find(item=>item.id===id)
+ const title=book?.chapterTitles?.[id]
+ return g&&title?{...g,title,previousTitle:undefined}:g
+}
 const displayGroup=id=>{const n=auth.layout.findIndex(g=>g.id===id);return n<0?(id==='g10'?'10':id):String(n+1).padStart(2,'0')}
 const members=(entries,group)=>entries.filter(r=>!r.archived&&r.group===group)
 const grip='<svg viewBox="0 0 16 20" width="16" height="20" fill="currentColor" aria-hidden="true">'+[4,10,16].map(y=>'<circle cx="5" cy="'+y+'" r="1.45"/><circle cx="11" cy="'+y+'" r="1.45"/>').join('')+'</svg>'
@@ -963,7 +969,7 @@ function renderHeader(){
 const branches={a:['g1','g2','g3','g4'],b:['g5','g7','g8','g9']}
 const parentOf=g=>branches.a.includes(g)?'a':branches.b.includes(g)?'b':g?.split('_')[0]
 const regionOrder=order=>[...new Set(order.map(parentOf))]
-const areaTitle=k=>k==='a'?auth.areaTitle:k==='b'?auth.cuspTitle:groupInfo(k).title
+const areaTitle=k=>book.chapterTitles?.[k]??(k==='a'?auth.areaTitle:k==='b'?auth.cuspTitle:groupInfo(k).title)
 const leafOrder=(k,order=book.groupOrder)=>order.filter(g=>parentOf(g)===k)
 const subOrder=(k,order=book.groupOrder)=>leafOrder(k,order).filter(g=>g!==k)
 function roman(n){
@@ -1099,6 +1105,7 @@ function groupHeading(id,count,closed,searching){
  '<button class="sectionName" data-toggle aria-expanded="'+!closed+'"><span class="ordinal">'+areaLabel(id)+'</span><span class="sectionText"><strong>'+name+' <span class="rowCount">'+count+'</span></strong>'+
  (question?'<span class="question">'+esc(question)+'</span>':'')+'</span></button>'+
  calcButton(id)+
+ '<button type="button" data-rename class="iconOnly renameHeading" aria-haspopup="dialog" title="Rename '+(top?'chapter':'subchapter')+'" aria-label="Rename '+(top?'chapter ':'subchapter '+esc(areaTitle(parentOf(id)))+' · ')+name+'">'+icon('edit')+'</button>'+
  (!archived?'<button class="iconOnly groupAdd" data-add title="New" aria-haspopup="dialog" aria-label="New in '+(top?'':esc(areaTitle(parentOf(id)))+' · ')+name+'">'+icon('plus')+'</button>':'')+
  '<button class="iconOnly foldBtn" data-toggle aria-label="'+(closed?'Expand ':'Collapse ')+(top?'':esc(areaTitle(parentOf(id)))+' · ')+name+'" aria-expanded="'+!closed+'"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 5 5-5"/></svg></button></div></td></tr>'
 }
@@ -1170,6 +1177,7 @@ $('fold').onclick=()=>{
 }
 function groupControl(btn){
  const id=btn.closest('tr').dataset.group
+ if(btn.hasAttribute('data-rename')){edit(null,null,id);return true}
  if(btn.hasAttribute('data-calculator')&&isCalcGroup(id)){openCalc(id);return true}
  if(btn.hasAttribute('data-toggle')){
   const folded=activeFolds()
@@ -1859,7 +1867,7 @@ function editFiles(list,add,remove){
   if(!f.name||/[\\\/:\x00-\x1f]/.test(f.name)||/^[. ]|[. ]$/.test(f.name))throw Error('Rename the file before uploading it.')
   try{sourceZIP([{path:f.name,data:new Uint8Array()}])}catch{throw Error('Rename the file before uploading it.')}
   const path=f.name.normalize('NFKC').toLowerCase()
-  if(paths.has(path))throw Error('The folder already contains '+f.name+'. Rename your file or remove the old one first.')
+  if(paths.has(path))throw Error('A file or folder named '+f.name+' already exists here. Rename your file or remove the old one first.')
   paths.add(path)
  }
  return [...add,...list]
@@ -2120,6 +2128,15 @@ function showList(){
 // A preview or confirmation can be stacked above another dialog.
 for(const panel of document.querySelectorAll('dialog:not(#pause)')){
  panel.addEventListener('close',()=>{
+  if(panel===$('editor')&&renaming){
+   const {id}=renaming;renaming=null
+   if(!book)return
+   render()
+   const button=$('rows').querySelector('tr.sectionRow[data-group="'+CSS.escape(id)+'"] [data-rename]')
+   const focusTarget=button||$('query')
+   focusTarget.focus({preventScroll:true})
+   return
+  }
   if(book&&!archived&&!document.querySelector('dialog[open]:not(#pause)'))showList()
  })
 }
@@ -2203,10 +2220,10 @@ $('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');more(
 
 $('editForm').oninput=()=>dirty=true
 
-let createKind='entry',createdGroup=null
+let createKind='entry',createdGroup=null,renaming=null
 const kinds={chapter:'Chapter',subchapter:'Subchapter',entry:'Entry'}
 function syncKindFields(){
- const entry=createKind==='entry',sub=createKind==='subchapter'
+ const entry=createKind==='entry',sub=!renaming&&createKind==='subchapter'
  for(const key of ['title','group'])$(key).disabled=!entry
  $('chapterName').disabled=entry
  $('chapterName').required=!entry
@@ -2219,10 +2236,10 @@ function setKind(kind){
  for(const [key,name] of Object.entries(kinds))$('make'+name).setAttribute('aria-pressed',String(key===kind))
  $('entryFields').hidden=kind!=='entry'
  $('chapterFields').hidden=kind==='entry'
- $('parentField').hidden=kind!=='subchapter'
+ $('parentField').hidden=!!renaming||kind!=='subchapter'
  $('chapterLabel').textContent=kinds[kind]+' title'
- $('edTitle').textContent=editing?'Edit entry':'New '+kind
- $('save').textContent=editing?'Save changes':'Create '+kind
+ $('edTitle').textContent=renaming?'Rename '+kind:editing?'Edit entry':'New '+kind
+ $('save').textContent=editing||renaming?'Save changes':'Create '+kind
  syncKindFields()
  warn('editError')
 }
@@ -2231,13 +2248,21 @@ for(const [kind,name] of Object.entries(kinds))$('make'+name).onclick=()=>{
  $(kind==='entry'?'title':'chapterName').focus()
 }
 $('group').onchange=()=>{$('chapterParent').value=parentOf($('group').value)}
-function insertChapter(id,parent,title){
+function changeChapter(id,parent,title){
  const order=book.groupOrder.slice(),roots=regionOrder(order)
  if(parent!==null&&!roots.includes(parent))throw Error('Select a parent chapter.')
  const siblings=parent===null?roots:subOrder(parent,order)
  const normalize=s=>s.trim().normalize('NFKC').replace(/\s+/g,' ').toLowerCase()
- if(siblings.some(key=>normalize(nameOf(key))===normalize(title)))
+ if(renaming&&(!siblings.includes(id)||nameOf(id)!==renaming.original))
+  throw Error('Another editor changed this title. Cancel and reopen it to review the new title.')
+ if(siblings.some(key=>key!==id&&normalize(nameOf(key))===normalize(title)))
   throw Error('This '+(parent===null?'chapter':'subchapter')+' title is already in use.')
+ if(renaming){
+  // Built-in headings are supplied by the read-only layout. Store their titles in the shared book.
+  if(book.chapters?.some(c=>c.id===id))
+   return {...book,chapters:book.chapters.map(c=>c.id===id?{...c,title}:c)}
+  return {...book,chapterTitles:{...book.chapterTitles,[id]:title}}
+ }
  const pos=parent===null?order.length:order.indexOf(leafOrder(parent,order).at(-1))+1
  order.splice(pos,0,id)
  return {...book,chapters:[...(book.chapters||[]),{id,title}],groupOrder:order}
@@ -2245,11 +2270,12 @@ function insertChapter(id,parent,title){
 async function saveChapter(){
  if(busy||editing||createKind==='entry')return
  const title=$('chapterName').value.trim()
- const parent=createKind==='subchapter'?$('chapterParent').value:null
+ const parent=createKind==='subchapter'?(renaming?parentOf(renaming.id):$('chapterParent').value):null
  if(!title||title.length>100){
   warn('editError','Enter a title of up to 100 characters.');$('chapterName').focus();return
  }
- const id=(parent===null?'n':parent+'_')+uid()
+ if(renaming&&title===renaming.original){dirty=false;$('editor').close();return}
+ const id=renaming?.id??((parent===null?'n':parent+'_')+uid())
  const draft=!!($('title').value.trim()||$('notes').value.trim()||files.length||$('verified').checked||document.querySelectorAll('#people input:checked').length)
  const controls=Array.from($('editForm').querySelectorAll('button,input,textarea,select'))
  warn('editError');busy=true
@@ -2257,7 +2283,7 @@ async function saveChapter(){
  $('save').textContent='Saving…'
  try{
   for(let attempt=0;attempt<3;attempt++){
-   const changed=insertChapter(id,parent,title)
+   const changed=changeChapter(id,parent,title)
    try{await writeBook(changed,version);break}
    catch(err){if(err.status!==409||attempt===2)throw err}
    const latest=await getBook();book=latest.data;version=latest.v
@@ -2267,9 +2293,10 @@ async function saveChapter(){
   return
  }finally{
   for(const n of controls)n.disabled=false
-  busy=false;syncKindFields();$('save').textContent='Create '+createKind
+  busy=false;syncKindFields();$('save').textContent=renaming?'Save changes':'Create '+createKind
  }
- $('sync').textContent='Up to date';toast(kinds[createKind]+' created')
+ $('sync').textContent='Up to date';toast(kinds[createKind]+(renaming?' renamed':' created'))
+ if(renaming){dirty=false;$('editor').close();return}
  archived=false;createdGroup=id
  if(draft){
   $('group').innerHTML=groupOptions();$('group').value=id
@@ -2281,22 +2308,24 @@ async function saveChapter(){
  }
 }
 
-function edit(r,group){
+function edit(r,group,renameId=null){
+ renaming=renameId?{id:renameId,original:nameOf(renameId)}:null
  editing=r?.id||null;oldRev=r?.rev||0;files=(r?.files||[]).slice();dirty=false
  $('editForm').reset();$('edTitle').textContent=r?'Edit entry':'New entry'
  $('group').innerHTML=groupOptions()
  $('group').value=r?.group||group||book.groupOrder[0]
- $('chapterName').value=''
- $('createKind').hidden=!!r
+ $('chapterName').value=renaming?.original||''
+ $('createKind').hidden=!!r||!!renaming
  $('chapterParent').innerHTML=chapterOptions()
  $('chapterParent').value=parentOf($('group').value)
- setKind('entry')
+ setKind(renaming?(isArea(renameId)?'chapter':'subchapter'):'entry')
  $('title').value=r?.title||'';$('notes').value=r?.notes||'';$('verified').checked=r?confirmed(r):false
  document.querySelectorAll('#people input').forEach(i=>i.checked=!!r&&tags(r).includes(i.value))
  $('deleteEntry').hidden=!r;$('archive').hidden=!r;$('archive').textContent=r?.archived?'Restore':'Archive'
  $('past').hidden=!r?.updated;$('past').open=false
  $('changes').innerHTML=(r?.updated?[r,...(r.history||[])]:[]).map(x=>'<div>'+esc(x.by||'Initial record')+(x.updated?' · '+esc(new Date(x.updated).toLocaleString()):'')+' · '+esc(x.title)+(x.group?' · '+esc(fullGroupName(x.group)):'')+' · '+esc(tags(x).join(' + ')||'Unassigned')+' · '+(confirmed(x)?'Verified':'Not verified')+'</div>').join('')
  warn('editError');showFiles();$('editor').showModal();$('editor').scrollTop=0
+ if(renaming){$('chapterName').focus();$('chapterName').select()}
 }
 function cancel(){if(busy)return;if(!dirty||confirm('Discard unsaved changes?'))$('editor').close()}
 $('editor').oncancel=e=>{e.preventDefault();cancel()};$('cancel').onclick=$('close').onclick=cancel
