@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zAtctagDTaImjOROHBWiRbSzy8xHvaexPFkEr2+ZtAM=' 'sha256-nf8o2YpwDQn0dtl96LGyE8si8Z9nhvK3DztgmB3huPg=' 'sha256-5GaU1lHkCCzcE5NYqqDcouIQlrKdW/nDY21VF+DyUr4='; frame-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8p7GeXK4BnyIZB+Lwv1z2dQ/4haT6P4Z6Evqif+CUmc=' 'sha256-nf8o2YpwDQn0dtl96LGyE8si8Z9nhvK3DztgmB3huPg=' 'sha256-5GaU1lHkCCzcE5NYqqDcouIQlrKdW/nDY21VF+DyUr4='; frame-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Graphon · Research journal</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23135449'/%3E%3Cpath d='M5 5h10v10H5zM17 17h10v10H17z' fill='%23eff5e5'/%3E%3Cpath d='M17 5h10v10H17zM5 17h10v10H5z' fill='%2379b8a9'/%3E%3C/svg%3E">
 <style>:root{--bg:#f7f9f7;--paper:#fff;--ink:#142e2b;--accent:#15594d;--line:#dce4e0;--muted:#546963;--lite:#ecf3ef;--serif:Georgia,'Times New Roman',serif;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);font-size:16px;background:var(--bg)}
@@ -650,10 +650,12 @@ const enc=new TextEncoder(),text=s=>enc.encode(s),decode=d=>new TextDecoder().de
 const random=n=>crypto.getRandomValues(new Uint8Array(n)), hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join(''), uid=()=>hex(random(16))
 let auth=null,book=null,version=null,archived=false,editing=null,oldRev=0,files=[],busy=false,previewUrl=null,lastTouch=Date.now(),toastTimer,checking=false,dirty=false
 if(location.hash)history.replaceState(null,'',location.pathname);
+if(window.history&&'scrollRestoration' in history)history.scrollRestoration='manual'
 
 const toast=s=>{clearTimeout(toastTimer);$('toast').textContent=s;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,4300)}
 const warn=(id,msg='')=>{$(id).textContent=msg;$(id).hidden=!msg}
 function lock(){
+ rememberView()
  disposeCalc()
  if(previewUrl) URL.revokeObjectURL(previewUrl);
  document.body.replaceChildren()
@@ -663,7 +665,7 @@ function lock(){
 $('lock').onclick=lock
 for(const t of ['pointerdown','keydown','scroll','touchstart'])document.addEventListener(t,()=>{lastTouch=Date.now()},{capture:true,passive:true})
 setInterval(()=>{if(auth&&!busy&&Date.now()-lastTouch>30*60*1000)lock()},15000)
-addEventListener('pagehide',()=>{if(auth){document.body.replaceChildren();auth=null;book=null}})
+addEventListener('pagehide',()=>{if(auth){rememberView();document.body.replaceChildren();auth=null;book=null}})
 addEventListener('pageshow',ev=>{if(ev.persisted)location.reload()})
 $('show').onclick=()=>{const on=$('password').type==='password';$('password').type=on?'text':'password';$('show').innerHTML=icon(on?'off':'eye');$('show').setAttribute('aria-label',on?'Hide password':'Show password')}
 // An opaque modal leaves editors and attachments in place during a temporary freeze.
@@ -812,18 +814,20 @@ $('login').onsubmit=async e=>{
  try{
  const shortPassword=[...$('password').value].length<15
  await signIn($('password').value)
- const section=new URLSearchParams(location.search).get('section')
- $('query').value=''
+ const params=new URLSearchParams(location.search)
+ const section=params.get('section'),tool=params.get('tool')
+ const calculator=tool==='calculator'||tool==='cusps'
+ $('query').value='';$('codeFind').value=''
  const selected=startFolds(section)
+ const view=section||calculator?null:restoreView()
  $('password').value='';$('login').reset()
  $('lobby').hidden=$('publicTools').hidden=true;$('desk').hidden=$('userTools').hidden=false
  $('sync').textContent='Up to date';lastTouch=Date.now();render()
  if(shortPassword)toast('This password is short. Ask the journal owner to replace it with a long, randomly generated password.')
  if(selected)$('rows').querySelector('.sectionRow[data-group="'+CSS.escape(selected)+'"]')?.scrollIntoView({block:'center'})
- const tool=new URLSearchParams(location.search).get('tool')
- const calculator=tool==='calculator'||tool==='cusps'
+ else if(view)requestAnimationFrame(()=>restorePosition(view))
  if(calculator)openCalc(tool==='cusps'?'g8':'g3')
- // Direct links target this visit only. Back and reload return to the outline.
+ // Explicit links take priority once. Later reloads resume the current outline.
  if(section||calculator){
   const url=new URL(location.href)
   url.searchParams.delete('section')
@@ -1068,6 +1072,57 @@ const nameOf=g=>branches[g]?areaTitle(g):groupInfo(g).title
 function revealGroup(folds,g){
  folds.delete(parentOf(g))
  folds.delete(g)
+}
+// Per-tab view preferences only. No entries, search terms or credentials.
+const viewKey=()=>'graphon-view:1:'+location.pathname+':'+auth.actor
+function rememberView(){
+ if(!auth||!book||$('desk').hidden)return
+ try{
+  const groups=new Set([...liveRoots(),...destinations()])
+  const open=new Set([...groups].filter(id=>!journalFolded.has(id)))
+  const closed=new Set(archiveFolded)
+  const searching=$('query').value.trim()
+  const view={archived,code:[...codeOpen],top:window.scrollY,left:window.scrollX}
+  for(const row of $('rows').querySelectorAll('tr.sectionRow,tr.entry')){
+   const {group,id}=row.dataset
+   // Reflect visible search headings without retaining the search text.
+   if(searching&&!id){
+    const folded=searchFolded.has(group)
+    if(archived){if(folded)closed.add(group);else closed.delete(group)}
+    else if(folded)open.delete(group);else open.add(group)
+   }
+   if(view.top>0&&!view.anchor){
+    const rect=row.getBoundingClientRect()
+    if(rect.top<=0&&rect.bottom>0)view.anchor={group,id,offset:rect.top}
+   }
+  }
+  sessionStorage.setItem(viewKey(),JSON.stringify({...view,open:[...open],closed:[...closed]}))
+ }catch{} // Storage can be unavailable, including during page teardown.
+}
+function restoreView(){
+ let view
+ try{view=JSON.parse(sessionStorage.getItem(viewKey()))}catch{return null}
+ if(!view||typeof view.archived!=='boolean'||![view.open,view.closed,view.code].every(Array.isArray)||
+    !Number.isFinite(view.top)||!Number.isFinite(view.left))return null
+ const groups=new Set([...liveRoots(),...destinations()])
+ const open=new Set(view.open)
+ archived=view.archived
+ for(const id of groups){
+  if(open.has(id))journalFolded.delete(id);else journalFolded.add(id)
+ }
+ for(const id of view.closed)if(groups.has(id))archiveFolded.add(id)
+ for(const id of view.code)if(typeof id==='string'&&groups.has(id.replace(/^parent-/,'')))codeOpen.add(id)
+ return view
+}
+function restorePosition({top,left,anchor}){
+ if(!auth||!book||$('desk').hidden)return
+ // Prefer the original row if edits above it changed the page height.
+ if(anchor&&Number.isFinite(anchor.offset)){
+  const row=anchor.id?$('rows').querySelector('tr.entry[data-id="'+CSS.escape(anchor.id)+'"]'):
+   $('rows').querySelector('tr.sectionRow[data-group="'+CSS.escape(anchor.group)+'"]')
+  if(row)top=window.scrollY+row.getBoundingClientRect().top-anchor.offset
+ }
+ window.scrollTo({top,left,behavior:'instant'})
 }
 function startFolds(section){
  journalFolded.clear()
@@ -2577,6 +2632,7 @@ async function sync(manual=false){
 }
 $('refresh').onclick=()=>sync(true)
 document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)rememberView()
  if(auth&&!document.hidden&&Date.now()-lastTouch>30*60*1000&&!busy)return lock()
  if(auth&&!pause.open)showPause('Checking journal access…',true)
  if(!document.hidden)checkAccess()
