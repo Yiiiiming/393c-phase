@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cGz6mEr6Cs+UpyEcFTlD6RUpwQ776qr4h747xibW5Pg=' 'sha256-nf8o2YpwDQn0dtl96LGyE8si8Z9nhvK3DztgmB3huPg=' 'sha256-5GaU1lHkCCzcE5NYqqDcouIQlrKdW/nDY21VF+DyUr4='; frame-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zAtctagDTaImjOROHBWiRbSzy8xHvaexPFkEr2+ZtAM=' 'sha256-nf8o2YpwDQn0dtl96LGyE8si8Z9nhvK3DztgmB3huPg=' 'sha256-5GaU1lHkCCzcE5NYqqDcouIQlrKdW/nDY21VF+DyUr4='; frame-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://graphon-journal-e4888e8a.heym0701.chatgpt.site 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Graphon · Research journal</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23135449'/%3E%3Cpath d='M5 5h10v10H5zM17 17h10v10H17z' fill='%23eff5e5'/%3E%3Cpath d='M17 5h10v10H17zM5 17h10v10H5z' fill='%2379b8a9'/%3E%3C/svg%3E">
 <style>:root{--bg:#f7f9f7;--paper:#fff;--ink:#142e2b;--accent:#15594d;--line:#dce4e0;--muted:#546963;--lite:#ecf3ef;--serif:Georgia,'Times New Roman',serif;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);font-size:16px;background:var(--bg)}
@@ -2247,32 +2247,28 @@ function requestCodeRemoval(group,file){
  })
 }
 
-// Reset on navigation only. An ordinary render (sync, drag, checkbox) keeps manual folds.
+// Only explicit navigation resets the outline. Closing a dialog is not navigation.
 function showList(){
  $('query').value='';searchFolded.clear()
- const target=createdGroup;createdGroup=null
- if(!archived){
-  startFolds()
-  if(target)revealGroup(journalFolded,target)
- }
+ if(!archived)startFolds()
  render()
- if(target)$('rows').querySelector('tr.sectionRow[data-group="'+CSS.escape(target)+'"] .sectionName')?.focus()
 }
-// A preview or confirmation can be stacked above another dialog.
-for(const panel of document.querySelectorAll('dialog:not(#pause)')){
- panel.addEventListener('close',()=>{
-  if(panel===$('editor')&&renaming){
-   const {id}=renaming;renaming=null
-   if(!book)return
-   render()
-   const button=$('rows').querySelector('tr.sectionRow[data-group="'+CSS.escape(id)+'"] [data-rename]')
-   const focusTarget=button||$('query')
-   focusTarget.focus({preventScroll:true})
-   return
-  }
-  if(book&&!archived&&!document.querySelector('dialog[open]:not(#pause)'))showList()
- })
-}
+$('editor').addEventListener('close',()=>{
+ if(!book||$('editor').open)return
+ if(renaming){
+  const {id}=renaming;renaming=null
+  render()
+  const button=$('rows').querySelector('tr.sectionRow[data-group="'+CSS.escape(id)+'"] [data-rename]')
+  const focusTarget=button||$('query')
+  focusTarget.focus({preventScroll:true})
+ }else if(createdGroup){
+  const target=createdGroup;createdGroup=null
+  $('query').value='';searchFolded.clear()
+  revealGroup(journalFolded,target)
+  render()
+  $('rows').querySelector('tr.sectionRow[data-group="'+CSS.escape(target)+'"] .sectionName')?.focus()
+ }
+})
 $('rows').onclick=e=>{
  const btn=e.target.closest('button');if(!btn||busy)return
  if(groupControl(btn))return
@@ -2353,7 +2349,7 @@ $('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');more(
 
 $('editForm').oninput=()=>dirty=true
 
-let createKind='entry',createdGroup=null,renaming=null
+let createKind='entry',createdGroup=null,renaming=null,entryScroll=null
 const kinds={chapter:'Chapter',subchapter:'Subchapter',entry:'Entry'}
 function syncKindFields(){
  const entry=createKind==='entry',sub=!renaming&&createKind==='subchapter'
@@ -2443,6 +2439,7 @@ async function saveChapter(){
 }
 
 function edit(r,group,renameId=null,emptyParent=null){
+ entryScroll=r?{left:window.scrollX,top:window.scrollY}:null
  renaming=renameId?{id:renameId,original:nameOf(renameId)}:null
  editing=r?.id||null;oldRev=r?.rev||0;files=(r?.files||[]).slice();dirty=false
  $('editForm').reset();$('edTitle').textContent=r?'Edit entry':'New entry'
@@ -2501,12 +2498,20 @@ async function save(toggle){
  next.files=await uploadFiles(files,$('save'))
  $('save').textContent='Saving…'
  await persist(id,oldRev,next,toggle)
- dirty=false;$('editor').close()
  const saved=book.entries.find(r=>r.id===id)
- archived=!!saved.archived
- // On return to the journal the editor's close event restores the outline.
- if(archived){revealGroup(archiveFolded,saved.group);showList()}
- $('sync').textContent='Up to date';toast(toggle?(archived?'Moved to archive':'Entry restored'):'Saved to the shared journal')
+ if(!editing){archived=false;createdGroup=saved.group}
+ dirty=false;$('editor').close()
+ if(editing){
+  // The entry can change lists without changing the reader's current view.
+  if(!toggle)revealGroup(activeFolds(),saved.group)
+  render()
+  const row=$('rows').querySelector('tr.entry[data-id="'+CSS.escape(id)+'"] [data-edit]')
+  const heading=$('rows').querySelector('tr.sectionRow[data-group="'+CSS.escape(saved.group)+'"] .sectionName')
+  const focusTarget=row||heading||$('query')
+  focusTarget.focus({preventScroll:true})
+  window.scrollTo(entryScroll)
+ }
+ $('sync').textContent='Up to date';toast(toggle?(saved.archived?'Moved to archive':'Entry restored'):'Saved to the shared journal')
  }catch(err){warn('editError',err.status||err.name==='Error'?err.message:'Unable to save. Keep this window open and try again.');$('editError').scrollIntoView({block:'center'})}
  finally{for(const n of controls)n.disabled=false;busy=false;syncKindFields();$('save').textContent=editing?'Save changes':'Create entry';showFiles()}
 }
